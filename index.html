@@ -73,6 +73,35 @@ footer .src{max-width:1040px;margin:18px auto 0;text-align:left;font-size:12.5px
 @media (max-width:900px){.trips,.which{grid-template-columns:1fr}.hero{min-height:58vh}}
 @media (max-width:520px){main{padding:4px 16px 48px}.hero-photos{grid-template-columns:1fr 1fr}.trip img{height:180px}.compare th,.compare td{padding:8px 9px;font-size:13.5px}}
 @media print{nav,.btn{display:none}.hero{min-height:auto;color:#000;background:none!important}.hero-photos,.hero::before{display:none}.compare{min-width:0}th:first-child,td:first-child{position:static;box-shadow:none}}
+/* CSS:CAL:START */
+section[id]{scroll-margin-top:56px}
+.legend{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px}
+.legend li{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.legend a,.legend .nolink{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600}
+.legend a{color:var(--ink)}
+.legend a:hover{color:var(--accent);text-decoration:underline}
+.legend .sub{font-size:12.5px;color:var(--mute)}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;flex:none}
+.year{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px 10px}
+.month h3{text-align:center;font-size:15px;margin:0 0 6px;letter-spacing:.02em}
+table.cal{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:13px}
+table.cal th{font-size:11px;font-weight:600;color:var(--mute);text-align:center;padding:2px 0 4px;background:none;text-transform:none;letter-spacing:0}
+table.cal th abbr{text-decoration:none}
+table.cal td{text-align:center;padding:4px 0;border-radius:6px;font-variant-numeric:tabular-nums;line-height:1.3}
+table.cal td.d{font-weight:700}
+.t-bb{background:#2b5f8a;color:#fff}
+.t-it{background:#b3281f;color:#fff}
+.t-vn{background:#2f6b3a;color:#fff}
+.t-vn.light{background:#d3e6cf;color:#1e4a28;box-shadow:inset 0 0 0 1px #9cc295}
+.t-np{background:#c2620f;color:#fff}
+.t-np.light{background:#f6dfc6;color:#7a3d08;box-shadow:inset 0 0 0 1px #e0b483}
+.t-other{background:#cfc9c0;color:#3a3631}
+table.cal td.light{font-weight:600}
+@media (max-width:820px){.year{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:360px){.year{grid-template-columns:1fr}}
+@media print{.year{grid-template-columns:repeat(4,1fr)}}
+/* CSS:CAL:END */
 </style>
 </head>
 <body>
@@ -98,6 +127,7 @@ footer .src{max-width:1040px;margin:18px auto 0;text-align:left;font-size:12.5px
 </header>
 
 <nav><div class="in">
+  <a href="#calendar">2027 at a glance</a>
   <a href="#trips">The trips</a>
   <a href="#compare">Compare</a>
   <a href="#which">Which is which</a>
@@ -116,6 +146,181 @@ footer .src{max-width:1040px;margin:18px auto 0;text-align:left;font-size:12.5px
   </div>
   <div class="note"><strong>Not booked yet.</strong> This page is a plan for the group to review. Prices are estimates from published rates and recent fare searches, not quotes, and they can change. Airfare ranges are typical recent fares, not for these dates. Nothing has been reserved and no operator has been contacted.</div>
 </section>
+
+<!-- CAL:START -->
+<section id="calendar">
+  <h2>2027 at a glance</h2>
+  <p>Every trip on the 2027 calendar. Darker shading is the trip itself; the lighter shading marks travel days around the Vietnam riding and the Kathmandu arrival before Nepal. Hover over a highlighted day to see which trip it is.</p>
+  <ul class="legend" aria-label="Calendar legend">
+    <li><a href="https://big-bend-moto-2027.onrender.com"><span class="sw t-bb" aria-hidden="true"></span>Big Bend moto · Apr 3–10</a></li>
+    <li><a href="https://italy-moto-2027.onrender.com"><span class="sw t-it" aria-hidden="true"></span>Italy moto · Sep 1–9</a></li>
+    <li><a href="https://vietnam-moto-2027.onrender.com"><span class="sw t-vn" aria-hidden="true"></span>Vietnam moto · riding Sep 28–Oct 6</a><span class="sw t-vn light" aria-hidden="true" title="Vietnam moto: travel days"></span><span class="sub">travel Sep 24–27, Oct 7</span></li>
+    <li><a href="https://nepal-moto-2027.onrender.com"><span class="sw t-np" aria-hidden="true"></span>Nepal moto · tour Nov 7–14</a><span class="sw t-np light" aria-hidden="true" title="Nepal moto: arrival in Kathmandu"></span><span class="sub">arrive Kathmandu Nov 6</span></li>
+    <li><span class="nolink"><span class="sw t-other" aria-hidden="true"></span>Other trips</span><span class="sub">Holbox, Mexico · Jan 26–30; Las Catalinas · Feb 20–27</span></li>
+  </ul>
+  <div class="year">
+      <div class="month">
+        <h3>January</h3>
+        <table class="cal" aria-label="January 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td></tr>
+          <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+          <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+          <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr><td>24</td><td>25</td><td class="d t-other" title="Other trip: Holbox, Mexico · Tue Jan 26" aria-label="Tuesday, January 26: Other trip: Holbox, Mexico">26</td><td class="d t-other" title="Other trip: Holbox, Mexico · Wed Jan 27" aria-label="Wednesday, January 27: Other trip: Holbox, Mexico">27</td><td class="d t-other" title="Other trip: Holbox, Mexico · Thu Jan 28" aria-label="Thursday, January 28: Other trip: Holbox, Mexico">28</td><td class="d t-other" title="Other trip: Holbox, Mexico · Fri Jan 29" aria-label="Friday, January 29: Other trip: Holbox, Mexico">29</td><td class="d t-other" title="Other trip: Holbox, Mexico · Sat Jan 30" aria-label="Saturday, January 30: Other trip: Holbox, Mexico">30</td></tr>
+          <tr><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>February</h3>
+        <table class="cal" aria-label="February 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="d t-other" title="Other trip: Las Catalinas · Sat Feb 20" aria-label="Saturday, February 20: Other trip: Las Catalinas">20</td></tr>
+          <tr><td class="d t-other" title="Other trip: Las Catalinas · Sun Feb 21" aria-label="Sunday, February 21: Other trip: Las Catalinas">21</td><td class="d t-other" title="Other trip: Las Catalinas · Mon Feb 22" aria-label="Monday, February 22: Other trip: Las Catalinas">22</td><td class="d t-other" title="Other trip: Las Catalinas · Tue Feb 23" aria-label="Tuesday, February 23: Other trip: Las Catalinas">23</td><td class="d t-other" title="Other trip: Las Catalinas · Wed Feb 24" aria-label="Wednesday, February 24: Other trip: Las Catalinas">24</td><td class="d t-other" title="Other trip: Las Catalinas · Thu Feb 25" aria-label="Thursday, February 25: Other trip: Las Catalinas">25</td><td class="d t-other" title="Other trip: Las Catalinas · Fri Feb 26" aria-label="Friday, February 26: Other trip: Las Catalinas">26</td><td class="d t-other" title="Other trip: Las Catalinas · Sat Feb 27" aria-label="Saturday, February 27: Other trip: Las Catalinas">27</td></tr>
+          <tr><td>28</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>March</h3>
+        <table class="cal" aria-label="March 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+          <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+          <tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>April</h3>
+        <table class="cal" aria-label="April 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td class="d t-bb" title="Big Bend moto · Sat Apr 3" aria-label="Saturday, April 3: Big Bend moto">3</td></tr>
+          <tr><td class="d t-bb" title="Big Bend moto · Sun Apr 4" aria-label="Sunday, April 4: Big Bend moto">4</td><td class="d t-bb" title="Big Bend moto · Mon Apr 5" aria-label="Monday, April 5: Big Bend moto">5</td><td class="d t-bb" title="Big Bend moto · Tue Apr 6" aria-label="Tuesday, April 6: Big Bend moto">6</td><td class="d t-bb" title="Big Bend moto · Wed Apr 7" aria-label="Wednesday, April 7: Big Bend moto">7</td><td class="d t-bb" title="Big Bend moto · Thu Apr 8" aria-label="Thursday, April 8: Big Bend moto">8</td><td class="d t-bb" title="Big Bend moto · Fri Apr 9" aria-label="Friday, April 9: Big Bend moto">9</td><td class="d t-bb" title="Big Bend moto · Sat Apr 10" aria-label="Saturday, April 10: Big Bend moto">10</td></tr>
+          <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+          <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+          <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>May</h3>
+        <table class="cal" aria-label="May 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td></tr>
+          <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+          <tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+          <tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td></tr>
+          <tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+          <tr><td>30</td><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>June</h3>
+        <table class="cal" aria-label="June 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+          <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+          <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+          <tr><td>27</td><td>28</td><td>29</td><td>30</td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>July</h3>
+        <table class="cal" aria-label="July 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+          <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+          <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+          <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>August</h3>
+        <table class="cal" aria-label="August 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+          <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+          <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+          <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+          <tr><td>29</td><td>30</td><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>September</h3>
+        <table class="cal" aria-label="September 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="d t-it" title="Italy moto · Wed Sep 1" aria-label="Wednesday, September 1: Italy moto">1</td><td class="d t-it" title="Italy moto · Thu Sep 2" aria-label="Thursday, September 2: Italy moto">2</td><td class="d t-it" title="Italy moto · Fri Sep 3" aria-label="Friday, September 3: Italy moto">3</td><td class="d t-it" title="Italy moto · Sat Sep 4" aria-label="Saturday, September 4: Italy moto">4</td></tr>
+          <tr><td class="d t-it" title="Italy moto · Sun Sep 5" aria-label="Sunday, September 5: Italy moto">5</td><td class="d t-it" title="Italy moto · Mon Sep 6" aria-label="Monday, September 6: Italy moto">6</td><td class="d t-it" title="Italy moto · Tue Sep 7" aria-label="Tuesday, September 7: Italy moto">7</td><td class="d t-it" title="Italy moto · Wed Sep 8" aria-label="Wednesday, September 8: Italy moto">8</td><td class="d t-it" title="Italy moto · Thu Sep 9" aria-label="Thursday, September 9: Italy moto">9</td><td>10</td><td>11</td></tr>
+          <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+          <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td class="d t-vn light" title="Vietnam moto: travel day · Fri Sep 24" aria-label="Friday, September 24: Vietnam moto: travel day">24</td><td class="d t-vn light" title="Vietnam moto: travel day · Sat Sep 25" aria-label="Saturday, September 25: Vietnam moto: travel day">25</td></tr>
+          <tr><td class="d t-vn light" title="Vietnam moto: travel day · Sun Sep 26" aria-label="Sunday, September 26: Vietnam moto: travel day">26</td><td class="d t-vn light" title="Vietnam moto: travel day · Mon Sep 27" aria-label="Monday, September 27: Vietnam moto: travel day">27</td><td class="d t-vn" title="Vietnam moto: riding day · Tue Sep 28" aria-label="Tuesday, September 28: Vietnam moto: riding day">28</td><td class="d t-vn" title="Vietnam moto: riding day · Wed Sep 29" aria-label="Wednesday, September 29: Vietnam moto: riding day">29</td><td class="d t-vn" title="Vietnam moto: riding day · Thu Sep 30" aria-label="Thursday, September 30: Vietnam moto: riding day">30</td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>October</h3>
+        <table class="cal" aria-label="October 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="d t-vn" title="Vietnam moto: riding day · Fri Oct 1" aria-label="Friday, October 1: Vietnam moto: riding day">1</td><td class="d t-vn" title="Vietnam moto: riding day · Sat Oct 2" aria-label="Saturday, October 2: Vietnam moto: riding day">2</td></tr>
+          <tr><td class="d t-vn" title="Vietnam moto: riding day · Sun Oct 3" aria-label="Sunday, October 3: Vietnam moto: riding day">3</td><td class="d t-vn" title="Vietnam moto: riding day · Mon Oct 4" aria-label="Monday, October 4: Vietnam moto: riding day">4</td><td class="d t-vn" title="Vietnam moto: riding day · Tue Oct 5" aria-label="Tuesday, October 5: Vietnam moto: riding day">5</td><td class="d t-vn" title="Vietnam moto: riding day · Wed Oct 6" aria-label="Wednesday, October 6: Vietnam moto: riding day">6</td><td class="d t-vn light" title="Vietnam moto: travel day · Thu Oct 7" aria-label="Thursday, October 7: Vietnam moto: travel day">7</td><td>8</td><td>9</td></tr>
+          <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+          <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+          <tr><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>November</h3>
+        <table class="cal" aria-label="November 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="d t-np light" title="Nepal moto: arrival in Kathmandu · Sat Nov 6" aria-label="Saturday, November 6: Nepal moto: arrival in Kathmandu">6</td></tr>
+          <tr><td class="d t-np" title="Nepal moto: tour day · Sun Nov 7" aria-label="Sunday, November 7: Nepal moto: tour day">7</td><td class="d t-np" title="Nepal moto: tour day · Mon Nov 8" aria-label="Monday, November 8: Nepal moto: tour day">8</td><td class="d t-np" title="Nepal moto: tour day · Tue Nov 9" aria-label="Tuesday, November 9: Nepal moto: tour day">9</td><td class="d t-np" title="Nepal moto: tour day · Wed Nov 10" aria-label="Wednesday, November 10: Nepal moto: tour day">10</td><td class="d t-np" title="Nepal moto: tour day · Thu Nov 11" aria-label="Thursday, November 11: Nepal moto: tour day">11</td><td class="d t-np" title="Nepal moto: tour day · Fri Nov 12" aria-label="Friday, November 12: Nepal moto: tour day">12</td><td class="d t-np" title="Nepal moto: tour day · Sat Nov 13" aria-label="Saturday, November 13: Nepal moto: tour day">13</td></tr>
+          <tr><td class="d t-np" title="Nepal moto: tour day · Sun Nov 14" aria-label="Sunday, November 14: Nepal moto: tour day">14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+          <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+          <tr><td>28</td><td>29</td><td>30</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>December</h3>
+        <table class="cal" aria-label="December 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+          <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+          <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+          <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+          <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+  </div>
+</section>
+<!-- CAL:END -->
 
 <section id="trips">
   <h2>The trips</h2>
