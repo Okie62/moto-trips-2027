@@ -43,6 +43,7 @@ p{margin:0 0 10px}
 .trip img{width:100%;height:200px;object-fit:cover;display:block}
 .trip .body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
 .trip .body p{flex:1}
+.trip .body .mapthumb{display:block;margin:2px 0 14px}.trip .body .mapthumb img{width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.trip .body .mapthumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 14px}.trip .body .mapthumbs .mapthumb{margin:0}.trip .body .mapthumbs span{display:block;font-size:12px;color:var(--muted,#6b5a45);margin-top:3px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 9px;margin-bottom:8px}
 .tag.locked{background:var(--okbg);color:var(--ok)}
 .tag.open{background:var(--openbg);color:var(--open)}
@@ -337,6 +338,7 @@ table.cal td.light{font-weight:600}
         <p>Self-guided, eight days on our own bikes from Oklahoma City to Alpine and around the Big Bend BDR-X loop: the national park, the primitive River Road, FM 170 along the Rio Grande, Pinto Canyon and the Davis Mountains. Paved alternates for every rough stretch.</p>
         <div class="lab">Sat Apr 3 – Sat Apr 10, 2027 · about 890 mi Alpine loop, 6 riding days</div>
         <div class="lab">About $657–665 per rider sharing rooms, or $890–898 with your own room, riding or trailering</div>
+        <a class="mapthumb" href="https://big-bend-moto-2027.onrender.com#route"><img src="img/map-bigbend.jpg" alt="Route map of the Big Bend loop" loading="lazy"></a>
         <a class="btn" href="https://big-bend-moto-2027.onrender.com">Open the Big Bend page</a>
       </div>
     </article>
@@ -348,6 +350,7 @@ table.cal td.light{font-weight:600}
         <p>Eight days with our own bikes, trailered from Edmond to Moab: the La Sal Mountains and River Road, Paradox Valley, Telluride, the Million Dollar Highway and Lizard Head Pass. Dual-sport dirt is part of the plan: Onion Creek, Shafer Trail and Potash, Ophir Pass and Last Dollar Road, with paved fallbacks.</p>
         <div class="lab">Sat Jun 5 – Sat Jun 12, 2027 · about 730 mi riding, 4 riding days, dirt included</div>
         <div class="lab">About $991 per rider sharing rooms, or $1,117 with your own room, before meals</div>
+        <a class="mapthumb" href="https://moab-telluride-moto-2027.onrender.com#route"><img src="img/map-moab.jpg" alt="Route map of the Moab to Telluride loop" loading="lazy"></a>
         <a class="btn" href="https://moab-telluride-moto-2027.onrender.com">Open the Moab–Telluride page</a>
       </div>
     </article>
@@ -359,6 +362,7 @@ table.cal td.light{font-weight:600}
         <p>Hearts &amp; Tears 8-day group departure from Pokhara, up the Kali Gandaki and through Muktinath to the walled city of Lo Manthang. Guided, because Upper Mustang requires an agency and a licensed guide.</p>
         <div class="lab">Tour Sun Nov 7 – Sun Nov 14, 2027 · arrive Kathmandu Nov 6</div>
         <div class="lab">About $5,100–5,400 per rider with flights, shared room</div>
+        <a class="mapthumb" href="https://nepal-moto-2027.onrender.com#route"><img src="img/map-nepal.jpg" alt="Route map of the Upper Mustang trip" loading="lazy"></a>
         <a class="btn" href="https://nepal-moto-2027.onrender.com">Open the Nepal page</a>
       </div>
     </article>
@@ -370,6 +374,7 @@ table.cal td.light{font-weight:600}
         <p>Self-guided, nine days on Ducati Multistrada V4s from Milan: Lake Garda, a Canazei base for the Dolomites passes, then Stelvio, Gavia and Lake Como. Early September, after the August crowds.</p>
         <div class="lab">Wed Sep 1 – Thu Sep 9, 2027 · about 1,500 km, 7 riding days</div>
         <div class="lab">About $4,030–4,730 twin share with flights, or $4,620–5,320 with your own room</div>
+        <a class="mapthumb" href="https://italy-moto-2027.onrender.com#route"><img src="img/map-italy.jpg" alt="Route map of the Italy loop from Milan" loading="lazy"></a>
         <a class="btn" href="https://italy-moto-2027.onrender.com">Open the Italy page</a>
       </div>
     </article>
@@ -381,6 +386,7 @@ table.cal td.light{font-weight:600}
         <p>Nine days out of Hanoi through Mai Chau, Ta Xua and the gold terraces of Mu Cang Chai. Two plans are on the table: a Tigit guided trail tour, or a self-guided rental following the video, with a rest in Sapa. US riders have a licence and insurance gap on either plan.</p>
         <div class="lab">Ride Tue Sep 28 – Wed Oct 6, 2027 · fly Sep 24, home Oct 7</div>
         <div class="lab">Self-guided about $1,619–2,774 with flights · guided about $2,875–3,630</div>
+        <div class="mapthumbs"><a class="mapthumb" href="https://vietnam-moto-2027.onrender.com/guided.html#route"><img src="img/map-vietnam-guided.jpg" alt="Route map of the guided Vietnam tour" loading="lazy"><span>Guided route</span></a><a class="mapthumb" href="https://vietnam-moto-2027.onrender.com/self-guided.html#route"><img src="img/map-vietnam-self.jpg" alt="Route map of the self-guided Vietnam loop" loading="lazy"><span>Self-guided route</span></a></div>
         <div>
           <a class="btn" href="https://vietnam-moto-2027.onrender.com">Compare both plans</a>
           <a class="btn ghost" href="https://vietnam-moto-2027.onrender.com/guided.html">Guided</a>
@@ -389,7 +395,7 @@ table.cal td.light{font-weight:600}
       </div>
     </article>
   </div>
-  <p class="small" style="margin-top:12px">Card photos: Ross Maxwell Scenic Drive, Big Bend, Jonathan Cutrer, CC BY 2.0; the Kali Gandaki at Kagbeni, Vyacheslav Argenberg, CC BY 4.0; Stelvio Pass, Kallerna, CC BY-SA 4.0; Khau Pha Pass, Doan Tuan, CC0; Million Dollar Highway, Carol M. Highsmith, public domain. All via Wikimedia Commons.</p>
+  <p class="small" style="margin-top:12px">Route map thumbnails: map data © OpenStreetMap contributors. Card photos: Ross Maxwell Scenic Drive, Big Bend, Jonathan Cutrer, CC BY 2.0; the Kali Gandaki at Kagbeni, Vyacheslav Argenberg, CC BY 4.0; Stelvio Pass, Kallerna, CC BY-SA 4.0; Khau Pha Pass, Doan Tuan, CC0; Million Dollar Highway, Carol M. Highsmith, public domain. All via Wikimedia Commons.</p>
 </section>
 
 <section id="compare">
