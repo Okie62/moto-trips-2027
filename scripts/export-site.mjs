@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site");
-const skip = new Set(["workers", "scripts", "site", "node_modules"]);
+const skip = new Set(["workers", "scripts", "site", "docs", "node_modules"]);
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

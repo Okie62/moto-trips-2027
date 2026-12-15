@@ -1,9 +1,8 @@
-// Local tests for workers/moto-trips-votes.js.
-// Run: NODE_PATH=/tmp/moto-votes-test/node_modules node workers/moto-trips-votes.test.mjs
-// Needs the miniflare and playwright-core packages, and the static site on http://127.0.0.1:8765.
+// Miniflare tests for the bundled vote worker.
+// Run from the repo root after `node scripts/build-worker.mjs`:
+// node workers/moto-trips-votes.test.mjs
 import { createRequire } from "node:module";
-import { execSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 
 function loadDeps() {
@@ -14,9 +13,9 @@ function loadDeps() {
       req.resolve("miniflare");
       req.resolve("playwright-core");
       return req;
-    } catch { /* try the next install */ }
+    } catch { /* next */ }
   }
-  throw new Error("Install miniflare and playwright-core, then point this test at that package.json.");
+  throw new Error("Install miniflare and playwright-core where this test can resolve them.");
 }
 const require = loadDeps();
 const { Miniflare } = require("miniflare");
@@ -29,7 +28,6 @@ function check(name, cond, extra) {
   if (cond) log("PASS  " + name);
   else { failed++; log("FAIL  " + name + (extra ? " — " + extra : "")); }
 }
-
 function token() {
   const bytes = webcrypto.getRandomValues(new Uint8Array(32));
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -38,43 +36,25 @@ async function sha256Hex(text) {
   const digest = await webcrypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-function strings(v, acc = []) {
-  if (typeof v === "string") acc.push(v);
-  else if (Array.isArray(v)) v.forEach((x) => strings(x, acc));
-  else if (v && typeof v === "object") Object.values(v).forEach((x) => strings(x, acc));
-  return acc;
-}
-function containsName(payload, name) {
-  return strings(payload).some((s) => s.toLowerCase().includes(name.toLowerCase())) || JSON.stringify(payload).includes(name);
-}
 
-const SCHEMA = `CREATE TABLE IF NOT EXISTS votes (
-  kind TEXT NOT NULL,
-  item TEXT NOT NULL,
-  voter_key TEXT NOT NULL,
-  voter_name TEXT NOT NULL,
-  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
-  UNIQUE (kind, item, voter_key)
-)`;
-
+const SECRET = "test-secret-at-least-32-characters-long";
+const ORIGIN = "https://five-moto-trips.apps.grok.bot";
+const RENDER = "https://moto-trips-2027.onrender.com";
 const mf = new Miniflare({
   modules: true,
-  scriptPath: new URL("./moto-trips-votes.js", import.meta.url).pathname,
+  scriptPath: new URL("./dist-bundle/moto-trips-votes.js", import.meta.url).pathname,
   d1Databases: ["DB"],
   d1Persist: false,
+  bindings: { BETTER_AUTH_SECRET: SECRET },
 });
 
-const ALLOWED = ["https://moto-trips-2027.onrender.com", "https://five-moto-trips.apps.grok.bot"];
-
-async function call(path, { method = "GET", origin, body, ip, raw } = {}) {
+async function call(path, { method = "GET", origin = ORIGIN, body, ip, token: auth } = {}) {
   const headers = {};
   if (origin !== undefined) headers.Origin = origin;
   if (ip) headers["CF-Connecting-IP"] = ip;
+  if (auth) headers.Authorization = "Bearer " + auth;
   let payload;
-  if (raw !== undefined) {
-    headers["Content-Type"] = "application/json";
-    payload = raw;
-  } else if (body !== undefined) {
+  if (body !== undefined) {
     headers["Content-Type"] = "application/json";
     payload = JSON.stringify(body);
   }
@@ -85,244 +65,183 @@ async function call(path, { method = "GET", origin, body, ip, raw } = {}) {
   return { status: res.status, headers: res.headers, text, json };
 }
 
-function emptyVoters(json) {
-  if (!json || !json.trip || !json.road || !json.totals) return false;
-  for (const kind of ["trip", "road"]) {
-    for (const item of Object.values(json[kind])) {
-      if (!Array.isArray(item.voters) || item.voters.length !== 0) return false;
-      if (typeof item.count !== "number") return false;
-    }
-  }
-  return true;
+async function insertInvite(db, { role = "rider", name = "Rider", kind = "invite", userId = null, expiresIn = 86400 } = {}) {
+  const raw = token();
+  const now = Math.floor(Date.now() / 1000);
+  await db.prepare(
+    "INSERT INTO auth_invite (id, token_hash, kind, role, display_name, user_id, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(crypto.randomUUID(), await sha256Hex(raw), kind, role, name, userId, now + expiresIn, now).run();
+  return raw;
 }
 
 try {
   const db = await mf.getD1Database("DB");
-  await db.prepare(SCHEMA).run();
-  const migration = readFileSync(new URL("./migrations/001_voter_ip_tokens.sql", import.meta.url), "utf8")
-    .split("\n").filter((line) => line.trim() && !line.trim().startsWith("--")).join("\n");
-  await db.prepare(migration).run();
-  log("schema ready");
+  const health = await call("/health", { ip: "10.0.0.1" });
+  check("health", health.status === 200 && health.json.ok === true, health.text);
 
-  // Existing row with a stored name must stay and must not leak.
-  await db.prepare("INSERT INTO votes (kind, item, voter_key, voter_name) VALUES (?, ?, ?, ?)").bind("trip", "nepal", "plaintext-ada", "Ada Lovelace").run();
+  const signup = await call("/api/auth/sign-up/email", {
+    method: "POST", ip: "10.0.0.2",
+    body: { name: "Stranger", email: "stranger@example.com", password: "password123" },
+  });
+  check("public sign-up rejected", signup.status >= 400 && signup.status < 500, signup.text);
 
-  const root = await call("/", { origin: ALLOWED[0] });
-  check("GET / 200", root.status === 200, String(root.status));
-  check("GET / voters empty", emptyVoters(root.json));
-  check("GET / counts the existing row", root.json.trip.nepal.count === 1 && root.json.totals.trip === 1, JSON.stringify(root.json.trip.nepal));
-  check("GET / has no stored name", !containsName(root.json, "Ada") && !containsName(root.json, "Lovelace") && !root.text.includes("plaintext-ada"));
-  check("CORS render origin", root.headers.get("access-control-allow-origin") === ALLOWED[0]);
+  const adminInvite = await insertInvite(db, { role: "admin", name: "Ada Admin" });
+  const accept = await call("/invite/accept", {
+    method: "POST", ip: "10.0.0.3",
+    body: { token: adminInvite, name: "Ada Admin", email: "ada@example.com", password: "password123" },
+  });
+  const adminToken = accept.headers.get("set-auth-token");
+  check("invite accept signs in", accept.status === 200 && !!adminToken, accept.text);
+  const reuse = await call("/invite/accept", {
+    method: "POST", ip: "10.0.0.4",
+    body: { token: adminInvite, name: "Ada Two", email: "ada2@example.com", password: "password123" },
+  });
+  check("reused invite rejected", reuse.status === 400, reuse.text);
+  const expired = await insertInvite(db, { name: "Old", expiresIn: -10 });
+  const expiredRes = await call("/invite/accept", {
+    method: "POST", ip: "10.0.0.5",
+    body: { token: expired, name: "Old", email: "old@example.com", password: "password123" },
+  });
+  check("expired invite rejected", expiredRes.status === 400, expiredRes.text);
 
-  const grok = await call("/votes", { origin: ALLOWED[1] });
-  check("GET /votes 200", grok.status === 200 && emptyVoters(grok.json));
-  check("CORS grok origin", grok.headers.get("access-control-allow-origin") === ALLOWED[1]);
-  check("GET /votes has no stored name", !containsName(grok.json, "Ada"));
+  const me = await call("/me", { ip: "10.0.0.6", token: adminToken });
+  check("signed-in /me", me.status === 200 && me.json.user && me.json.user.role === "admin" && me.json.user.email === "ada@example.com", me.text);
+  const signedOut = await call("/api/auth/sign-out", { method: "POST", ip: "10.0.0.7", token: adminToken, body: {} });
+  check("sign-out", signedOut.status < 400, signedOut.text);
+  const signIn = await call("/api/auth/sign-in/email", {
+    method: "POST", ip: "10.0.0.8",
+    body: { email: "ada@example.com", password: "password123" },
+  });
+  const adminToken2 = signIn.headers.get("set-auth-token");
+  check("sign-in", signIn.status === 200 && !!adminToken2, signIn.text);
 
-  const evil = await call("/votes", { origin: "https://evil.example" });
-  check("rejected origin 403", evil.status === 403 && evil.json.error === "origin not allowed", evil.text);
-  check("rejected origin has no allow-origin", !evil.headers.get("access-control-allow-origin"));
+  const noSession = await call("/vote", { method: "POST", ip: "10.0.0.9", body: { kind: "trip", item: "italy", vote: true } });
+  check("vote without session is 401", noSession.status === 401, noSession.text);
+  const voted = await call("/vote", { method: "POST", ip: "10.0.0.10", token: adminToken2, body: { kind: "trip", item: "italy", vote: true } });
+  check("vote with session", voted.status === 200 && voted.json.trip.italy.count === 1 && voted.json.trip.italy.mine === true, voted.text);
+  const again = await call("/vote", { method: "POST", ip: "10.0.0.11", token: adminToken2, body: { kind: "trip", item: "italy", vote: true } });
+  check("duplicate vote is a no-op", again.status === 200 && again.json.trip.italy.count === 1, JSON.stringify(again.json.trip.italy));
+  const anon = await call("/votes", { ip: "10.0.0.12" });
+  check("anonymous GET has no names", anon.status === 200 && anon.json.trip.italy.count === 1 && anon.json.trip.italy.voters.length === 0 && !anon.text.includes("Ada"), anon.text.slice(0, 180));
+  const named = await call("/votes", { ip: "10.0.0.13", token: adminToken2 });
+  check("signed-in GET shows names", named.json.trip.italy.voters.includes("Ada Admin"), JSON.stringify(named.json.trip.italy));
+  const removed = await call("/vote", { method: "POST", ip: "10.0.0.14", token: adminToken2, body: { kind: "trip", item: "italy", vote: false } });
+  check("unvote", removed.status === 200 && removed.json.trip.italy.count === 0, JSON.stringify(removed.json.trip.italy));
 
-  const bare = await call("/votes");
-  check("no-origin GET allowed", bare.status === 200 && emptyVoters(bare.json));
+  const riderInvite = await insertInvite(db, { role: "rider", name: "Sam Rider" });
+  const riderAccept = await call("/invite/accept", {
+    method: "POST", ip: "10.0.0.15",
+    body: { token: riderInvite, name: "Sam Rider", email: "sam@example.com", password: "password123" },
+  });
+  const riderToken = riderAccept.headers.get("set-auth-token");
+  const forbidden = await call("/admin/users", { ip: "10.0.0.16", token: riderToken });
+  check("non-admin gets 403", forbidden.status === 403, forbidden.text);
+  const adminList = await call("/admin/users", { ip: "10.0.0.17", token: adminToken2 });
+  check("admin lists users", adminList.status === 200 && adminList.json.users.length === 2, adminList.text.slice(0, 200));
 
-  for (const origin of ALLOWED) {
-    const opt = await call("/vote", { method: "OPTIONS", origin });
-    check("OPTIONS " + origin, opt.status === 204 && opt.headers.get("access-control-allow-origin") === origin && opt.headers.get("access-control-allow-methods") === "GET, POST, OPTIONS");
-  }
-  const optEvil = await call("/vote", { method: "OPTIONS", origin: "https://evil.example" });
-  check("OPTIONS rejected origin has no allow-origin", optEvil.status === 204 && !optEvil.headers.get("access-control-allow-origin"));
+  const riderRow = await db.prepare("SELECT id FROM user WHERE email = ?").bind("sam@example.com").first();
+  const disabled = await call("/admin/users/disable", { method: "POST", ip: "10.0.0.18", token: adminToken2, body: { userId: riderRow.id, disabled: true } });
+  check("disable user", disabled.status === 200, disabled.text);
+  const blocked = await call("/api/auth/sign-in/email", { method: "POST", ip: "10.0.0.19", body: { email: "sam@example.com", password: "password123" } });
+  check("disabled user cannot sign in", blocked.status >= 400, blocked.text);
 
-  const health = await call("/health", { origin: ALLOWED[0] });
-  check("GET /health", health.status === 200 && health.json.ok === true);
+  const otherInvite = await insertInvite(db, { role: "rider", name: "Quinn" });
+  const otherAccept = await call("/invite/accept", {
+    method: "POST", ip: "10.0.0.20",
+    body: { token: otherInvite, name: "Quinn", email: "quinn@example.com", password: "password123" },
+  });
+  const quinnToken = otherAccept.headers.get("set-auth-token");
+  await call("/vote", { method: "POST", ip: "10.0.0.21", token: quinnToken, body: { kind: "road", item: "lolo-pass", vote: true } });
+  const quinn = await db.prepare("SELECT id FROM user WHERE email = ?").bind("quinn@example.com").first();
+  const deleted = await call("/admin/users/delete", { method: "POST", ip: "10.0.0.22", token: adminToken2, body: { userId: quinn.id } });
+  const afterDelete = await call("/votes", { ip: "10.0.0.23" });
+  const gone = await db.prepare("SELECT id FROM user WHERE email = ?").bind("quinn@example.com").first();
+  check("delete user removes votes", deleted.status === 200 && afterDelete.json.road["lolo-pass"].count === 0 && !gone, deleted.text);
 
-  const missing = await call("/nope", { origin: ALLOWED[0] });
-  check("unknown path 404", missing.status === 404);
+  const reset = await call("/admin/users/reset", { method: "POST", ip: "10.0.0.24", token: adminToken2, body: { userId: riderRow.id } });
+  check("reset link issued once in the response", reset.status === 200 && reset.json.link.includes("reset.html?t="), reset.text);
+  const resetToken = new URL(reset.json.link).searchParams.get("t");
+  await call("/admin/users/disable", { method: "POST", ip: "10.0.0.25", token: adminToken2, body: { userId: riderRow.id, disabled: false } });
+  const resetOk = await call("/reset/accept", { method: "POST", ip: "10.0.0.26", body: { token: resetToken, password: "newpassword123" } });
+  check("password reset link works", resetOk.status === 200 && !!resetOk.headers.get("set-auth-token"), resetOk.text);
+  const resetAgain = await call("/reset/accept", { method: "POST", ip: "10.0.0.27", body: { token: resetToken, password: "anotherpassword" } });
+  check("password reset link works only once", resetAgain.status === 400, resetAgain.text);
+  const newSignIn = await call("/api/auth/sign-in/email", { method: "POST", ip: "10.0.0.28", body: { email: "sam@example.com", password: "newpassword123" } });
+  check("new password signs in", newSignIn.status === 200 && !!newSignIn.headers.get("set-auth-token"), newSignIn.text);
 
-  const a = token();
-  const b = token();
-  const voteA = await call("/vote", { method: "POST", origin: ALLOWED[1], ip: "10.0.0.1", body: { token: a, kind: "trip", item: "italy", vote: true, name: "Should Not Store" } });
-  check("token vote 200", voteA.status === 200 && voteA.json.trip.italy.count === 1, voteA.text);
-  check("token vote response has no name", !containsName(voteA.json, "Should") && !containsName(voteA.json, a) && emptyVoters(voteA.json));
-  const stored = await db.prepare("SELECT voter_name, voter_key FROM votes WHERE kind = ? AND item = ? AND voter_key != ?").bind("trip", "italy", "plaintext-ada").all();
-  check("token row stores empty name", stored.results.length === 1 && stored.results[0].voter_name === "" && stored.results[0].voter_key !== a && /^[0-9a-f]{64}$/.test(stored.results[0].voter_key), JSON.stringify(stored.results));
-  const kept = await db.prepare("SELECT voter_name FROM votes WHERE voter_key = ?").bind("plaintext-ada").first();
-  check("existing named row kept", kept && kept.voter_name === "Ada Lovelace");
-
-  const mineA = await call("/mine", { method: "POST", origin: ALLOWED[1], body: { token: a } });
-  check("mine lists italy only", mineA.status === 200 && mineA.json.trip.includes("italy") && mineA.json.trip.length === 1 && mineA.json.road.length === 0, mineA.text);
-  check("mine has no name", !containsName(mineA.json, "Should") && !containsName(mineA.json, "Ada"));
-
-  const again = await call("/vote", { method: "POST", origin: ALLOWED[1], ip: "10.0.0.1", body: { token: a, kind: "trip", item: "italy", vote: true } });
-  check("second vote does not double count", again.json.trip.italy.count === 1, JSON.stringify(again.json.trip.italy));
-
-  const sneak = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.2", body: { token: b, kind: "trip", item: "italy", vote: false } });
-  check("other token cannot unvote", sneak.status === 200 && sneak.json.trip.italy.count === 1, JSON.stringify(sneak.json.trip.italy));
-  const mineB = await call("/mine", { method: "POST", origin: ALLOWED[0], body: { token: b } });
-  check("other token mine is empty", mineB.json.trip.length === 0 && mineB.json.road.length === 0, mineB.text);
-
-  const undo = await call("/vote", { method: "POST", origin: ALLOWED[1], ip: "10.0.0.1", body: { token: a, kind: "trip", item: "italy", vote: false } });
-  check("own token can unvote", undo.json.trip.italy.count === 0, JSON.stringify(undo.json.trip.italy));
-  const mineAfter = await call("/mine", { method: "POST", origin: ALLOWED[1], body: { token: a } });
-  check("mine empty after unvote", mineAfter.json.trip.length === 0, mineAfter.text);
-
-  const leg = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.3", body: { name: "Quinn", kind: "road", item: "lolo-pass", vote: true } });
-  check("legacy name vote 400", leg.status === 400 && leg.json.error === "token must be 64 hex characters" && leg.headers.get("access-control-allow-origin") === ALLOWED[0], leg.text);
-  const legCounts = await call("/votes", { origin: ALLOWED[0], ip: "10.0.0.31" });
-  check("legacy name did not count", legCounts.json.road["lolo-pass"].count === 0, JSON.stringify(legCounts.json.road["lolo-pass"]));
-
-  // Old page functions against a counts-only payload: no throw, counts readable, names not listed.
-  const oldState = (await call("/votes", { origin: ALLOWED[0] })).json;
-  function oldItem(st, kind, id) { return st && st[kind] && st[kind][id] ? st[kind][id] : { count: 0, voters: [] }; }
-  function oldHasVoted(st, name, kind, id) {
-    const me = String(name).trim().toLocaleLowerCase("en-US");
-    return oldItem(st, kind, id).voters.some((v) => String(v).trim().toLocaleLowerCase("en-US") === me);
-  }
-  let oldThrew = false;
-  try {
-    check("old hasVoted is false without names", oldHasVoted(oldState, "Ada Lovelace", "trip", "nepal") === false);
-    check("old page reads count", oldItem(oldState, "trip", "nepal").count === 1);
-    const voters = oldItem(oldState, "trip", "nepal").voters;
-    const label = voters.length ? voters.join(", ") : "No votes yet";
-    check("old names column stays empty", label === "No votes yet");
-  } catch (e) { oldThrew = true; log(String(e)); }
-  check("old page helpers do not throw", !oldThrew);
-
-  const bad = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", raw: "{" });
-  check("invalid JSON 400", bad.status === 400 && bad.json.error === "invalid JSON");
-  const big = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", raw: "{" + "a".repeat(1001) });
-  check("large body 413", big.status === 413);
-  const shapeToken = token();
-  const badKind = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: shapeToken, kind: "nope", item: "italy", vote: true } });
-  check("invalid kind 400", badKind.status === 400 && badKind.json.error === "invalid kind");
-  const badItem = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: shapeToken, kind: "trip", item: "atlantis", vote: true } });
-  check("unknown item 400", badItem.status === 400 && badItem.json.error === "unknown item");
-  const badVote = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: shapeToken, kind: "trip", item: "italy", vote: "yes" } });
-  check("vote must be boolean 400", badVote.status === 400 && badVote.json.error === "vote must be true or false");
-  const badToken = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: "nope", kind: "trip", item: "italy", vote: true } });
-  check("bad token 400", badToken.status === 400 && badToken.json.error === "token must be 64 hex characters");
-
-  const capIp = "10.4.4.4";
-  let sixth = null;
-  for (let i = 0; i < 6; i++) {
-    const r = await call("/vote", { method: "POST", origin: ALLOWED[1], ip: capIp, body: { token: token(), kind: "trip", item: "big-bend", vote: true } });
-    if (i < 5) check("new token " + (i + 1) + " accepted", r.status === 200 && r.json.trip["big-bend"].count === i + 1, r.text);
-    else sixth = r;
-  }
-  check("6th new token from one IP rejected", sixth.status === 429 && sixth.headers.get("access-control-allow-origin") === ALLOWED[1] && sixth.json.trip === undefined, sixth.text);
-  const capCounts = await call("/votes", { origin: ALLOWED[1], ip: "10.0.0.41" });
-  check("6th token did not count", capCounts.json.trip["big-bend"].count === 5, JSON.stringify(capCounts.json.trip["big-bend"]));
-  const againToken = (await db.prepare("SELECT token_hash FROM voter_ip_tokens LIMIT 1").first());
-  const storedIps = await db.prepare("SELECT ip_hash FROM voter_ip_tokens").all();
-  check("IP stored only as a hash", storedIps.results.length > 0 && storedIps.results.every((r) => r.ip_hash !== capIp && /^[0-9a-f]{64}$/.test(r.ip_hash)) && againToken, JSON.stringify(storedIps.results.slice(0, 2)));
-  const returnToken = token();
-  const firstOfCap = await call("/vote", { method: "POST", origin: ALLOWED[1], ip: capIp, body: { token: returnToken, kind: "road", item: "lolo-pass", vote: true } });
-  check("6th token still blocked on another item", firstOfCap.status === 429, firstOfCap.text);
-  const salt = readFileSync(new URL("./moto-trips-votes.js", import.meta.url), "utf8").match(/IP_SALT = "([^"]+)"/)[1];
-  const oldIp = "10.5.5.5";
-  const oldHash = await sha256Hex(salt + ":" + oldIp);
-  const oldAt = Math.floor(Date.now() / 1000) - 3 * 86400;
-  for (let i = 0; i < 5; i++) {
-    await db.prepare("INSERT INTO voter_ip_tokens (ip_hash, token_hash, created_at) VALUES (?, ?, ?)").bind(oldHash, await sha256Hex("old-" + i), oldAt).run();
-  }
-  const aged = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: oldIp, body: { token: token(), kind: "trip", item: "italy", vote: true } });
-  check("tokens older than 24h do not fill the cap", aged.status === 200 && aged.json.trip.italy.count === 1, aged.text);
-
-  let limited = 0;
-  for (let i = 0; i < 31; i++) {
-    const r = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.9.9.9", body: { token: a, kind: "trip", item: "vietnam", vote: true } });
-    if (r.status === 429) limited = i + 1;
-  }
-  check("rate limit 429 on the 31st write", limited === 31, "first 429 at " + limited);
-  const otherIp = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.9.9.10", body: { token: b, kind: "trip", item: "vietnam", vote: true } });
-  check("other IP still allowed", otherIp.status === 200 && otherIp.json.trip.vietnam.count === 2, otherIp.text);
+  const opt = await call("/vote", { method: "OPTIONS", origin: ORIGIN, ip: "10.0.0.29" });
+  check("CORS allows Authorization", opt.status === 204 && opt.headers.get("access-control-allow-origin") === ORIGIN && opt.headers.get("access-control-allow-headers").includes("Authorization"), [...opt.headers.entries()].join(";"));
+  const renderOpt = await call("/votes", { origin: RENDER, ip: "10.0.0.30" });
+  check("Render origin allowed", renderOpt.status === 200 && renderOpt.headers.get("access-control-allow-origin") === RENDER);
+  const evil = await call("/votes", { origin: "https://evil.example", ip: "10.0.0.31" });
+  check("bad origin 403", evil.status === 403 && !evil.headers.get("access-control-allow-origin"), evil.text);
 
   let readLimited = 0;
   for (let i = 0; i < 121; i++) {
-    const r = await call("/votes", { origin: ALLOWED[1], ip: "10.6.6.6" });
-    if (r.status === 429) {
-      readLimited = i + 1;
-      check("read 429 has CORS", r.headers.get("access-control-allow-origin") === ALLOWED[1] && r.json.error === "Too many requests. Wait a minute and try again.", r.text);
-      break;
-    }
+    const r = await call("/votes", { ip: "10.6.6.6" });
+    if (r.status === 429) { readLimited = i + 1; break; }
   }
   check("read 429 on the 121st request", readLimited === 121, "first 429 at " + readLimited);
-  const mineLimited = await call("/mine", { method: "POST", origin: ALLOWED[0], ip: "10.6.6.6", body: { token: a } });
-  check("POST /mine shares the read limit", mineLimited.status === 429 && mineLimited.headers.get("access-control-allow-origin") === ALLOWED[0], mineLimited.text);
+  let writeLimited = 0;
+  for (let i = 0; i < 31; i++) {
+    const r = await call("/vote", { method: "POST", ip: "10.9.9.9", token: adminToken2, body: { kind: "trip", item: "nepal", vote: true } });
+    if (r.status === 429) { writeLimited = i + 1; break; }
+  }
+  check("write 429 on the 31st request", writeLimited === 31, "first 429 at " + writeLimited);
 
-  // Browser: new vote.js and the Render main vote.js, both against this worker.
-  await db.prepare("DELETE FROM votes").run();
   const browser = await chromium.launch({ executablePath: "/usr/local/bin/google-chrome", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const raw = await insertInvite(db, { role: "rider", name: "Casey" });
   async function attach(page) {
-    const seen = [];
     await page.route("https://moto-trips-votes.jay-d31.workers.dev/**", async (route) => {
       const req = route.request();
       const u = new URL(req.url());
-      const headers = { origin: ALLOWED[1], "cf-connecting-ip": "10.8.8.8" };
+      const headers = { origin: ORIGIN, "cf-connecting-ip": "10.8.8.8" };
+      const auth = req.headers().authorization;
+      if (auth) headers.authorization = auth;
       const init = { method: req.method(), headers };
       const data = req.postData();
       if (data != null && req.method() !== "GET" && req.method() !== "HEAD") init.body = data;
-      if (data) seen.push({ path: u.pathname, body: data });
-      const res = await mf.dispatchFetch("https://votes.test" + u.pathname, init);
+      const res = await mf.dispatchFetch("https://votes.test" + u.pathname + u.search, init);
       const buf = Buffer.from(await res.arrayBuffer());
-      const hdrs = { "content-type": res.headers.get("content-type") || "application/json", "access-control-allow-origin": "http://127.0.0.1:8765" };
+      const hdrs = {
+        "content-type": res.headers.get("content-type") || "application/json",
+        "access-control-allow-origin": "http://127.0.0.1:8765",
+        "access-control-expose-headers": "set-auth-token",
+      };
+      const issued = res.headers.get("set-auth-token");
+      if (issued) hdrs["set-auth-token"] = issued;
       await route.fulfill({ status: res.status, headers: hdrs, body: buf });
     });
-    return seen;
   }
-
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const posts = await attach(page);
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("http://127.0.0.1:8765/", { waitUntil: "networkidle", timeout: 30000 });
+  await attach(page);
+  await page.goto("http://127.0.0.1:8765/invite.html?t=" + raw, { waitUntil: "domcontentloaded" });
+  await page.locator("input[name=email]").fill("casey@example.com");
+  await page.locator("input[name=password]").fill("password123");
+  await page.locator("button[type=submit]").click();
+  await page.waitForURL("**/index.html");
   await page.waitForFunction(() => {
-    const el = document.querySelector("#trip-votes .vttotal");
-    return el && el.textContent !== "–";
+    const el = document.querySelector(".vname");
+    return el && el.textContent.includes("Casey");
   });
-  check("new page has no name field", await page.locator(".vinput").count() === 0);
-  check("new page loaded counts", (await page.locator("#trip-votes .vttotal").innerText()) === "0", await page.locator("#trip-votes .vttotal").innerText());
   await page.locator("#trips article.trip .votebtn").first().click();
-  await page.waitForFunction(() => document.querySelector("#trips article.trip .votebtn .vtxt").textContent === "Voted");
-  const posted = JSON.parse(posts.find((p) => p.path === "/vote").body);
-  check("new page posts a token and no name", typeof posted.token === "string" && posted.token.length === 64 && posted.name === undefined && posted.vote === true && posted.item === "big-bend", JSON.stringify(posted));
-  check("new page shows voted and a count", (await page.locator("#trips article.trip .votebtn .vcount").first().innerText()) === "1");
-  const shown = await page.locator("#trip-votes").innerText();
-  check("new page totals do not show the token", !shown.includes(posted.token));
-  await page.reload({ waitUntil: "networkidle" });
-  await page.waitForFunction(() => document.querySelector("#trips article.trip .votebtn .vtxt").textContent === "Voted");
-  check("reload still knows this browser voted", true);
-  await page.locator("#trips article.trip .votebtn").first().click();
-  await page.waitForFunction(() => document.querySelector("#trips article.trip .votebtn .vtxt").textContent === "Vote");
-  check("second tap takes the vote back", (await page.locator("#trip-votes .vttotal").innerText()) === "0");
-  check("new page had no script errors", errors.length === 0, errors.join(" | "));
-
-  const mainJs = execSync("git show origin/main:vote.js", { cwd: "/workspace", encoding: "utf8" });
-  const oldPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const oldPosts = await attach(oldPage);
-  const oldErrors = [];
-  oldPage.on("pageerror", (e) => oldErrors.push(String(e)));
-  await oldPage.route("**/vote.js", (route) => route.fulfill({ contentType: "application/javascript", body: mainJs }));
-  await oldPage.goto("http://127.0.0.1:8765/", { waitUntil: "networkidle", timeout: 30000 });
-  await oldPage.waitForFunction(() => {
-    const el = document.querySelector("#trip-votes .vttotal");
-    return el && el.textContent !== "–";
+  await page.waitForFunction(() => {
+    const who = document.querySelector("#trip-votes .vwho");
+    return who && who.textContent.includes("Casey");
   });
-  check("main vote.js loads counts", (await oldPage.locator("#trip-votes .vttotal").innerText()) === "0");
-  check("main vote.js shows no voter names", (await oldPage.locator("#trip-votes .vtvoters").allInnerTexts()).every((t) => t.includes("No votes yet")));
-  await oldPage.locator(".vinput").fill("Quinn");
-  await oldPage.locator(".vsave").click();
-  await oldPage.locator("#trips article.trip .votebtn").nth(1).click();
-  await oldPage.waitForFunction(() => {
-    const total = document.querySelector("#trip-votes .vttotal");
-    const status = document.querySelector(".vstatus");
-    return total && total.textContent === "0" && status && /could not save/i.test(status.textContent);
-  });
-  const oldBody = JSON.parse(oldPosts.find((p) => p.path === "/vote").body);
-  check("main vote.js name vote is rejected", oldBody.name === "Quinn" && oldBody.token === undefined && (await oldPage.locator("#trip-votes .vttotal").innerText()) === "0", JSON.stringify(oldBody));
-  const oldTotals = await oldPage.locator("#trip-votes").innerText();
-  check("main page does not list Quinn from the worker", !oldTotals.includes("Quinn"), oldTotals.slice(0, 400));
-  check("main vote.js has no script errors", oldErrors.length === 0, oldErrors.join(" | "));
+  await page.locator("#trips article.trip .votebtn").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/opt/cursor/artifacts/auth-signed-in-1440.png", fullPage: false });
+  check("browser signed in and shows the voter name", true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#trips article.trip .votebtn").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/opt/cursor/artifacts/auth-signed-in-390.png", fullPage: false });
+  await page.locator(".vsignout").click();
+  await page.waitForFunction(() => !document.querySelector(".vname") && !!document.querySelector("a.vsign"));
+  const hidden = await page.locator("#trip-votes").innerText();
+  check("browser sign-out hides names", !hidden.includes("Casey") && errors.length === 0, hidden.slice(0, 180) + " " + errors.join("|"));
+  await page.screenshot({ path: "/opt/cursor/artifacts/auth-signed-out-1440.png" });
   await browser.close();
 
   log(failed ? "FAILED " + failed : "ALL PASSED");
@@ -333,5 +252,4 @@ try {
   await mf.dispose();
   writeFileSync(new URL("./test-output.txt", import.meta.url), lines.join("\n") + "\n");
 }
-
 process.exit(failed ? 1 : 0);

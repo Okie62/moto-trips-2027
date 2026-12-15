@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reset password · Five moto trips</title>
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="card">
+  <p class="eyebrow">Five moto trips · 2027</p>
+  <h1>Choose a new password</h1>
+  <p class="lead" id="lead">This link works once.</p>
+  <form id="form">
+    <label>New password <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button type="submit">Save password</button>
+    <p class="status" role="status"></p>
+  </form>
+  <p class="back"><a href="signin.html">Sign in</a></p>
+</main>
+<script src="auth.js"></script>
+<script>
+var token = new URLSearchParams(location.search).get("t") || "";
+var form = document.getElementById("form");
+var status = form.querySelector(".status");
+if (!/^[0-9a-f]{64}$/i.test(token)) {
+  form.hidden = true;
+  document.getElementById("lead").textContent = "This reset link is not valid.";
+} else {
+  motoFetch("/invite/preview?t=" + encodeURIComponent(token)).then(function (res) {
+    if (!res.ok || res.body.kind !== "reset") {
+      form.hidden = true;
+      document.getElementById("lead").textContent = (res.body && res.body.error) || "This reset link is not valid.";
+    }
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.textContent = "Saving…";
+    motoFetch("/reset/accept", { method: "POST", body: { token: token, password: form.password.value } })
+      .then(motoRemember)
+      .then(function (res) {
+        if (!res.ok || !motoToken()) throw new Error((res.body && res.body.error) || "Could not reset the password.");
+        location.href = "index.html";
+      })
+      .catch(function (err) { status.textContent = err.message || "Could not reset the password."; });
+  });
+}
+</script>
+</body>
+</html>

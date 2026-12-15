@@ -1,0 +1,13 @@
+{
+  "name": "moto-trips-votes",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "better-auth": "1.4.18",
+    "kysely": "0.28.5",
+    "kysely-d1": "0.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}

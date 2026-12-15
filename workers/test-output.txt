@@ -1,69 +1,31 @@
-schema ready
-PASS  GET / 200
-PASS  GET / voters empty
-PASS  GET / counts the existing row
-PASS  GET / has no stored name
-PASS  CORS render origin
-PASS  GET /votes 200
-PASS  CORS grok origin
-PASS  GET /votes has no stored name
-PASS  rejected origin 403
-PASS  rejected origin has no allow-origin
-PASS  no-origin GET allowed
-PASS  OPTIONS https://moto-trips-2027.onrender.com
-PASS  OPTIONS https://five-moto-trips.apps.grok.bot
-PASS  OPTIONS rejected origin has no allow-origin
-PASS  GET /health
-PASS  unknown path 404
-PASS  token vote 200
-PASS  token vote response has no name
-PASS  token row stores empty name
-PASS  existing named row kept
-PASS  mine lists italy only
-PASS  mine has no name
-PASS  second vote does not double count
-PASS  other token cannot unvote
-PASS  other token mine is empty
-PASS  own token can unvote
-PASS  mine empty after unvote
-PASS  legacy name vote 400
-PASS  legacy name did not count
-PASS  old hasVoted is false without names
-PASS  old page reads count
-PASS  old names column stays empty
-PASS  old page helpers do not throw
-PASS  invalid JSON 400
-PASS  large body 413
-PASS  invalid kind 400
-PASS  unknown item 400
-PASS  vote must be boolean 400
-PASS  bad token 400
-PASS  new token 1 accepted
-PASS  new token 2 accepted
-PASS  new token 3 accepted
-PASS  new token 4 accepted
-PASS  new token 5 accepted
-PASS  6th new token from one IP rejected
-PASS  6th token did not count
-PASS  IP stored only as a hash
-PASS  6th token still blocked on another item
-PASS  tokens older than 24h do not fill the cap
-PASS  rate limit 429 on the 31st write
-PASS  other IP still allowed
-PASS  read 429 has CORS
+PASS  health
+PASS  public sign-up rejected
+PASS  invite accept signs in
+PASS  reused invite rejected
+PASS  expired invite rejected
+PASS  signed-in /me
+PASS  sign-out
+PASS  sign-in
+PASS  vote without session is 401
+PASS  vote with session
+PASS  duplicate vote is a no-op
+PASS  anonymous GET has no names
+PASS  signed-in GET shows names
+PASS  unvote
+PASS  non-admin gets 403
+PASS  admin lists users
+PASS  disable user
+PASS  disabled user cannot sign in
+PASS  delete user removes votes
+PASS  reset link issued once in the response
+PASS  password reset link works
+PASS  password reset link works only once
+PASS  new password signs in
+PASS  CORS allows Authorization
+PASS  Render origin allowed
+PASS  bad origin 403
 PASS  read 429 on the 121st request
-PASS  POST /mine shares the read limit
-PASS  new page has no name field
-PASS  new page loaded counts
-PASS  new page posts a token and no name
-PASS  new page shows voted and a count
-PASS  new page totals do not show the token
-PASS  reload still knows this browser voted
-PASS  second tap takes the vote back
-PASS  new page had no script errors
-PASS  main vote.js loads counts
-PASS  main vote.js shows no voter names
-PASS  main vote.js name vote is rejected
-PASS  main page does not list Quinn from the worker
-PASS  main vote.js has no script errors
+PASS  write 429 on the 31st request
+PASS  browser signed in and shows the voter name
+PASS  browser sign-out hides names
 ALL PASSED

@@ -1,3 +1,5 @@
 .DS_Store
 site/
 .wrangler/
+node_modules/
+workers/invite-insert.sql

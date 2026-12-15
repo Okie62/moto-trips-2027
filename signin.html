@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in · Five moto trips</title>
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="card">
+  <p class="eyebrow">Five moto trips · 2027</p>
+  <h1>Sign in</h1>
+  <p class="lead">Use the email and password from your invite. There is no public sign-up.</p>
+  <form id="form">
+    <label>Email <input name="email" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+    <button type="submit">Sign in</button>
+    <p class="status" role="status"></p>
+  </form>
+  <p class="back"><a href="index.html">Back to the trips</a></p>
+</main>
+<script src="auth.js"></script>
+<script>
+var form = document.getElementById("form");
+var status = form.querySelector(".status");
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  status.textContent = "Signing in…";
+  motoFetch("/api/auth/sign-in/email", { method: "POST", body: { email: form.email.value, password: form.password.value } })
+    .then(motoRemember)
+    .then(function (res) {
+      if (!res.ok || !motoToken()) throw new Error((res.body && res.body.message) || (res.body && res.body.error) || "Sign-in failed.");
+      location.href = "index.html";
+    })
+    .catch(function (err) { status.textContent = err.message || "Sign-in failed."; });
+});
+</script>
+</body>
+</html>
