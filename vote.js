@@ -52,7 +52,7 @@ function applyLocal(kind,id,vote){
 }
 
 /* ---------- vote buttons ---------- */
-function btnHTML(kind,id){return '<div class="votewrap"><button type="button" class="votebtn" data-kind="'+kind+'" data-item="'+id+'" aria-pressed="false"><span class="vico" aria-hidden="true">♡</span><span class="vtxt">Vote</span><span class="vcount">0</span></button><span class="vwho"></span></div>'}
+function btnHTML(kind,id){return '<div class="votewrap"><button type="button" class="votebtn" data-kind="'+kind+'" data-item="'+id+'" aria-pressed="false"><span class="vico" aria-hidden="true">♡</span><span class="vtxt">Vote</span><span class="vcount">0</span></button></div>'}
 function renderButtons(){
   var me=getName();
   document.querySelectorAll('.votebtn').forEach(function(b){
@@ -63,8 +63,6 @@ function renderButtons(){
     b.classList.toggle('mine',mine);
     b.setAttribute('aria-pressed',String(mine));
     b.disabled=!online&&!state;
-    var who=b.parentNode.querySelector('.vwho');
-    if(who)who.textContent=it.voters.length?it.voters.join(', '):'';
     b.title=me?(mine?'Remove your vote':'Vote for this'):'Enter your name at the top to vote';
   });
 }
@@ -93,15 +91,14 @@ function renderTotals(){
     if(kind==='road'){
       items=roadOrder.map(function(r){return r});
     }
-    var rows=items.map(function(p,i){var it=item(kind,p[0]);return {id:p[0],name:p[1],count:it.count,voters:it.voters,order:i}});
+    var rows=items.map(function(p,i){var it=item(kind,p[0]);return {id:p[0],name:p[1],count:it.count,order:i}});
     rows.sort(function(a,b){return b.count-a.count||a.order-b.order});
     var max=Math.max(1,rows.length?rows[0].count:0);
     var html=rows.map(function(r,i){
       return '<li class="vtrow'+(r.count&&i===0?' lead':'')+'"><span class="vtrank">'+(i+1)+'</span><a class="vtname" href="'+esc(r.href||'#')+'">'+esc(r.name)+'</a>'+
         '<span class="vtbar" aria-hidden="true"><i style="width:'+(r.count/max*100)+'%"></i></span>'+
         '<span class="vtcount">'+r.count+'<small> '+(r.count===1?'vote':'votes')+'</small></span>'+
-        '<span class="vtvoters">'+(r.voters.length?esc(r.voters.join(', ')):'<em>No votes yet</em>')+'</span>'+
-        btnHTML(kind,r.id).replace('class="votewrap"','class="votewrap compact"').replace(/<span class="vwho"><\/span>/,'')+'</li>';
+        btnHTML(kind,r.id).replace('class="votewrap"','class="votewrap compact"')+'</li>';
     }).join('');
     list.innerHTML=state?html:'<li class="vtmsg">'+(online?'Loading votes…':'Votes are not available right now. The vote service could not be reached.')+'</li>';
     var t=sec.querySelector('.vttotal');
