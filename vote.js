@@ -1,84 +1,90 @@
-/* Group voting for the moto trips overview and road pages. Votes are shared via the moto-trips-votes Worker (Cloudflare D1). */
+/* Group voting for the moto trips overview and road pages.
+   Votes are shared via the moto-trips-votes Worker. This browser keeps a random
+   token in localStorage and sends only that token. The page shows counts, not names. */
 (function(){
 var API='https://moto-trips-votes.jay-d31.workers.dev';
 var TRIPS=[['big-bend','Big Bend'],['moab-telluride','Moab–Telluride'],['italy','Italy'],['vietnam','Vietnam'],['nepal','Nepal']];
-var KEY='motoVoteName';
-var state=null, online=true, pending={};
+var TOKEN_KEY='motoVoteToken';
+var state=null, mine={trip:{},road:{}}, online=true, pending={};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function getName(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
-function setName(n){try{if(n)localStorage.setItem(KEY,n);else localStorage.removeItem(KEY)}catch(e){}}
-function nkey(n){return String(n||'').normalize('NFKC').replace(/\s+/g,' ').trim().toLocaleLowerCase('en-US')}
-function cleanName(raw){var n=String(raw||'').normalize('NFKC').replace(/\s+/g,' ').trim();if(n.length<1||n.length>24)return null;if(!/^[\p{L}\p{M}][\p{L}\p{M} .''-]*$/u.test(n))return null;return n}
+function getToken(){
+  try{
+    var t=localStorage.getItem(TOKEN_KEY)||'';
+    if(/^[0-9a-f]{64}$/.test(t))return t;
+    var bytes=new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    var hex='';
+    for(var i=0;i<bytes.length;i++){var h=bytes[i].toString(16);hex+=h.length===1?'0'+h:h}
+    localStorage.setItem(TOKEN_KEY,hex);
+    return hex;
+  }catch(e){return ''}
+}
+function setMine(j){
+  mine={trip:{},road:{}};
+  if(!j)return;
+  ['trip','road'].forEach(function(k){
+    var list=j[k];
+    if(!Array.isArray(list))return;
+    list.forEach(function(id){if(typeof id==='string')mine[k][id]=true});
+  });
+}
 
 /* ---------- voter bar ---------- */
 var bars=[];
 function buildBar(host){
   var d=host;d.classList.add('voterbar');
   d.innerHTML='<div class="in"><form class="voterform" novalidate>'+
-    '<label class="vl">Voting as:</label>'+
-    '<span class="vname" hidden></span>'+
-    '<input class="vinput" type="text" maxlength="24" placeholder="Your first name" autocomplete="given-name" aria-label="Your first name">'+
-    '<button class="vsave" type="submit">Save</button>'+
-    '<button class="vchange" type="button" hidden>Change</button>'+
-    '<span class="vhint">One vote per person for each trip or road. Tap again to take it back.</span>'+
+    '<span class="vhint">Your vote is saved in this browser. Tap again to take it back.</span>'+
     '<span class="vstatus" role="status" aria-live="polite"></span></form></div>';
   bars.push(d);
-  var form=d.querySelector('form'),inp=d.querySelector('.vinput');
-  form.addEventListener('submit',function(e){e.preventDefault();var n=cleanName(inp.value);
-    if(!n){status('Please enter a first name (letters only, up to 24).',true);inp.focus();return}
-    setName(n);status('');renderAll();});
-  d.querySelector('.vchange').addEventListener('click',function(){setName('');renderAll();inp.focus();});
 }
 function status(msg,bad){bars.forEach(function(b){var s=b.querySelector('.vstatus');s.textContent=msg||'';s.classList.toggle('bad',!!bad)})}
-function renderBars(){
-  var n=getName();
-  bars.forEach(function(b){
-    b.querySelector('.vname').textContent=n;b.querySelector('.vname').hidden=!n;
-    b.querySelector('.vinput').hidden=!!n;b.querySelector('.vsave').hidden=!!n;
-    b.querySelector('.vchange').hidden=!n;
-  });
-}
+function renderBars(){}
 
 /* ---------- data helpers ---------- */
 function item(kind,id){return state&&state[kind]&&state[kind][id]?state[kind][id]:{count:0,voters:[]}}
-function hasVoted(kind,id){var me=nkey(getName());if(!me)return false;return item(kind,id).voters.some(function(v){return nkey(v)===me})}
+function hasVoted(kind,id){return !!(mine[kind]&&mine[kind][id])}
 function applyLocal(kind,id,vote){
-  var me=getName(),k=nkey(me),it=item(kind,id);
-  var had=it.voters.some(function(v){return nkey(v)===k});
-  if(vote&&!had)it.voters.push(me);
-  if(!vote&&had)it.voters=it.voters.filter(function(v){return nkey(v)!==k});
-  it.count=it.voters.length;
-  state.totals[kind]=Object.keys(state[kind]).reduce(function(a,x){return a+state[kind][x].count},0);
+  if(!state)return;
+  var it=item(kind,id);
+  var had=hasVoted(kind,id);
+  if(vote&&!had){it.count++;mine[kind][id]=true}
+  if(!vote&&had){it.count=Math.max(0,it.count-1);delete mine[kind][id]}
+  state.totals[kind]=Object.keys(state[kind]).reduce(function(a,x){return a+(state[kind][x].count||0)},0);
 }
 
 /* ---------- vote buttons ---------- */
 function btnHTML(kind,id){return '<div class="votewrap"><button type="button" class="votebtn" data-kind="'+kind+'" data-item="'+id+'" aria-pressed="false"><span class="vico" aria-hidden="true">♡</span><span class="vtxt">Vote</span><span class="vcount">0</span></button></div>'}
 function renderButtons(){
-  var me=getName();
   document.querySelectorAll('.votebtn').forEach(function(b){
-    var kind=b.getAttribute('data-kind'),id=b.getAttribute('data-item'),it=item(kind,id),mine=hasVoted(kind,id);
+    var kind=b.getAttribute('data-kind'),id=b.getAttribute('data-item'),it=item(kind,id),voted=hasVoted(kind,id);
     b.querySelector('.vcount').textContent=state?String(it.count):'–';
-    b.querySelector('.vico').textContent=mine?'♥':'♡';
-    b.querySelector('.vtxt').textContent=mine?'Voted':'Vote';
-    b.classList.toggle('mine',mine);
-    b.setAttribute('aria-pressed',String(mine));
+    b.querySelector('.vico').textContent=voted?'♥':'♡';
+    b.querySelector('.vtxt').textContent=voted?'Voted':'Vote';
+    b.classList.toggle('mine',voted);
+    b.setAttribute('aria-pressed',String(voted));
     b.disabled=!online&&!state;
-    b.title=me?(mine?'Remove your vote':'Vote for this'):'Enter your name at the top to vote';
+    b.title=voted?'Remove your vote':'Vote for this';
   });
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.votebtn');if(!b)return;
-  var me=getName();
-  if(!me){status('Enter your first name here first, then vote.',true);var bar=bars.filter(function(x){return x.offsetParent})[0]||bars[0];if(bar){bar.scrollIntoView({block:'center',behavior:'smooth'});bar.querySelector('.vinput').focus({preventScroll:true})}return}
+  var token=getToken();
+  if(!token){status('Voting needs local storage in this browser.',true);return}
   if(!state){status('Votes are not available right now. Try again in a moment.',true);load();return}
-  var kind=b.getAttribute('data-kind'),id=b.getAttribute('data-item'),pk=kind+':'+id+':'+nkey(me);
+  var kind=b.getAttribute('data-kind'),id=b.getAttribute('data-item'),pk=kind+':'+id;
   if(pending[pk])return;
   var want=!hasVoted(kind,id);
   pending[pk]=true;
   applyLocal(kind,id,want);renderAll();
-  fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:me,kind:kind,item:id,vote:want})})
+  fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token,kind:kind,item:id,vote:want})})
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j})})
-    .then(function(j){state=j;online=true;status('');})
+    .then(function(j){
+      state=j;online=true;status('');
+      return fetch(API+'/mine',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token})})
+        .then(function(r){return r.json().then(function(m){if(r.ok)setMine(m)})})
+        .catch(function(){});
+    })
     .catch(function(err){applyLocal(kind,id,!want);status('Could not save your vote'+(err&&err.message&&!/fetch|network/i.test(err.message)?': '+err.message:'. The vote service is not reachable right now.'),true);})
     .then(function(){delete pending[pk];renderAll();});
 });
@@ -110,8 +116,12 @@ var roadOrder=[];
 function renderAll(){renderBars();renderTotals();renderButtons();}
 
 function load(){
-  return fetch(API+'/votes',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-    .then(function(j){state=j;online=true;renderAll()})
+  var token=getToken();
+  if(!token){online=false;renderAll();status('Voting needs local storage in this browser.',true);return Promise.resolve()}
+  return Promise.all([
+    fetch(API+'/votes',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}),
+    fetch(API+'/mine',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  ]).then(function(pair){state=pair[0];setMine(pair[1]);online=true;status('');renderAll()})
     .catch(function(){online=false;renderAll();status('Votes are not available right now. The vote service could not be reached.',true)});
 }
 
@@ -167,5 +177,5 @@ renderBars();
 load();
 setInterval(function(){if(!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
-window.addEventListener('storage',function(e){if(e.key===KEY)renderAll()});
+window.addEventListener('storage',function(e){if(e.key===TOKEN_KEY)load()});
 })();

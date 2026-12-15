@@ -1,0 +1,62 @@
+schema ready
+PASS  GET / 200
+PASS  GET / voters empty
+PASS  GET / counts the existing row
+PASS  GET / has no stored name
+PASS  CORS render origin
+PASS  GET /votes 200
+PASS  CORS grok origin
+PASS  GET /votes has no stored name
+PASS  rejected origin 403
+PASS  rejected origin has no allow-origin
+PASS  no-origin GET allowed
+PASS  OPTIONS https://moto-trips-2027.onrender.com
+PASS  OPTIONS https://five-moto-trips.apps.grok.bot
+PASS  OPTIONS rejected origin has no allow-origin
+PASS  GET /health
+PASS  unknown path 404
+PASS  token vote 200
+PASS  token vote response has no name
+PASS  token row stores empty name
+PASS  existing named row kept
+PASS  mine lists italy only
+PASS  mine has no name
+PASS  second vote does not double count
+PASS  other token cannot unvote
+PASS  other token mine is empty
+PASS  own token can unvote
+PASS  mine empty after unvote
+PASS  legacy vote 200
+PASS  legacy response has no name
+PASS  legacy row stores hash not name
+PASS  legacy same name does not double count
+PASS  legacy other name cannot unvote
+PASS  legacy same name can unvote
+PASS  old hasVoted is false without names
+PASS  old page reads count
+PASS  old names column stays empty
+PASS  old page helpers do not throw
+PASS  invalid JSON 400
+PASS  large body 413
+PASS  invalid kind 400
+PASS  unknown item 400
+PASS  vote must be boolean 400
+PASS  legacy bad name 400
+PASS  bad token 400
+PASS  rate limit 429 on the 31st write
+PASS  other IP still allowed
+PASS  new page has no name field
+PASS  new page loaded counts
+PASS  new page posts a token and no name
+PASS  new page shows voted and a count
+PASS  new page totals do not show the token
+PASS  reload still knows this browser voted
+PASS  second tap takes the vote back
+PASS  new page had no script errors
+PASS  main vote.js loads counts
+PASS  main vote.js shows no voter names
+PASS  main vote.js still posts name kind item vote
+PASS  main page does not list Quinn from the worker
+PASS  main vote.js has no script errors
+PASS  main page is not in the failure state
+ALL PASSED
