@@ -1,6 +1,7 @@
 // Print a one-time invite token and write an INSERT for D1.
 // Usage: node scripts/make-invite.mjs --role admin --name "Jay Wade"
 // The raw token is printed to stdout only. The SQL file contains the hash.
+// Pass --verbose to also print the invite path on stderr. That path contains the token.
 import { createHash, randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -11,6 +12,7 @@ function arg(name) {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : "";
 }
+const verbose = args.includes("--verbose");
 const role = arg("--role");
 const name = arg("--name");
 if (role !== "admin" && role !== "rider") {
@@ -34,4 +36,4 @@ const file = join(dirname(fileURLToPath(import.meta.url)), "..", "workers", "inv
 writeFileSync(file, sql);
 console.log(token);
 console.error("SQL written to workers/invite-insert.sql");
-console.error("Link path: /invite.html?t=" + token);
+if (verbose) console.error("Link path: /invite.html?t=" + token);
