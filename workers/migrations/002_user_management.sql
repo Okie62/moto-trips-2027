@@ -72,3 +72,10 @@ CREATE TABLE IF NOT EXISTS ride_vote (
   created_at INTEGER NOT NULL DEFAULT (strftime('%s','now')),
   UNIQUE (kind, item, user_id)
 );
+
+CREATE TABLE IF NOT EXISTS "rateLimit" (
+  id TEXT NOT NULL PRIMARY KEY,
+  key TEXT NOT NULL UNIQUE,
+  count INTEGER NOT NULL,
+  lastRequest INTEGER NOT NULL
+);

@@ -183,6 +183,26 @@ async function loadInvite(env, raw) {
   return { row, hash };
 }
 
+async function strictAcceptLimited(env, ip, bucket) {
+  const key = bucket + ":" + ip;
+  const now = Date.now();
+  const windowMs = 60_000;
+  const max = 5;
+  const row = await env.DB.prepare('SELECT count, lastRequest FROM "rateLimit" WHERE key = ?').bind(key).first();
+  if (!row) {
+    await env.DB.prepare('INSERT INTO "rateLimit" (id, key, count, lastRequest) VALUES (?, ?, 1, ?)').bind(crypto.randomUUID(), key, now).run();
+    return false;
+  }
+  const last = Number(row.lastRequest);
+  if (now - last >= windowMs) {
+    await env.DB.prepare('UPDATE "rateLimit" SET count = 1, lastRequest = ? WHERE key = ?').bind(now, key).run();
+    return false;
+  }
+  if (Number(row.count) >= max) return true;
+  await env.DB.prepare('UPDATE "rateLimit" SET count = ?, lastRequest = ? WHERE key = ?').bind(Number(row.count) + 1, now, key).run();
+  return false;
+}
+
 async function signInResponse(auth, request, email, password, origin) {
   const res = await auth.api.signInEmail({
     body: { email, password },
@@ -258,6 +278,12 @@ export default {
           role: row.role,
           displayName: row.display_name || "",
         }, 200, origin);
+      }
+
+      if (request.method === "POST" && (url.pathname === "/invite/accept" || url.pathname === "/reset/accept")) {
+        if (await strictAcceptLimited(env, ip, url.pathname)) {
+          return json({ error: "Too many requests. Wait a minute and try again." }, 429, origin);
+        }
       }
 
       if (request.method === "POST" && url.pathname === "/invite/accept") {

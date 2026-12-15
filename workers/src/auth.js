@@ -23,7 +23,19 @@ export function createAuth(env) {
     },
     plugins: [bearer()],
     trustedOrigins: ORIGINS,
-    rateLimit: { enabled: false },
+    advanced: {
+      ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
+    },
+    rateLimit: {
+      enabled: true,
+      storage: "database",
+      window: 60,
+      max: 100,
+      customRules: {
+        "/sign-in/email": { window: 60, max: 5 },
+        "/sign-up/email": { window: 60, max: 3 },
+      },
+    },
     telemetry: { enabled: false },
     user: {
       additionalFields: {

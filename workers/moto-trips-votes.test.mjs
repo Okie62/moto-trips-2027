@@ -189,6 +189,29 @@ try {
   }
   check("write 429 on the 31st request", writeLimited === 31, "first 429 at " + writeLimited);
 
+  const burstIp = "10.3.3.3";
+  const goodBurst = await call("/api/auth/sign-in/email", { method: "POST", ip: burstIp, body: { email: "ada@example.com", password: "password123" } });
+  check("good sign-in works before the limit", goodBurst.status === 200 && !!goodBurst.headers.get("set-auth-token"), goodBurst.text);
+  let signinLimited = 0;
+  for (let i = 0; i < 5; i++) {
+    const r = await call("/api/auth/sign-in/email", { method: "POST", ip: burstIp, body: { email: "ada@example.com", password: "wrong-password" } });
+    if (r.status === 429) { signinLimited = i + 2; break; }
+  }
+  check("6th sign-in within a minute returns 429", signinLimited === 6, "first 429 at request " + signinLimited);
+  const blockedSignIn = await call("/api/auth/sign-in/email", { method: "POST", ip: burstIp, body: { email: "ada@example.com", password: "wrong-password" } });
+  check("sign-in 429 has CORS", blockedSignIn.status === 429 && blockedSignIn.headers.get("access-control-allow-origin") === ORIGIN, blockedSignIn.text);
+
+  const inviteIp = "10.4.4.4";
+  let inviteLimited = 0;
+  for (let i = 0; i < 6; i++) {
+    const r = await call("/invite/accept", { method: "POST", ip: inviteIp, body: { token: token(), name: "Nope", email: "nope" + i + "@example.com", password: "password123" } });
+    if (r.status === 429) inviteLimited = i + 1;
+    else if (i < 5) check("invite accept " + (i + 1) + " under the cap", r.status === 400, r.text);
+  }
+  check("6th invite accept returns 429", inviteLimited === 6, "first 429 at " + inviteLimited);
+  const inviteBlocked = await call("/invite/accept", { method: "POST", ip: inviteIp, body: { token: token(), name: "Nope", email: "still@example.com", password: "password123" } });
+  check("invite accept 429 has CORS", inviteBlocked.status === 429 && inviteBlocked.headers.get("access-control-allow-origin") === ORIGIN, inviteBlocked.text);
+
   const browser = await chromium.launch({ executablePath: "/usr/local/bin/google-chrome", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const raw = await insertInvite(db, { role: "rider", name: "Casey" });
   async function attach(page) {

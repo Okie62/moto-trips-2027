@@ -26,6 +26,16 @@ PASS  Render origin allowed
 PASS  bad origin 403
 PASS  read 429 on the 121st request
 PASS  write 429 on the 31st request
+PASS  good sign-in works before the limit
+PASS  6th sign-in within a minute returns 429
+PASS  sign-in 429 has CORS
+PASS  invite accept 1 under the cap
+PASS  invite accept 2 under the cap
+PASS  invite accept 3 under the cap
+PASS  invite accept 4 under the cap
+PASS  invite accept 5 under the cap
+PASS  6th invite accept returns 429
+PASS  invite accept 429 has CORS
 PASS  browser signed in and shows the voter name
 PASS  browser sign-out hides names
 ALL PASSED

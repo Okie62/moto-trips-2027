@@ -50,7 +50,9 @@ Stdout is the raw token and nothing else. The SQL `INSERT`, which contains only 
 
 `GET /votes` with no session returns counts and `voters: []`. With a valid session it includes each rider's display name and `mine` for the signed-in rider. `GET /me` returns the current user or `{ "user": null }`.
 
-Writes are limited to 30 requests per IP per minute. Reads of `/`, `/votes`, `/me`, and `/admin/users` are limited to 120 per IP per minute. Both return 429 with CORS headers.
+Writes are limited to 30 requests per IP per minute, in memory, for the life of one Worker isolate. Reads of `/`, `/votes`, `/me`, and `/admin/users` are limited to 120 per IP per minute the same way. Both return 429 with CORS headers.
+
+Better Auth keeps its own limit in the D1 `rateLimit` table, so it is shared by every isolate. The default is 100 requests per IP per 60 seconds. Sign-in is 5 per minute and sign-up is 3 per minute. The address comes from `CF-Connecting-IP`. `POST /invite/accept` and `POST /reset/accept` do not pass through that limiter, so each of those routes has its own 5-per-minute cap in the same table.
 
 ## Admin page
 
@@ -82,4 +84,4 @@ The static site does not publish `workers/` or `docs/`. `node scripts/export-sit
 - The bearer token is a Better Auth session token. Clearing site data signs that browser out; it does not create another vote.
 - Disabled accounts cannot start a session, and disabling deletes existing sessions.
 - Do not log request bodies. They contain passwords and raw invite tokens.
-- The fixed IP salt from the old anonymous voter cap is gone. These limits are still per IP, in memory, for the life of one Worker isolate.
+- The fixed IP salt from the old anonymous voter cap is gone. The in-memory write and read caps are still per IP and last only as long as one isolate. Sign-in, sign-up, invite accept, and password reset are also capped in D1, keyed by `CF-Connecting-IP`, so a new isolate does not reset those counters.

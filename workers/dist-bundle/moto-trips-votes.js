@@ -41639,6 +41639,13 @@ CREATE TABLE IF NOT EXISTS ride_vote (
   created_at INTEGER NOT NULL DEFAULT (strftime('%s','now')),
   UNIQUE (kind, item, user_id)
 );
+
+CREATE TABLE IF NOT EXISTS "rateLimit" (
+  id TEXT NOT NULL PRIMARY KEY,
+  key TEXT NOT NULL UNIQUE,
+  count INTEGER NOT NULL,
+  lastRequest INTEGER NOT NULL
+);
 `;
 
 // node_modules/better-auth/dist/crypto/random.mjs
@@ -58373,7 +58380,19 @@ function createAuth(env2) {
     },
     plugins: [bearer()],
     trustedOrigins: ORIGINS,
-    rateLimit: { enabled: false },
+    advanced: {
+      ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] }
+    },
+    rateLimit: {
+      enabled: true,
+      storage: "database",
+      window: 60,
+      max: 100,
+      customRules: {
+        "/sign-in/email": { window: 60, max: 5 },
+        "/sign-up/email": { window: 60, max: 3 }
+      }
+    },
     telemetry: { enabled: false },
     user: {
       additionalFields: {
@@ -58564,6 +58583,25 @@ async function loadInvite(env2, raw) {
   if (Number(row.expires_at) < Math.floor(Date.now() / 1e3)) return { error: "This link has expired." };
   return { row, hash: hash2 };
 }
+async function strictAcceptLimited(env2, ip, bucket) {
+  const key = bucket + ":" + ip;
+  const now2 = Date.now();
+  const windowMs = 6e4;
+  const max = 5;
+  const row = await env2.DB.prepare('SELECT count, lastRequest FROM "rateLimit" WHERE key = ?').bind(key).first();
+  if (!row) {
+    await env2.DB.prepare('INSERT INTO "rateLimit" (id, key, count, lastRequest) VALUES (?, ?, 1, ?)').bind(crypto.randomUUID(), key, now2).run();
+    return false;
+  }
+  const last = Number(row.lastRequest);
+  if (now2 - last >= windowMs) {
+    await env2.DB.prepare('UPDATE "rateLimit" SET count = 1, lastRequest = ? WHERE key = ?').bind(now2, key).run();
+    return false;
+  }
+  if (Number(row.count) >= max) return true;
+  await env2.DB.prepare('UPDATE "rateLimit" SET count = ?, lastRequest = ? WHERE key = ?').bind(Number(row.count) + 1, now2, key).run();
+  return false;
+}
 async function signInResponse(auth, request, email3, password, origin) {
   const res = await auth.api.signInEmail({
     body: { email: email3, password },
@@ -58631,6 +58669,11 @@ var index_default = {
           role: row.role,
           displayName: row.display_name || ""
         }, 200, origin);
+      }
+      if (request.method === "POST" && (url2.pathname === "/invite/accept" || url2.pathname === "/reset/accept")) {
+        if (await strictAcceptLimited(env2, ip, url2.pathname)) {
+          return json2({ error: "Too many requests. Wait a minute and try again." }, 429, origin);
+        }
       }
       if (request.method === "POST" && url2.pathname === "/invite/accept") {
         const read = await readBody(request, origin);
