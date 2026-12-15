@@ -3,7 +3,7 @@
 // Needs the miniflare and playwright-core packages, and the static site on http://127.0.0.1:8765.
 import { createRequire } from "node:module";
 import { execSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 
 function loadDeps() {
@@ -33,6 +33,10 @@ function check(name, cond, extra) {
 function token() {
   const bytes = webcrypto.getRandomValues(new Uint8Array(32));
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function sha256Hex(text) {
+  const digest = await webcrypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 function strings(v, acc = []) {
   if (typeof v === "string") acc.push(v);
@@ -95,6 +99,9 @@ function emptyVoters(json) {
 try {
   const db = await mf.getD1Database("DB");
   await db.prepare(SCHEMA).run();
+  const migration = readFileSync(new URL("./migrations/001_voter_ip_tokens.sql", import.meta.url), "utf8")
+    .split("\n").filter((line) => line.trim() && !line.trim().startsWith("--")).join("\n");
+  await db.prepare(migration).run();
   log("schema ready");
 
   // Existing row with a stored name must stay and must not leak.
@@ -159,18 +166,10 @@ try {
   const mineAfter = await call("/mine", { method: "POST", origin: ALLOWED[1], body: { token: a } });
   check("mine empty after unvote", mineAfter.json.trip.length === 0, mineAfter.text);
 
-  // Legacy Render client: name in, no name out, same name can unvote, a different name cannot.
   const leg = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.3", body: { name: "Quinn", kind: "road", item: "lolo-pass", vote: true } });
-  check("legacy vote 200", leg.status === 200 && leg.json.road["lolo-pass"].count === 1 && emptyVoters(leg.json), leg.text);
-  check("legacy response has no name", !containsName(leg.json, "Quinn"));
-  const legRow = await db.prepare("SELECT voter_name, voter_key FROM votes WHERE kind = ? AND item = ?").bind("road", "lolo-pass").all();
-  check("legacy row stores hash not name", legRow.results.length === 1 && legRow.results[0].voter_name === "" && !legRow.results[0].voter_key.toLowerCase().includes("quinn"), JSON.stringify(legRow.results));
-  const legAgain = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.3", body: { name: "quinn", kind: "road", item: "lolo-pass", vote: true } });
-  check("legacy same name does not double count", legAgain.json.road["lolo-pass"].count === 1);
-  const legOther = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.4", body: { name: "Riley", kind: "road", item: "lolo-pass", vote: false } });
-  check("legacy other name cannot unvote", legOther.json.road["lolo-pass"].count === 1);
-  const legUndo = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.3", body: { name: "Quinn", kind: "road", item: "lolo-pass", vote: false } });
-  check("legacy same name can unvote", legUndo.json.road["lolo-pass"].count === 0, JSON.stringify(legUndo.json.road["lolo-pass"]));
+  check("legacy name vote 400", leg.status === 400 && leg.json.error === "token must be 64 hex characters" && leg.headers.get("access-control-allow-origin") === ALLOWED[0], leg.text);
+  const legCounts = await call("/votes", { origin: ALLOWED[0], ip: "10.0.0.31" });
+  check("legacy name did not count", legCounts.json.road["lolo-pass"].count === 0, JSON.stringify(legCounts.json.road["lolo-pass"]));
 
   // Old page functions against a counts-only payload: no throw, counts readable, names not listed.
   const oldState = (await call("/votes", { origin: ALLOWED[0] })).json;
@@ -193,16 +192,41 @@ try {
   check("invalid JSON 400", bad.status === 400 && bad.json.error === "invalid JSON");
   const big = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", raw: "{" + "a".repeat(1001) });
   check("large body 413", big.status === 413);
-  const badKind = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { name: "Quinn", kind: "nope", item: "italy", vote: true } });
+  const shapeToken = token();
+  const badKind = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: shapeToken, kind: "nope", item: "italy", vote: true } });
   check("invalid kind 400", badKind.status === 400 && badKind.json.error === "invalid kind");
-  const badItem = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { name: "Quinn", kind: "trip", item: "atlantis", vote: true } });
+  const badItem = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: shapeToken, kind: "trip", item: "atlantis", vote: true } });
   check("unknown item 400", badItem.status === 400 && badItem.json.error === "unknown item");
-  const badVote = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { name: "Quinn", kind: "trip", item: "italy", vote: "yes" } });
+  const badVote = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: shapeToken, kind: "trip", item: "italy", vote: "yes" } });
   check("vote must be boolean 400", badVote.status === 400 && badVote.json.error === "vote must be true or false");
-  const badName = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { name: "123", kind: "trip", item: "italy", vote: true } });
-  check("legacy bad name 400", badName.status === 400 && badName.json.error === "Please use a first name of 1 to 24 letters.");
   const badToken = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.0.0.5", body: { token: "nope", kind: "trip", item: "italy", vote: true } });
   check("bad token 400", badToken.status === 400 && badToken.json.error === "token must be 64 hex characters");
+
+  const capIp = "10.4.4.4";
+  let sixth = null;
+  for (let i = 0; i < 6; i++) {
+    const r = await call("/vote", { method: "POST", origin: ALLOWED[1], ip: capIp, body: { token: token(), kind: "trip", item: "big-bend", vote: true } });
+    if (i < 5) check("new token " + (i + 1) + " accepted", r.status === 200 && r.json.trip["big-bend"].count === i + 1, r.text);
+    else sixth = r;
+  }
+  check("6th new token from one IP rejected", sixth.status === 429 && sixth.headers.get("access-control-allow-origin") === ALLOWED[1] && sixth.json.trip === undefined, sixth.text);
+  const capCounts = await call("/votes", { origin: ALLOWED[1], ip: "10.0.0.41" });
+  check("6th token did not count", capCounts.json.trip["big-bend"].count === 5, JSON.stringify(capCounts.json.trip["big-bend"]));
+  const againToken = (await db.prepare("SELECT token_hash FROM voter_ip_tokens LIMIT 1").first());
+  const storedIps = await db.prepare("SELECT ip_hash FROM voter_ip_tokens").all();
+  check("IP stored only as a hash", storedIps.results.length > 0 && storedIps.results.every((r) => r.ip_hash !== capIp && /^[0-9a-f]{64}$/.test(r.ip_hash)) && againToken, JSON.stringify(storedIps.results.slice(0, 2)));
+  const returnToken = token();
+  const firstOfCap = await call("/vote", { method: "POST", origin: ALLOWED[1], ip: capIp, body: { token: returnToken, kind: "road", item: "lolo-pass", vote: true } });
+  check("6th token still blocked on another item", firstOfCap.status === 429, firstOfCap.text);
+  const salt = readFileSync(new URL("./moto-trips-votes.js", import.meta.url), "utf8").match(/IP_SALT = "([^"]+)"/)[1];
+  const oldIp = "10.5.5.5";
+  const oldHash = await sha256Hex(salt + ":" + oldIp);
+  const oldAt = Math.floor(Date.now() / 1000) - 3 * 86400;
+  for (let i = 0; i < 5; i++) {
+    await db.prepare("INSERT INTO voter_ip_tokens (ip_hash, token_hash, created_at) VALUES (?, ?, ?)").bind(oldHash, await sha256Hex("old-" + i), oldAt).run();
+  }
+  const aged = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: oldIp, body: { token: token(), kind: "trip", item: "italy", vote: true } });
+  check("tokens older than 24h do not fill the cap", aged.status === 200 && aged.json.trip.italy.count === 1, aged.text);
 
   let limited = 0;
   for (let i = 0; i < 31; i++) {
@@ -212,6 +236,19 @@ try {
   check("rate limit 429 on the 31st write", limited === 31, "first 429 at " + limited);
   const otherIp = await call("/vote", { method: "POST", origin: ALLOWED[0], ip: "10.9.9.10", body: { token: b, kind: "trip", item: "vietnam", vote: true } });
   check("other IP still allowed", otherIp.status === 200 && otherIp.json.trip.vietnam.count === 2, otherIp.text);
+
+  let readLimited = 0;
+  for (let i = 0; i < 121; i++) {
+    const r = await call("/votes", { origin: ALLOWED[1], ip: "10.6.6.6" });
+    if (r.status === 429) {
+      readLimited = i + 1;
+      check("read 429 has CORS", r.headers.get("access-control-allow-origin") === ALLOWED[1] && r.json.error === "Too many requests. Wait a minute and try again.", r.text);
+      break;
+    }
+  }
+  check("read 429 on the 121st request", readLimited === 121, "first 429 at " + readLimited);
+  const mineLimited = await call("/mine", { method: "POST", origin: ALLOWED[0], ip: "10.6.6.6", body: { token: a } });
+  check("POST /mine shares the read limit", mineLimited.status === 429 && mineLimited.headers.get("access-control-allow-origin") === ALLOWED[0], mineLimited.text);
 
   // Browser: new vote.js and the Render main vote.js, both against this worker.
   await db.prepare("DELETE FROM votes").run();
@@ -278,16 +315,14 @@ try {
   await oldPage.locator("#trips article.trip .votebtn").nth(1).click();
   await oldPage.waitForFunction(() => {
     const total = document.querySelector("#trip-votes .vttotal");
-    const names = [...document.querySelectorAll("#trip-votes .vtvoters")].map((el) => el.textContent || "");
-    return total && total.textContent === "1" && names.length > 0 && names.every((t) => t.includes("No votes yet"));
+    const status = document.querySelector(".vstatus");
+    return total && total.textContent === "0" && status && /could not save/i.test(status.textContent);
   });
   const oldBody = JSON.parse(oldPosts.find((p) => p.path === "/vote").body);
-  check("main vote.js still posts name kind item vote", oldBody.name === "Quinn" && oldBody.kind === "trip" && oldBody.item === "moab-telluride" && oldBody.vote === true, JSON.stringify(oldBody));
+  check("main vote.js name vote is rejected", oldBody.name === "Quinn" && oldBody.token === undefined && (await oldPage.locator("#trip-votes .vttotal").innerText()) === "0", JSON.stringify(oldBody));
   const oldTotals = await oldPage.locator("#trip-votes").innerText();
   check("main page does not list Quinn from the worker", !oldTotals.includes("Quinn"), oldTotals.slice(0, 400));
   check("main vote.js has no script errors", oldErrors.length === 0, oldErrors.join(" | "));
-  const statusText = await oldPage.locator(".vstatus").first().innerText();
-  check("main page is not in the failure state", !/not available|could not/i.test(statusText), statusText);
   await browser.close();
 
   log(failed ? "FAILED " + failed : "ALL PASSED");

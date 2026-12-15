@@ -1,36 +1,42 @@
 // moto-trips-votes: shared voting for the 2027 trip pages.
 // Deploy this file as the Cloudflare Worker. D1 binding name: DB.
 //
-// No schema change. The existing `votes` table already has
-// kind, item, voter_key, voter_name, created_at and UNIQUE(kind, item, voter_key).
-// New rows store a SHA-256 hex digest in voter_key and an empty voter_name.
-// voter_name is never selected and is never returned. Existing rows are left as they are.
+// votes: kind, item, voter_key, voter_name, created_at, UNIQUE(kind, item, voter_key).
+// voter_key is a SHA-256 hex digest of the browser token. voter_name is stored empty
+// and is never selected.
+// voter_ip_tokens: see workers/migrations/001_voter_ip_tokens.sql. The worker creates
+// that table if it is missing. ip_hash is a salted SHA-256 of the IP, never the raw IP.
 //
-// GET / and GET /votes return counts only, with voters: [] so the Render page on main
-// can still read the payload. POST /vote accepts {token, kind, item, vote} or the
-// legacy {name, kind, item, vote}. POST /mine {token} returns the item ids that token voted for.
+// GET / and GET /votes return counts only, with voters: [].
+// POST /mine {token} returns {trip:[ids], road:[ids]}.
+// POST /vote accepts only {token, kind, item, vote}. A name-only body is 400.
 const ORIGINS = ["https://moto-trips-2027.onrender.com", "https://five-moto-trips.apps.grok.bot"];
+const IP_SALT = "moto-trips-votes-ip-v1";
 const ITEMS = {
   trip: ["big-bend", "moab-telluride", "italy", "vietnam", "nepal"],
   road: ["tail-of-the-dragon", "blue-ridge-parkway", "beartooth-highway", "million-dollar-highway", "pacific-coast-highway", "cherohala-skyway", "lolo-pass", "utah-scenic-byway", "twisted-sisters", "iron-mountain-road"],
 };
-const MAX_NAME = 24;
-const RATE_MAX = 30;          // writes per IP per window
+const WRITE_MAX = 30;         // votes per IP per window
+const READ_MAX = 120;         // reads per IP per window
 const RATE_WINDOW = 60_000;   // ms
+const TOKEN_WINDOW = 86_400;  // seconds
+const TOKEN_MAX = 5;          // distinct new tokens per IP per TOKEN_WINDOW
 const RATE_KEYS = 5000;       // bounded memory
 const hits = new Map();
+let schemaReady = null;
 
-function limited(ip) {
+function hit(bucket, ip, max) {
   const now = Date.now();
-  let e = hits.get(ip);
+  const key = bucket + "\0" + ip;
+  let e = hits.get(key);
   if (!e || now - e.start > RATE_WINDOW) { e = { start: now, n: 0 }; }
   e.n++;
-  hits.delete(ip);
-  hits.set(ip, e);
-  if (hits.size > RATE_KEYS) { // drop oldest entries
+  hits.delete(key);
+  hits.set(key, e);
+  if (hits.size > RATE_KEYS) {
     for (const k of hits.keys()) { hits.delete(k); if (hits.size <= RATE_KEYS * 0.8) break; }
   }
-  return e.n > RATE_MAX;
+  return e.n > max;
 }
 
 function cors(origin) {
@@ -47,15 +53,6 @@ function json(data, status, origin) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(origin) } });
 }
 
-function cleanName(raw) {
-  if (typeof raw !== "string") return null;
-  const name = raw.normalize("NFKC").replace(/\s+/g, " ").trim();
-  if (name.length < 1 || name.length > MAX_NAME) return null;
-  if (!/^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(name)) return null;
-  return name;
-}
-const keyOf = (name) => name.toLocaleLowerCase("en-US");
-
 function cleanToken(raw) {
   if (typeof raw !== "string") return null;
   const token = raw.trim().toLowerCase();
@@ -66,6 +63,15 @@ function cleanToken(raw) {
 async function sha256Hex(text) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function ensureSchema(env) {
+  if (!schemaReady) {
+    schemaReady = env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS voter_ip_tokens (ip_hash TEXT NOT NULL, token_hash TEXT NOT NULL, created_at INTEGER NOT NULL DEFAULT (strftime('%s','now')), PRIMARY KEY (ip_hash, token_hash))"
+    ).run().catch((err) => { schemaReady = null; throw err; });
+  }
+  return schemaReady;
 }
 
 async function readBody(request, origin) {
@@ -83,7 +89,6 @@ async function readBody(request, origin) {
 }
 
 async function totals(env) {
-  // Count rows only. Do not select voter_name or voter_key.
   const { results } = await env.DB.prepare("SELECT kind, item FROM votes").all();
   const out = { trip: {}, road: {}, totals: { trip: 0, road: 0 } };
   for (const k of Object.keys(ITEMS)) for (const id of ITEMS[k]) out[k][id] = { count: 0, voters: [] };
@@ -109,14 +114,21 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const url = new URL(request.url);
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     // Browser calls from other sites are refused; same-origin/no-origin requests (curl) are allowed to read/write but CORS hides responses from other sites.
     if (origin && !ORIGINS.includes(origin)) return json({ error: "origin not allowed" }, 403, origin);
 
+    if (request.method === "GET" && url.pathname === "/health") return json({ ok: true }, 200, origin);
+
+    const isRead = (request.method === "GET" && (url.pathname === "/" || url.pathname === "/votes")) || (request.method === "POST" && url.pathname === "/mine");
+    if (isRead && hit("read", ip, READ_MAX)) {
+      return json({ error: "Too many requests. Wait a minute and try again." }, 429, origin);
+    }
+
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/votes")) {
       return json(await totals(env), 200, origin);
     }
-    if (request.method === "GET" && url.pathname === "/health") return json({ ok: true }, 200, origin);
 
     if (request.method === "POST" && url.pathname === "/mine") {
       const read = await readBody(request, origin);
@@ -127,30 +139,31 @@ export default {
     }
 
     if (request.method === "POST" && url.pathname === "/vote") {
-      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-      if (limited(ip)) return json({ error: "Too many votes just now. Wait a minute and try again." }, 429, origin);
+      if (hit("write", ip, WRITE_MAX)) return json({ error: "Too many votes just now. Wait a minute and try again." }, 429, origin);
       const read = await readBody(request, origin);
       if (read.error) return read.error;
       const body = read.body;
+      const token = cleanToken(body.token);
+      if (!token) return json({ error: "token must be 64 hex characters" }, 400, origin);
       const kind = body.kind;
       if (kind !== "trip" && kind !== "road") return json({ error: "invalid kind" }, 400, origin);
       if (typeof body.item !== "string" || !ITEMS[kind].includes(body.item)) return json({ error: "unknown item" }, 400, origin);
       if (typeof body.vote !== "boolean") return json({ error: "vote must be true or false" }, 400, origin);
 
-      let voterKey;
-      if (body.token !== undefined && body.token !== null && body.token !== "") {
-        const token = cleanToken(body.token);
-        if (!token) return json({ error: "token must be 64 hex characters" }, 400, origin);
-        voterKey = await sha256Hex(token);
-      } else {
-        // Legacy Render page: it still posts a first name and no token. Hash the name
-        // so the table does not keep it, and do not write voter_name.
-        const name = cleanName(body.name);
-        if (!name) return json({ error: "Please use a first name of 1 to 24 letters." }, 400, origin);
-        voterKey = await sha256Hex("legacy-name:" + keyOf(name));
-      }
-
+      await ensureSchema(env);
+      const voterKey = await sha256Hex(token);
+      const ipHash = await sha256Hex(IP_SALT + ":" + ip);
       if (body.vote) {
+        const cutoff = Math.floor(Date.now() / 1000) - TOKEN_WINDOW;
+        const knownVote = await env.DB.prepare("SELECT 1 AS x FROM votes WHERE voter_key = ? LIMIT 1").bind(voterKey).first();
+        const knownIp = await env.DB.prepare("SELECT 1 AS x FROM voter_ip_tokens WHERE ip_hash = ? AND token_hash = ? AND created_at >= ? LIMIT 1").bind(ipHash, voterKey, cutoff).first();
+        if (!knownVote && !knownIp) {
+          const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM voter_ip_tokens WHERE ip_hash = ? AND created_at >= ?").bind(ipHash, cutoff).first();
+          if (Number(row && row.n) >= TOKEN_MAX) {
+            return json({ error: "Too many new voters from this network today. Try again tomorrow." }, 429, origin);
+          }
+          await env.DB.prepare("INSERT INTO voter_ip_tokens (ip_hash, token_hash) VALUES (?, ?) ON CONFLICT(ip_hash, token_hash) DO UPDATE SET created_at = strftime('%s','now')").bind(ipHash, voterKey).run();
+        }
         await env.DB.prepare(
           "INSERT INTO votes (kind, item, voter_key, voter_name) VALUES (?, ?, ?, '') ON CONFLICT(kind, item, voter_key) DO NOTHING"
         ).bind(kind, body.item, voterKey).run();
