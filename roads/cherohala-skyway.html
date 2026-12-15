@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cherohala Skyway · Legendary Roads</title>
+<meta name="description" content="Deep-dive riding guide to Cherohala Skyway: route, season, stays, food and nearby roads.">
+<style>
+:root{--ink:#1d1b19;--mute:#5f5a54;--line:#e6e0d8;--bg:#faf7f2;--card:#fff;--accent:#8a3a1f;--accent2:#5e2a16;--sand:#f1e9dc;--warn:#b4381e;--warnbg:#fbece7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent2)}
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:#241b17 center/cover no-repeat;overflow:hidden}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.72) 100%)}
+.hero .in{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:72px 20px 36px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:8px 0 12px}
+.hero p{margin:0;font-size:18px;max-width:34em}
+.hero .where{font-size:15px;opacity:.9;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:14px}
+.credit{max-width:860px;margin:6px auto 0;padding:0 20px;font-size:11.5px;color:var(--mute)}
+.credit a{color:var(--mute)}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:8px}
+nav .in{max-width:860px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav a{white-space:nowrap;padding:12px 10px;font-size:14px;text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--accent)}
+nav a.home{font-weight:700;color:var(--accent2)}
+main{max-width:860px;margin:0 auto;padding:8px 20px 56px}
+section{padding-top:36px;scroll-margin-top:52px}
+h2{font-size:26px;margin:0 0 14px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:24px;font-weight:700;line-height:1.15}
+.big.sm{font-size:18px}
+.lab{font-size:13px;color:var(--mute);margin-top:4px}
+.note{background:var(--sand);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn strong{color:var(--warn)}
+dl.kv{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+dl.kv dt{font-weight:700;color:var(--accent2)}
+dl.kv dd{margin:0}
+@media(max-width:600px){dl.kv{grid-template-columns:1fr;gap:2px}dl.kv dd{margin-bottom:8px}}
+ul.c{margin:0;padding-left:20px}
+ul.c li{margin:5px 0}
+.sub{color:var(--mute);font-size:14.5px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pc .ph{display:block;position:relative;aspect-ratio:3/2;background:var(--sand);overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h4{margin:0;font-size:16.5px;line-height:1.25}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pc .meta:empty{display:none}
+.tier{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:var(--sand);border-radius:999px;padding:3px 9px;color:var(--accent2)}
+.pr{font-size:13px;color:var(--accent2);font-weight:600}
+.pr.so{color:var(--mute);font-weight:500}
+.pc .d{font-size:14px;color:#3b3b3b;margin:0}
+.pc .cap{font-size:12px;color:var(--mute);font-style:italic;margin:0}
+.pc .vl{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;word-break:break-all}
+.pc .vl a{color:var(--accent2);text-decoration:none;border-bottom:1px solid currentColor}
+.pc .cr{font-size:11px;color:var(--mute);line-height:1.3}
+.pc .cr a{color:var(--mute)}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.pairs a{margin-right:12px}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+ul.src{padding-left:18px;font-size:14.5px}
+footer{background:#241b17;color:#e9e1d6;padding:34px 20px;text-align:center;font-size:14px}
+footer .q{font-size:20px;font-weight:700;color:#fff;margin-bottom:8px}
+footer a{color:#f2c9bd}
+footer .src{max-width:860px;margin:14px auto 0;font-size:12.5px;opacity:.9}
+.small{font-size:13px;color:var(--mute)}
+@media (max-width:520px){main{padding:4px 16px 48px}.hero{min-height:56vh}}
+@media print{nav,.btn{display:none}.hero{min-height:auto;color:#000;background:none}.hero::before{display:none}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<header class="hero">
+  <img class="bg" src="../img/roads/cherohala-skyway.webp" alt="Cherohala Skyway">
+  <div class="in">
+    <div class="eyebrow">Legendary road 6 of 10 · Tellico Plains, TN to Robbinsville, NC</div>
+    <h1>Cherohala Skyway</h1>
+    <p>A 43-mile National Scenic Byway over high mountains, with sweeping corners and ridge views.</p>
+    <div class="chips">
+      <span class="chip">43 mi (published)</span><span class="chip">Best: Spring–fall</span><span class="chip">Base: Tellico Plains, TN or Robbinsville, NC</span><span class="chip">877 mi from Edmond</span>
+    </div>
+  </div>
+</header>
+<div class="credit">Photo: David Ratledge, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Autumn_Leaves_-_Cherohala_Skyway,_Tennessee_-_November_2,_2014.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div>
+<nav><div class="in"><a class="home" href="../index.html#roads">All trips · Legendary Roads</a><a href="#glance">At a glance</a><a href="#route">Route</a><a href="#when">When to ride</a><a href="#stay">Where to stay</a><a href="#eat">Eat and drink</a><a href="#see">See and do</a><a href="#pair">Pair it with</a><a href="#getting">Getting there</a><a href="#sources">Sources</a></div></nav>
+
+<main>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="grid">
+    <div class="card"><div class="big">43 mi (published)</div><div class="lab">Distance</div></div><div class="card"><div class="big sm">Spring through fall; fall color late September to October.</div><div class="lab">Best months</div></div><div class="card"><div class="big sm">Tellico Plains, TN or Robbinsville, NC</div><div class="lab">Base town</div></div><div class="card"><div class="big sm">877 mi / 16 h drive from Edmond to Tellico Plains (OSRM).</div><div class="lab">From Edmond, OK</div></div><div class="card"><div class="big sm">Knoxville McGhee Tyson (TYS), about 49 mi / 1.2 h to Tellico Plains (OSRM).</div><div class="lab">Nearest airport</div></div>
+  </div>
+  <div class="note"><strong>Not booked yet.</strong> A research guide for the riding group. Nothing has been reserved and no property has been contacted. Prices are estimates from the source named, seen Dec 14, 2026, not quotes. Check current road conditions before riding.</div>
+</section>
+
+<section id="route">
+  <h2>The route</h2>
+  <div class="rm" data-src="cherohala-skyway.geojson"></div>
+<dl class="kv"><dt>Start and end</dt><dd>West: Tellico Plains, TN (TN 165). East: near Robbinsville, NC (NC 143 toward US 129).</dd><dt>Distance</dt><dd>Published length is 43 miles (USDA Forest Service). Tellico Plains to Robbinsville by OSRM is 51 mi, which includes the NC 143 approach into Robbinsville. The OpenStreetMap Cherohala Skyway relation covers 40.5 mi.</dd><dt>Suggested direction</dt><dd>Either way. West to east climbs from Tellico Plains and ends near the Dragon; east to west finishes in Tellico Plains.</dd><dt>Riding time</dt><dd>About 1.5 to 2 hours without stops; half a day with overlooks.</dd></dl>
+  <noscript><p class="small">The interactive route map needs JavaScript.</p></noscript>
+</section>
+
+<section id="when">
+  <h2>When to ride, closures and fees</h2>
+  <dl class="kv"><dt>Best months</dt><dd>Spring through fall; fall color late September to October. No seasonal gate, but snow, ice and freezing fog can close it for a day or two in winter.</dd><dt>Closures</dt><dd>No seasonal gate (passopenings.com, citing Cherokee National Forest). Weather closures happen in winter.</dd><dt>Tolls, fees, permits</dt><dd>Free. No tolls.</dd><dt>Fuel</dt><dd>No fuel or food on the Skyway. Fill up in Tellico Plains or Robbinsville.</dd></dl>
+<h3>Hazards and enforcement</h3><ul><li>Fog and sudden weather changes at elevation.</li><li>Wildlife.</li><li>No services and limited cell coverage.</li></ul>
+</section>
+
+<section id="stay">
+  <h2>Where to stay: Tellico Plains, TN or Robbinsville, NC</h2>
+  <p class="sub">Prices are estimates from the source named, seen Dec 14, 2026. Confirm bike parking when booking.</p><div class="grid cards"><article class="pc"><a class="ph" href="https://www.lodgeattellico.com/driving-enthusiasts" rel="noopener noreferrer" target="_blank"><img alt="Lodge at Tellico" height="533" loading="lazy" src="../images/places/lodgetellico.og.webp" width="800"/></a><div class="pb"><div class="meta"><span class="tier">Mid, rider pick</span><span class="pr">From $165/night (KAYAK listing, seen Dec 14, 2026; date-dependent)</span></div><h4>Lodge at Tellico</h4><p class="d">Rider owned and operated; enclosed, well-lit bike garage, bike wash and trailer parking.</p><div class="vl"><a href="https://www.lodgeattellico.com/driving-enthusiasts" rel="noopener noreferrer" target="_blank">lodgeattellico.com</a></div><div class="cr">Photo: <a href="https://www.lodgeattellico.com/driving-enthusiasts" rel="noopener noreferrer" target="_blank">lodgeattellico.com</a></div></div></article><article class="pc"><a class="ph" href="https://tellicoplainsinn.com/" rel="noopener noreferrer" target="_blank"><img alt="Tellico Plains town square" height="533" loading="lazy" src="../images/places/tellicoplainstown.c0.webp" width="800"/></a><div class="pb"><div class="meta"><span class="tier">Value, historic</span><span class="pr so">No rate shown (checked Dec 14, 2026)</span></div><h4>Tellico Plains Inn</h4><p class="d">Century-old inn with 9 rooms, renovated and reopened in 2023, in downtown Tellico Plains.</p><p class="cap">Pictured: Tellico Plains town square</p><div class="vl"><a href="https://tellicoplainsinn.com/" rel="noopener noreferrer" target="_blank">tellicoplainsinn.com</a></div><div class="cr">Photo: Brian Stansberry, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Tellico-Plains-town-square-tn.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://twowheelinn.com/" rel="noopener noreferrer" target="_blank"><img alt="North Main Street, downtown Robbinsville" height="533" loading="lazy" src="../images/places/robbinsvilletown.c0.webp" width="800"/></a><div class="pb"><div class="meta"><span class="tier">Mid, Robbinsville base</span><span class="pr so">No rate shown (checked Dec 14, 2026)</span></div><h4>Two Wheel Inn, Motorcycle Hotel</h4><p class="d">Motorcycle garage for each room; 15 mi from the Cherohala and 20 mi from the Dragon.</p><p class="cap">Pictured: North Main Street, downtown Robbinsville</p><div class="vl"><a href="https://twowheelinn.com/" rel="noopener noreferrer" target="_blank">twowheelinn.com</a></div><div class="cr">Photo: Harrison Keely, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:North_Main_Street_in_downtown_Robbinsville,_North_Carolina_01.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div></div></article></div>
+</section>
+
+<section id="eat">
+  <h2>Eat and drink</h2>
+  <div class="grid cards"><article class="pc"><a class="ph" href="https://www.discovertellico.com/dine" rel="noopener noreferrer" target="_blank"><img alt="Tellico Plains town square" height="533" loading="lazy" src="../images/places/tellicoplainstown.c0.webp" width="800"/></a><div class="pb"><div class="meta"></div><h4>Tellico Plains dining</h4><p class="d">Small-town restaurants around the Tellico Plains town square.</p><p class="cap">Pictured: Tellico Plains town square</p><div class="vl"><a href="https://www.discovertellico.com/dine" rel="noopener noreferrer" target="_blank">discovertellico.com</a></div><div class="cr">Photo: Brian Stansberry, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Tellico-Plains-town-square-tn.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://riderstops.com/stops/lynns-place-robbinsville/" rel="noopener noreferrer" target="_blank"><img alt="North Main Street, downtown Robbinsville" height="533" loading="lazy" src="../images/places/robbinsvilletown.c0.webp" width="800"/></a><div class="pb"><div class="meta"></div><h4>Robbinsville dining</h4><p class="d">Lynn's Place and other rider stops in Robbinsville.</p><p class="cap">Pictured: North Main Street, downtown Robbinsville</p><div class="vl"><a href="https://riderstops.com/stops/lynns-place-robbinsville/" rel="noopener noreferrer" target="_blank">riderstops.com</a></div><div class="cr">Photo: Harrison Keely, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:North_Main_Street_in_downtown_Robbinsville,_North_Carolina_01.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div></div></article></div>
+</section>
+
+<section id="see">
+  <h2>See and do nearby</h2>
+  <div class="grid cards"><article class="pc"><a class="ph" href="https://passopenings.com/cherohala-skyway/" rel="noopener noreferrer" target="_blank"><img alt="Santeetlah Overlook" height="533" loading="lazy" src="../images/places/cherohala2.c1.webp" width="800"/></a><div class="pb"><div class="meta"></div><h4>Santeetlah Overlook</h4><p class="d">High point of the Skyway, on the North Carolina side.</p><div class="vl"><a href="https://passopenings.com/cherohala-skyway/" rel="noopener noreferrer" target="_blank">passopenings.com</a></div><div class="cr">Photo: Ebyabe, CC BY 2.5, <a href="https://commons.wikimedia.org/wiki/File:North_Carolina_Cherohala_Santeelah01.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://passopenings.com/cherohala-skyway/" rel="noopener noreferrer" target="_blank"><img alt="Joyce Kilmer Memorial Forest" height="533" loading="lazy" src="../images/places/kilmer.c0.webp" width="800"/></a><div class="pb"><div class="meta"></div><h4>Joyce Kilmer Memorial Forest</h4><p class="d">Old-growth forest near Robbinsville.</p><div class="vl"><a href="https://passopenings.com/cherohala-skyway/" rel="noopener noreferrer" target="_blank">passopenings.com</a></div><div class="cr">Photo: Notneb82, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Ancient_Tulip-tree_grove_in_Joyce_Kilmer_Memorial_Forest.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://www.fs.usda.gov/r08/cherokee/recreation/cherohala-skyway" rel="noopener noreferrer" target="_blank"><img alt="A road near Tellico Plains, the Skyway western end" height="533" loading="lazy" src="../images/places/cherohala2.c2.webp" width="800"/></a><div class="pb"><div class="meta"></div><h4>Cherohala Skyway Visitor Center, Tellico Plains</h4><p class="d">Visitor center at the west end.</p><p class="cap">Pictured: A road near Tellico Plains, the Skyway western end</p><div class="vl"><a href="https://www.fs.usda.gov/r08/cherokee/recreation/cherohala-skyway" rel="noopener noreferrer" target="_blank">fs.usda.gov</a></div><div class="cr">Photo: Sogospelman at English Wikipedia, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Road_near_Tellico_Plains.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a></div></div></article></div>
+</section>
+
+<section id="pair">
+  <h2>Pair it with</h2>
+  <p>Tail of the Dragon (Robbinsville end) and the Blue Ridge Parkway via Cherokee.</p><p class="pairs"> <a href="tail-of-the-dragon.html">Guide: Tail of the Dragon</a> <a href="blue-ridge-parkway.html">Guide: Blue Ridge Parkway</a></p>
+</section>
+
+<section id="getting">
+  <h2>Getting there</h2>
+  <dl class="kv"><dt>From Edmond, OK</dt><dd>About 877 mi / 16 h drive from Edmond to Tellico Plains (OSRM).</dd><dt>Nearest airport</dt><dd>Knoxville McGhee Tyson (TYS), about 49 mi / 1.2 h to Tellico Plains (OSRM).</dd></dl>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="src"><li><a href="https://www.fs.usda.gov/r08/cherokee/recreation/cherohala-skyway" rel="noopener noreferrer" target="_blank">fs.usda.gov</a></li><li><a href="https://passopenings.com/cherohala-skyway/" rel="noopener noreferrer" target="_blank">passopenings.com</a></li><li><a href="https://www.lodgeattellico.com/driving-enthusiasts" rel="noopener noreferrer" target="_blank">lodgeattellico.com</a></li></ul>
+</section>
+
+<div class="pn"><a href="pacific-coast-highway.html">← Pacific Coast Highway (CA 1)</a><a href="../index.html#roads">All 10 roads</a><a href="lolo-pass.html">Lolo Pass (US 12) →</a></div>
+</main>
+
+<footer>
+  <div class="q">Questions: ask Jay</div>
+  <div><a href="../index.html#roads">Back to all trips · Legendary Roads</a></div>
+  <div class="src">Research guide for a private riding group. Nothing is booked. Prices are estimates with source and date seen, not quotes. Distances are computed with OSRM or measured from OpenStreetMap route geometry. Check current road conditions before riding.</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

@@ -104,11 +104,34 @@ table.cal td.light{font-weight:600}
 @media (max-width:360px){.year{grid-template-columns:1fr}}
 @media print{.year{grid-template-columns:repeat(4,1fr)}}
 /* CSS:CAL:END */
+/* CSS:ROADS:START */
+.viewbar{background:var(--bg);border-bottom:1px solid var(--line)}
+.viewbar .in{max-width:1040px;margin:0 auto;padding:14px 20px 12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.viewbar .vl{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.segtoggle{display:inline-flex;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.segtoggle a{display:inline-block;padding:9px 20px;border-radius:999px;text-decoration:none;font-weight:650;font-size:15px;color:var(--accent2);white-space:nowrap}
+.segtoggle a[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.segtoggle a:focus-visible{outline:3px solid #d9a58f;outline-offset:2px}
+.view-roads{display:none}
+span.navset{display:contents}
+body.show-roads span.navset.view-roads{display:contents}
+body:not(.show-roads) span.navset.view-roads{display:none}
+body.show-roads span.navset.view-trips{display:none}
+body.show-roads .view-trips,body.show-roads .hero-trips{display:none}
+body.show-roads .view-roads{display:block}
+body:not(.show-roads) .hero-roads{display:none}
+.trip .lab.hl{color:var(--accent2)}
+@media (max-width:520px){.viewbar .in{padding:12px 16px 10px}.segtoggle{width:100%}.segtoggle a{flex:1;text-align:center;padding:10px 8px}.viewbar .vl{display:none}}
+@media print{.viewbar{display:none}}
+/* CSS:ROADS:END */
+
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="roads/map.css">
 </head>
 <body>
 
-<header class="hero">
+<header class="hero hero-trips">
   <div class="hero-photos" aria-hidden="true">
     <div style="background-image:url(img/bigbend-ross-maxwell.jpg)"></div>
     <div style="background-image:url(img/moab-million-dollar-hwy.jpg);background-position:center 85%"></div>
@@ -130,15 +153,46 @@ table.cal td.light{font-weight:600}
   </div>
 </header>
 
-<nav><div class="in">
-  <a href="#calendar">2027 at a glance</a>
+<header class="hero hero-roads">
+  <div class="hero-photos" aria-hidden="true">
+    <div style="background-image:url(img/roads/tail-of-the-dragon.webp)"></div>
+    <div style="background-image:url(img/roads/million-dollar-highway.webp)"></div>
+    <div style="background-image:url(img/roads/beartooth-highway.webp)"></div>
+    <div style="background-image:url(img/roads/pacific-coast-highway.webp)"></div>
+    <div style="background-image:url(img/roads/blue-ridge-parkway.webp)"></div>
+  </div>
+  <div class="in">
+    <div class="eyebrow">Ten legendary US motorcycle roads</div>
+    <h1>The legendary roads, side by side</h1>
+    <p>The ten roads from the bucket-list reel, each with a deep-dive guide: route, season, closures, base towns, stays and food, and how far each is from Edmond, Oklahoma.</p>
+    <div class="chips">
+      <span class="chip">Southeast · Dragon, Cherohala, Blue Ridge</span>
+      <span class="chip">Rockies · Beartooth, Lolo Pass, Million Dollar Highway</span>
+      <span class="chip">West · Byway 12, Big Sur</span>
+      <span class="chip">Texas · Twisted Sisters</span>
+      <span class="chip">Black Hills · Iron Mountain Road</span>
+    </div>
+  </div>
+</header>
+
+<div class="viewbar" id="viewbar">
+  <div class="in">
+    <span class="vl" id="viewbar-label">Show</span>
+    <div class="segtoggle" role="tablist" aria-labelledby="viewbar-label">
+      <a href="#trips" id="tab-trips" role="tab" aria-selected="true" aria-controls="view-trips" data-view="trips">Trips</a>
+      <a href="#roads" id="tab-roads" role="tab" aria-selected="false" aria-controls="view-roads" data-view="roads">Legendary Roads</a>
+    </div>
+  </div>
+</div>
+
+<nav><div class="in"><span class="view-trips navset"><a href="#calendar">2027 at a glance</a>
   <a href="#trips">The trips</a>
   <a href="#compare">Compare</a>
   <a href="#which">Which is which</a>
-  <a href="#open">What's open</a>
-</div></nav>
+  <a href="#open">What's open</a></span><span class="view-roads navset"><a href="#roads-glance">At a glance</a><a href="#roads-map">Where they are</a><a href="#roads">The legendary roads</a><a href="#roads-compare">Compare</a><a href="#roads-top">Top picks</a></span></div></nav>
 
 <main>
+<div id="view-trips" class="view-trips">
 
 <section id="glance">
   <h2>At a glance</h2>
@@ -615,6 +669,190 @@ table.cal td.light{font-weight:600}
   <figcaption>Passo Giau, Dolomites. Photo: Kallerna, CC BY-SA 4.0, via Wikimedia Commons. Hero photos: Ross Maxwell Scenic Drive, Big Bend, Jonathan Cutrer, CC BY 2.0; Passo Giau, Kallerna, CC BY-SA 4.0; Khau Pha Pass, Doan Tuan, CC0.</figcaption>
 </figure>
 
+</div>
+
+<div id="view-roads" class="view-roads">
+<section id="roads-glance">
+  <h2>At a glance</h2>
+  <div class="grid">
+    <div class="card"><div class="big">10 roads</div><div class="lab">From the "Top 10 Legendary US Motorcycle Roads" reel by moto_riders_universe</div></div>
+    <div class="card"><div class="big">510 mi</div><div class="lab">Closest base to Edmond: Leakey, TX (Twisted Sisters)</div></div>
+    <div class="card"><div class="big">1,581 mi</div><div class="lab">Farthest base: Carmel-by-the-Sea, CA (Pacific Coast Highway)</div></div>
+    <div class="card"><div class="big">11.5–469 mi</div><div class="lab">Road lengths, from the Tail of the Dragon to the Blue Ridge Parkway</div></div>
+  </div>
+  <div class="note"><strong>Not booked yet.</strong> These are research guides for the riding group. Nothing has been reserved and no property has been contacted. Prices on the road pages are estimates from the source named, seen Dec 14, 2026. Distances are from Edmond, OK, computed with OSRM. Check current road conditions before riding.</div>
+</section>
+
+<section id="roads-map">
+  <h2>Where the roads are</h2>
+  <div class="rm" data-src="roads/all-roads.geojson"></div>
+</section>
+
+<section id="roads">
+  <h2>The legendary roads</h2>
+  <div class="trips">
+    <article class="trip">
+      <img src="img/roads/tail-of-the-dragon.webp" alt="Tail of the Dragon" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 1 of 10</span>
+        <h3>Tail of the Dragon · US 129 at Deals Gap, NC/TN border</h3>
+        <p>318 curves in 11 miles, with no intersections along the way. 318 curves in 11 miles through national forest, with no intersections or driveways along the route.</p>
+        <div class="lab">11.5 mi · Best: Apr–Jun, mid-Sep–Oct</div>
+        <div class="lab">Base: Robbinsville, NC (or right at Deals Gap) · about 918 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate. Temporary closures from downed trees, rockslides or crashes are posted on tailofthedragon.com.</div>
+        <div class="lab hl">Highlights: 318 curves in 11 miles · Rider resorts right at Deals Gap · Pairs with Cherohala Skyway</div>
+        <a class="mapthumb" href="roads/tail-of-the-dragon.html#route"><img src="img/map-road-tail-of-the-dragon.jpg" alt="Route map of Tail of the Dragon" loading="lazy"></a>
+        <a class="btn" href="roads/tail-of-the-dragon.html">Open the Tail of the Dragon page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/blue-ridge-parkway.webp" alt="Blue Ridge Parkway" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 2 of 10</span>
+        <h3>Blue Ridge Parkway · Rockfish Gap, VA to Cherokee, NC</h3>
+        <p>469 miles of ridge-top road with no stop signs or traffic lights. A slow, scenic 469-mile parkway along the Appalachian highlands with long-range vistas; popular with motorcyclists.</p>
+        <div class="lab">469 mi · Best: Spring–fall; Oct color</div>
+        <div class="lab">Base: Asheville, NC (mid-route) or Blowing Rock, NC · about 984 mi drive from Edmond</div>
+        <div class="lab">Closures: Winter weather closures are common. On Dec 14, 2026 NPS listed closures including Virginia MP 29.1 to 45.5 and 76.4 to 85.9, and much of the North Carolina stretch south of Mount Mitchell. The James River Bridge (MP 63.5 to 63.9) is closed for rehabilitation. Check the NPS road status page before riding.</div>
+        <div class="lab hl">Highlights: 469 miles, no stop lights · Linn Cove Viaduct · Asheville food and beer scene</div>
+        <a class="mapthumb" href="roads/blue-ridge-parkway.html#route"><img src="img/map-road-blue-ridge-parkway.jpg" alt="Route map of Blue Ridge Parkway" loading="lazy"></a>
+        <a class="btn" href="roads/blue-ridge-parkway.html">Open the Blue Ridge Parkway page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/beartooth-highway.webp" alt="Beartooth Highway" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 3 of 10</span>
+        <h3>Beartooth Highway · US 212, Red Lodge to Cooke City, MT (via Wyoming)</h3>
+        <p>Switchbacks up to a 10,947-ft pass and a treeless alpine plateau into Yellowstone's northeast gate. High alpine highway with stacked switchbacks and a treeless plateau above treeline, leading to Yellowstone's northeast entrance.</p>
+        <div class="lab">64 mi · Best: Jul–Sep (opens late May)</div>
+        <div class="lab">Base: Red Lodge, MT · about 1,209 mi drive from Edmond</div>
+        <div class="lab">Closures: Seasonal closure roughly mid-October to late May. Summer snowstorms can close it temporarily.</div>
+        <div class="lab hl">Highlights: 10,947-ft Beartooth Pass · Yellowstone northeast entrance · Chief Joseph Scenic Byway loop</div>
+        <a class="mapthumb" href="roads/beartooth-highway.html#route"><img src="img/map-road-beartooth-highway.jpg" alt="Route map of Beartooth Highway" loading="lazy"></a>
+        <a class="btn" href="roads/beartooth-highway.html">Open the Beartooth Highway page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/million-dollar-highway.webp" alt="Million Dollar Highway" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 4 of 10</span>
+        <h3>Million Dollar Highway · US 550, Ouray to Silverton, CO</h3>
+        <p>Cliff-cut lanes over 11,018-ft Red Mountain Pass, part of the San Juan Skyway. A narrow mountain highway over 11,018-ft Red Mountain Pass, carved into cliffs above steep drop-offs, part of the San Juan Skyway.</p>
+        <div class="lab">32 mi · Best: Summer–fall</div>
+        <div class="lab">Base: Ouray, CO (or Silverton) · about 805 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate; closures are event-driven (avalanche control, rockfall, mud). Severe flooding in July 2026 shut Red Mountain Pass for two days (CDOT, via passopenings.com). Check COtrip.</div>
+        <div class="lab hl">Highlights: Red Mountain Pass 11,018 ft · Ouray hot springs · San Juan Skyway loop</div>
+        <a class="mapthumb" href="roads/million-dollar-highway.html#route"><img src="img/map-road-million-dollar-highway.jpg" alt="Route map of Million Dollar Highway" loading="lazy"></a>
+        <a class="btn" href="roads/million-dollar-highway.html">Open the Million Dollar Highway page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/pacific-coast-highway.webp" alt="Pacific Coast Highway (CA 1)" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 5 of 10</span>
+        <h3>Pacific Coast Highway · Big Sur coast, California (Carmel to San Simeon)</h3>
+        <p>Two-lane cliff road above the Pacific, with the Bixby Creek Bridge. California's coastal highway; the Big Sur stretch is a two-lane cliff road above the Pacific with the Bixby Creek Bridge.</p>
+        <div class="lab">70 mi (Big Sur scenic section) · Best: Year-round; late Sep–Oct</div>
+        <div class="lab">Base: Carmel-by-the-Sea, CA (north) or Cambria / San Simeon (south) · about 1,581 mi drive from Edmond</div>
+        <div class="lab">Closures: Big Sur was open on Dec 14, 2026, but Caltrans listed several one-way traffic-control zones for slide and bridge work (e.g. Rocky Creek Bridge to Rocky Creek Viaduct through Feb 26, 2027; Point Sur area through Dec 31, 2026). Slides have closed the road for months in past years. Check Caltrans QuickMap.</div>
+        <div class="lab hl">Highlights: Bixby Creek Bridge · Big Sur cliffs and redwoods · Carmel dining</div>
+        <a class="mapthumb" href="roads/pacific-coast-highway.html#route"><img src="img/map-road-pacific-coast-highway.jpg" alt="Route map of Pacific Coast Highway" loading="lazy"></a>
+        <a class="btn" href="roads/pacific-coast-highway.html">Open the Pacific Coast Highway page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/cherohala-skyway.webp" alt="Cherohala Skyway" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 6 of 10</span>
+        <h3>Cherohala Skyway · Tellico Plains, TN to Robbinsville, NC</h3>
+        <p>A 43-mile National Scenic Byway over high mountains, with sweeping corners and ridge views. A 43-mile National Scenic Byway over 5,400-ft mountains, known for sweeping corners and ridge views; no services along the route.</p>
+        <div class="lab">43 mi (published) · Best: Spring–fall</div>
+        <div class="lab">Base: Tellico Plains, TN or Robbinsville, NC · about 877 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate (passopenings.com, citing Cherokee National Forest). Weather closures happen in winter.</div>
+        <div class="lab hl">Highlights: 43 miles of ridge-top sweepers · No services: fuel up first · Pairs with the Dragon</div>
+        <a class="mapthumb" href="roads/cherohala-skyway.html#route"><img src="img/map-road-cherohala-skyway.jpg" alt="Route map of Cherohala Skyway" loading="lazy"></a>
+        <a class="btn" href="roads/cherohala-skyway.html">Open the Cherohala Skyway page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/lolo-pass.webp" alt="Lolo Pass (US 12)" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 7 of 10</span>
+        <h3>Lolo Pass (US 12) · US 12, Kooskia, ID to Lolo, MT</h3>
+        <p>Mile after mile of river curves along the Lochsa, then over Lolo Pass into Montana. US 12 follows the Lochsa River through the Clearwater National Forest with mile after mile of river curves, crossing Lolo Pass into Montana.</p>
+        <div class="lab">136 mi · Best: Jun–Sep</div>
+        <div class="lab">Base: Missoula, MT (east end) or Lowell / Kooskia, ID · about 1,551 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate; winter snow, ice and occasional closures.</div>
+        <div class="lab hl">Highlights: 136 miles of river curves · Lochsa Lodge mid-route · Lolo Pass Visitor Center</div>
+        <a class="mapthumb" href="roads/lolo-pass.html#route"><img src="img/map-road-lolo-pass.jpg" alt="Route map of Lolo Pass (US 12)" loading="lazy"></a>
+        <a class="btn" href="roads/lolo-pass.html">Open the Lolo Pass (US 12) page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/utah-scenic-byway.webp" alt="Utah Scenic Byway 12" loading="lazy">
+      <div class="body">
+        <span class="tag open">Assumption: Byway 12</span>
+        <h3>Utah Scenic Byway (likely Scenic Byway 12) · US 89 near Panguitch to SR 24 near Torrey, UT</h3>
+        <p>Red-rock canyons, the exposed Hogback ridge, and Boulder Mountain at about 9,600 ft. The reel only says "Utah Scenic Byway"; this guide treats it as Scenic Byway 12, which is unconfirmed.</p>
+        <div class="lab">123 mi · Best: Late spring–fall</div>
+        <div class="lab">Base: Torrey, UT or Escalante / Boulder, UT · about 1,026 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate. Winter storms can make Boulder Mountain hazardous.</div>
+        <div class="lab hl">Highlights: The Hogback ridge · Bryce Canyon and Capitol Reef · Assumption: Scenic Byway 12</div>
+        <a class="mapthumb" href="roads/utah-scenic-byway.html#route"><img src="img/map-road-utah-scenic-byway.jpg" alt="Route map of Utah Scenic Byway (likely Scenic Byway 12)" loading="lazy"></a>
+        <a class="btn" href="roads/utah-scenic-byway.html">Open the Utah Scenic Byway (likely Scenic Byway 12) page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/twisted-sisters.webp" alt="The Twisted Sisters" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 9 of 10</span>
+        <h3>The Twisted Sisters · RM 335, 336 and 337, Texas Hill Country, around Leakey</h3>
+        <p>Three twisting ranch roads forming a roughly 100-mile loop through Camp Wood, Barksdale and Leakey. Three twisting Hill Country ranch roads forming a roughly 100-mile loop through Camp Wood, Barksdale, Leakey and Vanderpool.</p>
+        <div class="lab">99 mi loop · Best: Mar–May, Sep–Nov</div>
+        <div class="lab">Base: Leakey, TX · about 510 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal closures.</div>
+        <div class="lab hl">Highlights: ~100-mile loop from Leakey · Closest road to Edmond (510 mi) · Spring and fall riding</div>
+        <a class="mapthumb" href="roads/twisted-sisters.html#route"><img src="img/map-road-twisted-sisters.jpg" alt="Route map of The Twisted Sisters" loading="lazy"></a>
+        <a class="btn" href="roads/twisted-sisters.html">Open the The Twisted Sisters page</a>
+      </div>
+    </article>
+    <article class="trip">
+      <img src="img/roads/iron-mountain-road.webp" alt="Iron Mountain Road" loading="lazy">
+      <div class="body">
+        <span class="tag locked">Legendary road 10 of 10</span>
+        <h3>Iron Mountain Road · US 16A, Custer State Park to Mount Rushmore / Keystone, SD</h3>
+        <p>Three pigtail bridges and three one-lane tunnels, some framing Mount Rushmore. Black Hills road famous for three pigtail bridges and three one-lane tunnels, some of which frame Mount Rushmore.</p>
+        <div class="lab">17 mi · Best: Spring–fall</div>
+        <div class="lab">Base: Keystone, SD or Custer, SD · about 863 mi drive from Edmond</div>
+        <div class="lab">Closures: Periodic winter closures. Nearby Needles Highway closes with the first snow and reopens April 1 or later.</div>
+        <div class="lab hl">Highlights: Pigtail bridges and Rushmore tunnels · Needles Highway nearby · Custer State Park lodges</div>
+        <a class="mapthumb" href="roads/iron-mountain-road.html#route"><img src="img/map-road-iron-mountain-road.jpg" alt="Route map of Iron Mountain Road" loading="lazy"></a>
+        <a class="btn" href="roads/iron-mountain-road.html">Open the Iron Mountain Road page</a>
+      </div>
+    </article>
+  </div>
+  <p class="small" style="margin-top:12px">Route map thumbnails: map data © OpenStreetMap contributors. Card photos, all via Wikimedia Commons: Tail of the Dragon, William Klos, CC BY 2.0; Blue Ridge Parkway, Ron Cogswell, CC BY 2.0; Beartooth Highway, WizardFusion, Public domain; Million Dollar Highway, Reinhard Schön, CC BY-SA 3.0; Pacific Coast Highway, Diliff, CC BY-SA 3.0; Cherohala Skyway, David Ratledge, CC BY 4.0; Lolo Pass (US 12), the Lochsa River, which US 12 follows. Original uploader was John.paul.james at en.wikipedia, Public domain; Utah Scenic Byway (likely Scenic Byway 12), Crevans, Public domain; The Twisted Sisters, Larry D. Moore, CC BY 4.0; Iron Mountain Road, Kimon Berlin, CC BY 2.5.</p>
+</section>
+
+<section id="roads-compare">
+  <h2>At a glance: all 10 roads</h2>
+  <div class="tw"><table><thead><tr><th>#</th><th>Road</th><th>Distance</th><th>Best months</th><th>Base town</th><th>From Edmond</th></tr></thead><tbody><tr><td>1</td><td><a href="roads/tail-of-the-dragon.html">Tail of the Dragon</a></td><td>11.5 mi</td><td>Apr–Jun, mid-Sep–Oct</td><td>Robbinsville, NC (or right at Deals Gap)</td><td>918 mi</td></tr><tr><td>2</td><td><a href="roads/blue-ridge-parkway.html">Blue Ridge Parkway</a></td><td>469 mi</td><td>Spring–fall; Oct color</td><td>Asheville, NC (mid-route) or Blowing Rock, NC</td><td>984 mi</td></tr><tr><td>3</td><td><a href="roads/beartooth-highway.html">Beartooth Highway</a></td><td>64 mi</td><td>Jul–Sep (opens late May)</td><td>Red Lodge, MT</td><td>1,209 mi</td></tr><tr><td>4</td><td><a href="roads/million-dollar-highway.html">Million Dollar Highway</a></td><td>32 mi</td><td>Summer–fall</td><td>Ouray, CO (or Silverton)</td><td>805 mi</td></tr><tr><td>5</td><td><a href="roads/pacific-coast-highway.html">Pacific Coast Highway (CA 1)</a></td><td>70 mi (Big Sur scenic section)</td><td>Year-round; late Sep–Oct</td><td>Carmel-by-the-Sea, CA (north) or Cambria / San Simeon (south)</td><td>1,581 mi</td></tr><tr><td>6</td><td><a href="roads/cherohala-skyway.html">Cherohala Skyway</a></td><td>43 mi (published)</td><td>Spring–fall</td><td>Tellico Plains, TN or Robbinsville, NC</td><td>877 mi</td></tr><tr><td>7</td><td><a href="roads/lolo-pass.html">Lolo Pass (US 12)</a></td><td>136 mi</td><td>Jun–Sep</td><td>Missoula, MT (east end) or Lowell / Kooskia, ID</td><td>1,551 mi</td></tr><tr><td>8</td><td><a href="roads/utah-scenic-byway.html">Utah Scenic Byway 12</a></td><td>123 mi</td><td>Late spring–fall</td><td>Torrey, UT or Escalante / Boulder, UT</td><td>1,026 mi</td></tr><tr><td>9</td><td><a href="roads/twisted-sisters.html">The Twisted Sisters</a></td><td>99 mi loop</td><td>Mar–May, Sep–Nov</td><td>Leakey, TX</td><td>510 mi</td></tr><tr><td>10</td><td><a href="roads/iron-mountain-road.html">Iron Mountain Road</a></td><td>17 mi</td><td>Spring–fall</td><td>Keystone, SD or Custer, SD</td><td>863 mi</td></tr></tbody></table></div>
+</section>
+
+<section id="roads-top">
+  <h2>Top picks across all 10</h2>
+  <div class="grid">
+<div class="card"><h3>Closest to home</h3><p>Twisted Sisters, about 510 mi from Edmond, a long day's ride. Then Million Dollar Highway / Ouray (805 mi) and Iron Mountain Road (863 mi).</p></div>
+<div class="card"><h3>Best combined trips</h3><p>Dragon + Cherohala (+ BRP south end) from Robbinsville or Tellico Plains. Iron Mountain + Needles + Wildlife Loop in the Black Hills. Million Dollar Highway + San Juan Skyway, with Byway 12 reachable via Moab. Beartooth + Chief Joseph + Yellowstone.</p></div>
+<div class="card"><h3>Best rider bases</h3><p>Two Wheel Inn and Lodge at Tellico (motorcycle garages), Deal's Gap Motorcycle Resort (on the Dragon), Leakey Inn (motorcycle-friendly), Lochsa Lodge (on US 12).</p></div>
+<div class="card"><h3>Season watch-outs</h3><p>Beartooth opens about late May and closes mid-October. BRP and Iron Mountain / Needles have winter closures. Lolo Pass and Boulder Mountain get snow fall through spring. Big Sur has slide-related one-way controls.</p></div>
+<div class="card"><h3>Fly-in picks</h3><p>Missoula (6 mi to town) for Lolo, Monterey (8 mi to Carmel) for Big Sur, Asheville (15 mi), Rapid City (29 mi to Keystone), Montrose (31 mi to Ouray).</p></div>
+<div class="card"><h3>Splurge stays</h3><p>Post Ranch Inn and Alila Ventana (Big Sur), L'Auberge Carmel, Omni Grove Park Inn (Asheville), Beaumont Hotel (Ouray), Historic Tapoco Lodge, State Game Lodge (Custer State Park).</p></div>
+</div>
+</section>
+</div>
+
 </main>
 
 <footer>
@@ -631,5 +869,45 @@ table.cal td.light{font-weight:600}
   </div>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* Trips | Legendary Roads toggle. Roads view when the URL has #roads (or a #roads-* section) or ?view=roads. */
+(function(){
+  var loaded=false;
+  function wanted(){
+    var q=new URLSearchParams(location.search).get('view');
+    var h=location.hash;
+    if(h==='#roads'||h.indexOf('#roads-')===0) return 'roads';
+    if(h==='#trips'||h.indexOf('#')===0&&h.length>1&&document.querySelector('#view-trips '+h)) return 'trips';
+    return q==='roads'?'roads':'trips';
+  }
+  function apply(scroll){
+    var v=wanted(), roads=v==='roads';
+    document.body.classList.toggle('show-roads',roads);
+    document.getElementById('tab-trips').setAttribute('aria-selected',String(!roads));
+    document.getElementById('tab-roads').setAttribute('aria-selected',String(roads));
+    if(roads&&!loaded){loaded=true;var s=document.createElement('script');s.src='roads/map.js';document.body.appendChild(s);}
+    if(roads){setTimeout(function(){window.dispatchEvent(new Event('resize'))},400);}
+    if(scroll){
+      var h=location.hash;
+      if(h&&h!=='#roads'&&h!=='#trips'){var el=document.querySelector(h);if(el){el.scrollIntoView();return;}}
+      window.scrollTo(0,0);
+    }
+  }
+  document.querySelectorAll('.segtoggle a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var v=a.getAttribute('data-view');
+      var url=location.pathname+(v==='roads'?'#roads':'');
+      history.pushState(null,'',url);
+      apply(true);
+    });
+  });
+  window.addEventListener('hashchange',function(){apply(true)});
+  window.addEventListener('popstate',function(){apply(true)});
+  apply(false);
+  if(location.hash&&location.hash!=='#roads'){var el=null;try{el=document.querySelector(location.hash)}catch(e){}if(el)setTimeout(function(){el.scrollIntoView()},50);}
+})();
+</script>
 </body>
 </html>
