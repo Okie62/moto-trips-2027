@@ -64,7 +64,7 @@ function renderButtons(){
     b.setAttribute('aria-pressed',String(mine));
     b.disabled=!online&&!state;
     var who=b.parentNode.querySelector('.vwho');
-    who.textContent=it.voters.length?it.voters.join(', '):'';
+    if(who)who.textContent=it.voters.length?it.voters.join(', '):'';
     b.title=me?(mine?'Remove your vote':'Vote for this'):'Enter your name at the top to vote';
   });
 }
