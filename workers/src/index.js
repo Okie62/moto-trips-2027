@@ -2,6 +2,7 @@
 // D1 binding: DB. Secret: BETTER_AUTH_SECRET. compatibility_date: 2025-11-01.
 // nodejs_compat is not required.
 import migrationSql from "../migrations/002_user_management.sql";
+import bucketMigrationSql from "../migrations/003_bucket_items.sql";
 import { ORIGINS, createAuth } from "./auth.js";
 
 const ITEMS = {
@@ -43,7 +44,7 @@ function cors(origin) {
   };
   if (ORIGINS.includes(origin)) {
     h["Access-Control-Allow-Origin"] = origin;
-    h["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    h["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS";
     h["Access-Control-Allow-Headers"] = "Content-Type, Authorization";
     h["Access-Control-Max-Age"] = "86400";
   }
@@ -70,7 +71,7 @@ async function sha256Hex(text) {
 
 function migrate(env) {
   if (!schemaReady) {
-    const statements = migrationSql
+    const statements = (migrationSql + "\n" + bucketMigrationSql)
       .split(";")
       .map((part) => part.split("\n").filter((line) => !line.trim().startsWith("--")).join("\n").trim())
       .filter(Boolean);
@@ -134,6 +135,60 @@ function cleanRole(raw) {
   return raw === "admin" || raw === "rider" ? raw : null;
 }
 
+const CATEGORIES = ["motorcycle", "travel", "adventure", "event", "experience", "other"];
+
+function cleanText(raw, min, max) {
+  if (typeof raw !== "string") return null;
+  const text = raw.normalize("NFKC").replace(/[\u0000-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim();
+  if (text.length < min || text.length > max) return null;
+  return text;
+}
+
+function cleanOptional(raw, max) {
+  if (raw == null || raw === "") return "";
+  return cleanText(raw, 1, max);
+}
+
+function cleanCategory(raw) {
+  return typeof raw === "string" && CATEGORIES.includes(raw) ? raw : null;
+}
+
+function cleanUrl(raw) {
+  if (raw == null || raw === "") return "";
+  if (typeof raw !== "string") return null;
+  const url = raw.trim();
+  if (!url || url.length > 500) return null;
+  let parsed;
+  try { parsed = new URL(url); } catch { return null; }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+  return parsed.toString();
+}
+
+function cleanId(raw) {
+  if (typeof raw !== "string") return null;
+  const id = raw.trim();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
+  return id;
+}
+
+function publicItem(row, signedIn) {
+  const item = {
+    id: row.id,
+    title: row.title,
+    category: row.category,
+    summary: row.summary,
+    timing: row.timing || "",
+    location: row.location || "",
+    url: row.url || "",
+    created_at: row.created_at,
+  };
+  if (signedIn) {
+    item.created_by_user_id = row.created_by_user_id;
+    item.created_by_name = row.created_by_name;
+  }
+  return item;
+}
+
 async function sessionUser(auth, request) {
   const probe = new Request(new URL("/api/auth/get-session", request.url), { method: "GET", headers: request.headers });
   const res = await auth.handler(probe);
@@ -151,8 +206,10 @@ async function totals(env, userId) {
   const { results } = await env.DB.prepare(
     "SELECT v.kind, v.item, v.user_id, u.name AS name FROM ride_vote v JOIN user u ON u.id = v.user_id"
   ).all();
-  const out = { trip: {}, road: {}, totals: { trip: 0, road: 0 } };
+  const buckets = await env.DB.prepare("SELECT id FROM bucket_item").all();
+  const out = { trip: {}, road: {}, bucket: {}, totals: { trip: 0, road: 0, bucket: 0 } };
   for (const k of Object.keys(ITEMS)) for (const id of ITEMS[k]) out[k][id] = { count: 0, voters: [] };
+  for (const row of buckets.results || []) out.bucket[row.id] = { count: 0, voters: [] };
   for (const r of results || []) {
     if (!out[r.kind] || !out[r.kind][r.item]) continue;
     const item = out[r.kind][r.item];
@@ -164,7 +221,8 @@ async function totals(env, userId) {
     }
   }
   if (userId) {
-    for (const k of Object.keys(ITEMS)) for (const id of ITEMS[k]) {
+    const kinds = Object.keys(ITEMS).concat("bucket");
+    for (const k of kinds) for (const id of Object.keys(out[k])) {
       out[k][id].voters.sort((a, b) => a.localeCompare(b));
       if (!out[k][id].mine) out[k][id].mine = false;
     }
@@ -244,8 +302,8 @@ export default {
     try {
       await migrate(env);
       const auth = authFor(env);
-      const isRead = request.method === "GET" && (url.pathname === "/" || url.pathname === "/votes" || url.pathname === "/me" || url.pathname === "/admin/users");
-      const isWrite = request.method === "POST";
+      const isRead = request.method === "GET" && (url.pathname === "/" || url.pathname === "/votes" || url.pathname === "/items" || url.pathname === "/me" || url.pathname === "/admin/users");
+      const isWrite = request.method === "POST" || request.method === "DELETE";
       if (isRead && hit("read", ip, READ_MAX)) return json({ error: "Too many requests. Wait a minute and try again." }, 429, origin);
       if (isWrite && url.pathname !== "/api/auth/sign-out" && hit("write", ip, WRITE_MAX)) {
         return json({ error: "Too many requests. Wait a minute and try again." }, 429, origin);
@@ -322,14 +380,72 @@ export default {
         return signInResponse(auth, request, person.email, password, origin);
       }
 
+      if (request.method === "GET" && url.pathname === "/items") {
+        const user = await sessionUser(auth, request);
+        const rows = await env.DB.prepare(
+          "SELECT id, title, category, summary, timing, location, url, created_by_user_id, created_by_name, created_at FROM bucket_item ORDER BY created_at DESC, title ASC"
+        ).all();
+        return json({ items: (rows.results || []).map((row) => publicItem(row, !!user)) }, 200, origin);
+      }
+
+      if (request.method === "POST" && url.pathname === "/items") {
+        const user = await sessionUser(auth, request);
+        if (!user) return json({ error: "Sign in to add ideas or vote." }, 401, origin);
+        const read = await readBody(request, origin);
+        if (read.error) return read.error;
+        const title = cleanText(read.body.title, 1, 80);
+        const category = cleanCategory(read.body.category);
+        const summary = cleanText(read.body.summary, 1, 600);
+        const timing = cleanOptional(read.body.timing, 60);
+        const location = cleanOptional(read.body.location, 80);
+        const link = cleanUrl(read.body.url);
+        if (!title) return json({ error: "Enter a title, up to 80 characters." }, 400, origin);
+        if (!category) return json({ error: "Choose a category." }, 400, origin);
+        if (!summary) return json({ error: "Enter a summary, up to 600 characters." }, 400, origin);
+        if (timing == null) return json({ error: "Timing must be 60 characters or fewer." }, 400, origin);
+        if (location == null) return json({ error: "Location must be 80 characters or fewer." }, 400, origin);
+        if (link == null) return json({ error: "Link must be an http or https URL." }, 400, origin);
+        const id = crypto.randomUUID();
+        const now = Math.floor(Date.now() / 1000);
+        const creator = cleanName(user.name) || "Member";
+        await env.DB.prepare(
+          "INSERT INTO bucket_item (id, title, category, summary, timing, location, url, created_by_user_id, created_by_name, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        ).bind(id, title, category, summary, timing || null, location || null, link || null, user.id, creator, now).run();
+        const row = await env.DB.prepare("SELECT * FROM bucket_item WHERE id = ?").bind(id).first();
+        return json({ item: publicItem(row, true) }, 201, origin);
+      }
+
+      const itemPath = url.pathname.match(/^\/items\/([^/]+)$/);
+      if (request.method === "DELETE" && itemPath) {
+        const user = await sessionUser(auth, request);
+        if (!user) return json({ error: "Sign in to add ideas or vote." }, 401, origin);
+        const id = cleanId(decodeURIComponent(itemPath[1]));
+        if (!id) return json({ error: "unknown item" }, 400, origin);
+        const row = await env.DB.prepare("SELECT id, created_by_user_id FROM bucket_item WHERE id = ?").bind(id).first();
+        if (!row) return json({ error: "unknown item" }, 404, origin);
+        if (row.created_by_user_id !== user.id && user.role !== "admin") return json({ error: "You can only delete your own ideas." }, 403, origin);
+        await env.DB.prepare("DELETE FROM ride_vote WHERE kind = 'bucket' AND item = ?").bind(id).run();
+        await env.DB.prepare("DELETE FROM bucket_item WHERE id = ?").bind(id).run();
+        return json({ ok: true }, 200, origin);
+      }
+
       if (request.method === "POST" && url.pathname === "/vote") {
         const user = await sessionUser(auth, request);
         if (!user) return json({ error: "Sign in to vote." }, 401, origin);
         const read = await readBody(request, origin);
         if (read.error) return read.error;
         const kind = read.body.kind;
-        if (kind !== "trip" && kind !== "road") return json({ error: "invalid kind" }, 400, origin);
-        if (typeof read.body.item !== "string" || !ITEMS[kind].includes(read.body.item)) return json({ error: "unknown item" }, 400, origin);
+        if (kind !== "trip" && kind !== "road" && kind !== "bucket") return json({ error: "invalid kind" }, 400, origin);
+        if (typeof read.body.item !== "string") return json({ error: "unknown item" }, 400, origin);
+        if (kind === "bucket") {
+          const id = cleanId(read.body.item);
+          if (!id) return json({ error: "unknown item" }, 400, origin);
+          const row = await env.DB.prepare("SELECT id FROM bucket_item WHERE id = ?").bind(id).first();
+          if (!row) return json({ error: "unknown item" }, 400, origin);
+          read.body.item = id;
+        } else if (!ITEMS[kind].includes(read.body.item)) {
+          return json({ error: "unknown item" }, 400, origin);
+        }
         if (typeof read.body.vote !== "boolean") return json({ error: "vote must be true or false" }, 400, origin);
         if (read.body.vote) {
           await env.DB.prepare(

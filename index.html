@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Six moto trips · 2027</title>
-<meta name="description" content="Side-by-side plan for a small riding group: Big Bend in Texas, Moab to Telluride, The Great Malle Rally in Britain, Italy from Milan, Vietnam's northwest loop, and Nepal Upper Mustang, all in 2027.">
+<title>The Bucket List</title>
+<meta name="description" content="The Bucket List: a side-by-side plan for a small riding group, plus ideas members add themselves. Big Bend, Moab to Telluride, The Great Malle Rally, Italy, Vietnam, and Nepal, all in 2027.">
 <style>
 :root{--ink:#1d1b19;--mute:#5f5a54;--line:#e6e0d8;--bg:#faf7f2;--card:#fff;--accent:#8a3a1f;--accent2:#5e2a16;--sand:#f1e9dc;--ok:#2f6b3a;--okbg:#eaf0e1;--open:#8a5a12;--openbg:#f7eedc;--warn:#b4381e;--warnbg:#fbece7}
 *{box-sizing:border-box}
@@ -183,6 +183,38 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
 @media (max-width:900px){.hero-trips .hero-photos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:520px){.hero-trips .hero-photos{grid-template-columns:repeat(3,1fr)}}
 .t-gm{background:#1f6f6a;color:#fff}
+.tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.tagrow .tag{margin-bottom:0}
+.catpill{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 9px;background:#efe6dc;color:#5e2a16;border:1px solid #e0d3c4}
+.catbar{display:flex;flex-wrap:wrap;gap:8px;max-width:1040px;margin:0 auto;padding:0 20px 14px}
+.catbar button{font:inherit;font-size:14px;font-weight:650;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:#fff;color:var(--accent2);cursor:pointer}
+.catbar button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.catbar button:focus-visible{outline:3px solid #d9a58f;outline-offset:2px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sectionhead h2{margin:0}
+.addbtn{margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.meta-chip{display:inline-block;background:var(--sand);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--ink)}
+.bucket-card .btn,.bucket-card .bucket-del{margin-top:10px}
+button.btn{font:inherit;cursor:pointer}
+button.btn:not(.ghost){border:0}
+#bucket-modal{position:fixed;inset:0;z-index:40;background:rgba(36,27,23,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+#bucket-modal[hidden]{display:none !important}
+.modal{background:var(--card);color:var(--ink);border-radius:16px;max-width:520px;width:100%;padding:18px 18px 16px;max-height:min(92vh,720px);overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 6px;font-size:22px}
+.modal .lead{color:var(--mute);font-size:14.5px}
+.modal label{display:block;font-size:14px;font-weight:650;margin:12px 0 4px}
+.modal input,.modal select,.modal textarea{width:100%;max-width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid #cdbfae;border-radius:8px;background:#fff}
+.modal textarea{min-height:96px;resize:vertical}
+.modal .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.modal .rowbtns .btn{margin:0}
+.modal .mstatus{min-height:1.2em;font-size:14px;font-weight:650;color:var(--accent2);margin:10px 0 0}
+.modal .mstatus.bad{color:var(--warn)}
+.modal .mstatus:empty{display:none}
+body.modal-open{overflow:hidden}
+.trip[hidden],#bucket-gate[hidden],#add-bucket[hidden],#filter-empty[hidden]{display:none !important}
+@media (min-width:700px){#bucket-modal{align-items:center}}
+@media (max-width:520px){.catbar{padding:0 16px 12px}.segtoggle a{font-size:14px;padding:10px 6px}}
 </style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="roads/map.css">
@@ -199,7 +231,7 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
     <div style="background-image:url(img/malle-kynance-cove.webp)"></div>
   </div>
   <div class="in">
-    <div class="eyebrow">Six motorcycle trips · 2027</div>
+    <div class="eyebrow">The Bucket List</div>
     <h1>Big Bend, Moab–Telluride, The Great Malle Rally, Italy, Vietnam and Nepal, side by side</h1>
     <p>A small group of about five experienced riders, each on their own bike. Big Bend and Moab to Telluride are the two US rides, both added Dec 7, 2026. Nepal and Italy are locked. Vietnam still has a choice to make. The Great Malle Rally, Jun 20–27 in Britain, was added Dec 17, 2026.</p>
     <div class="chips">
@@ -222,7 +254,7 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
     <div style="background-image:url(img/roads/blue-ridge-parkway.webp)"></div>
   </div>
   <div class="in">
-    <div class="eyebrow">Ten legendary US motorcycle roads</div>
+    <div class="eyebrow">The Bucket List · Legendary roads</div>
     <h1>The legendary roads, side by side</h1>
     <p>The ten roads from the bucket-list reel, each with a deep-dive guide: route, season, closures, base towns, stays and food, and how far each is from Edmond, Oklahoma.</p>
     <div class="chips">
@@ -239,14 +271,23 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
   <div class="in">
     <span class="vl" id="viewbar-label">Show</span>
     <div class="segtoggle" role="tablist" aria-labelledby="viewbar-label">
-      <a href="#trips" id="tab-trips" role="tab" aria-selected="true" aria-controls="view-trips" data-view="trips">Trips</a>
+      <a href="#trips" id="tab-trips" role="tab" aria-selected="true" aria-controls="view-trips" data-view="trips">The Bucket List</a>
       <a href="#roads" id="tab-roads" role="tab" aria-selected="false" aria-controls="view-roads" data-view="roads">Legendary Roads</a>
     </div>
+  </div>
+  <div class="catbar view-trips" id="catbar" role="toolbar" aria-label="Filter the bucket list">
+    <button type="button" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" data-cat="motorcycle" aria-pressed="false">Motorcycle</button>
+    <button type="button" data-cat="travel" aria-pressed="false">Travel</button>
+    <button type="button" data-cat="adventure" aria-pressed="false">Off-Road / Adventure</button>
+    <button type="button" data-cat="event" aria-pressed="false">Events</button>
+    <button type="button" data-cat="experience" aria-pressed="false">Experiences</button>
+    <button type="button" data-cat="other" aria-pressed="false">Other</button>
   </div>
 </div>
 
 <nav><div class="in"><span class="view-trips navset"><a href="#calendar">2027 at a glance</a>
-  <a href="#trips">The trips</a>
+  <a href="#trips">The Bucket List</a>
   <a href="#compare">Compare</a>
   <a href="#which">Which is which</a>
   <a href="#open">What's open</a></span><span class="view-roads navset"><a href="#roads-glance">At a glance</a><a href="#roads-map">Where they are</a><a href="#roads">The legendary roads</a><a href="#roads-compare">Compare</a><a href="#roads-top">Top picks</a></span></div></nav>
@@ -443,12 +484,17 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
 <!-- CAL:END -->
 
 <section id="trips">
-  <h2>The trips</h2>
+  <div class="sectionhead">
+    <h2>The Bucket List</h2>
+    <button type="button" class="btn addbtn" id="add-bucket" hidden>+ Add to Bucket List</button>
+  </div>
+  <p id="bucket-gate" class="note">Sign in to add ideas or vote</p>
+  <p id="filter-empty" class="note" hidden>Nothing in this category yet.</p>
   <div class="trips">
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/bigbend-ross-maxwell.jpg" alt="Ross Maxwell Scenic Drive curving through desert below banded cliffs in Big Bend">
       <div class="body">
-        <span class="tag locked">Picked Dec 7</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Picked Dec 7</span></div>
         <h3>Big Bend · Texas loop</h3>
         <p>Self-guided, eight days on our own bikes from Oklahoma City to Alpine and around the Big Bend BDR-X loop: the national park, the primitive River Road, FM 170 along the Rio Grande, Pinto Canyon and the Davis Mountains. Paved alternates for every rough stretch.</p>
         <div class="lab">Sat Apr 3 – Sat Apr 10, 2027 · about 890 mi Alpine loop, 6 riding days</div>
@@ -457,10 +503,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="https://big-bend-moto-2027.onrender.com">Open the Big Bend page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/moab-million-dollar-hwy.jpg" alt="The Million Dollar Highway curving along a rock face in the San Juan Mountains">
       <div class="body">
-        <span class="tag locked">Added Dec 7</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Added Dec 7</span></div>
         <h3>Moab to Telluride · Utah and Colorado loop</h3>
         <p>Eight days with our own bikes, trailered from Edmond to Moab: the La Sal Mountains and River Road, Paradox Valley, Telluride, the Million Dollar Highway and Lizard Head Pass. Dual-sport dirt is part of the plan: Onion Creek, Shafer Trail and Potash, Ophir Pass and Last Dollar Road, with paved fallbacks.</p>
         <div class="lab">Sat Jun 5 – Sat Jun 12, 2027 · about 730 mi riding, 4 riding days, dirt included</div>
@@ -469,10 +515,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="https://moab-telluride-moto-2027.onrender.com">Open the Moab–Telluride page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/malle-kynance-cove.webp" alt="Kynance Cove on the Lizard peninsula, Cornwall, near the start of The Great Malle Rally">
       <div class="body">
-        <span class="tag locked">Added Dec 17</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Added Dec 17</span></div>
         <h3>The Great Malle Rally · Cornwall to northern Scotland</h3>
         <p>Malle London's supported 1,500-mile road rally, from Lizard Point in Cornwall to the Castle of Mey at the northern tip of Scotland, through Devon, Snowdonia, the Yorkshire Dales, the Lake District and the Highlands. Riders camp in belle tents with all food provided. A good add-on to a summer trip to London: rental bikes come from Malle's London partners and are trucked back to London after the finish.</p>
         <div class="lab">Sun Jun 20 – Sun Jun 27, 2027 · 1,500 mi, 6 stages over 7 days, then the post-rally ride to Inverness</div>
@@ -481,10 +527,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="great-malle-rally/">Open The Great Malle Rally guide</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/nepal-kagbeni.jpg" alt="Autumn poplars along the Kali Gandaki river near Kagbeni, Nepal">
       <div class="body">
-        <span class="tag locked">Locked plan</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Locked plan</span></div>
         <h3>Nepal · Upper Mustang</h3>
         <p>Hearts &amp; Tears 8-day group departure from Pokhara, up the Kali Gandaki and through Muktinath to the walled city of Lo Manthang. Guided, because Upper Mustang requires an agency and a licensed guide.</p>
         <div class="lab">Tour Sun Nov 7 – Sun Nov 14, 2027 · arrive Kathmandu Nov 6</div>
@@ -493,10 +539,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="https://nepal-moto-2027.onrender.com">Open the Nepal page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/italy-stelvio.jpg" alt="Hairpins on the Stelvio Pass climbing a steep mountainside">
       <div class="body">
-        <span class="tag locked">Locked plan</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Locked plan</span></div>
         <h3>Italy · Milan loop</h3>
         <p>Self-guided, nine days on Ducati Multistrada V4s from Milan: Lake Garda, a Canazei base for the Dolomites passes, then Stelvio, Gavia and Lake Como. Early September, after the August crowds.</p>
         <div class="lab">Wed Sep 1 – Thu Sep 9, 2027 · about 1,500 km, 7 riding days</div>
@@ -505,10 +551,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="https://italy-moto-2027.onrender.com">Open the Italy page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/vietnam-khaupha.jpg" alt="Road winding over Khau Pha Pass above terraced hills in northern Vietnam">
       <div class="body">
-        <span class="tag open">Still deciding</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag open">Still deciding</span></div>
         <h3>Vietnam · Northwest loop</h3>
         <p>Nine days out of Hanoi through Mai Chau, Ta Xua and the gold terraces of Mu Cang Chai. Two plans are on the table: a Tigit guided trail tour, or a self-guided rental following the video, with a rest in Sapa. US riders have a licence and insurance gap on either plan.</p>
         <div class="lab">Ride Tue Sep 28 – Wed Oct 6, 2027 · fly Sep 24, home Oct 7</div>
@@ -523,6 +569,8 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
     </article>
   </div>
   <p class="small" style="margin-top:12px">Route map thumbnails: map data © OpenStreetMap contributors. Card photos: Ross Maxwell Scenic Drive, Big Bend, Jonathan Cutrer, CC BY 2.0; the Kali Gandaki at Kagbeni, Vyacheslav Argenberg, CC BY 4.0; Stelvio Pass, Kallerna, CC BY-SA 4.0; Khau Pha Pass, Doan Tuan, CC0; Million Dollar Highway, Carol M. Highsmith, public domain; Kynance Cove, the Lizard, Unukorno, CC BY 4.0. All via Wikimedia Commons.</p>
+  <h2>Added by members</h2>
+  <div id="bucket-list" class="trips"></div>
 </section>
 
 <section id="compare">
@@ -787,10 +835,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
 <section id="roads">
   <h2>The legendary roads</h2>
   <div class="trips">
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/tail-of-the-dragon.webp" alt="Tail of the Dragon" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 1 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 1 of 10</span></div>
         <h3>Tail of the Dragon · US 129 at Deals Gap, NC/TN border</h3>
         <p>318 curves in 11 miles, with no intersections along the way. 318 curves in 11 miles through national forest, with no intersections or driveways along the route.</p>
         <div class="lab">11.5 mi · Best: Apr–Jun, mid-Sep–Oct</div>
@@ -801,10 +849,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/tail-of-the-dragon.html">Open the Tail of the Dragon page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/blue-ridge-parkway.webp" alt="Blue Ridge Parkway" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 2 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 2 of 10</span></div>
         <h3>Blue Ridge Parkway · Rockfish Gap, VA to Cherokee, NC</h3>
         <p>469 miles of ridge-top road with no stop signs or traffic lights. A slow, scenic 469-mile parkway along the Appalachian highlands with long-range vistas; popular with motorcyclists.</p>
         <div class="lab">469 mi · Best: Spring–fall; Oct color</div>
@@ -815,10 +863,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/blue-ridge-parkway.html">Open the Blue Ridge Parkway page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/beartooth-highway.webp" alt="Beartooth Highway" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 3 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 3 of 10</span></div>
         <h3>Beartooth Highway · US 212, Red Lodge to Cooke City, MT (via Wyoming)</h3>
         <p>Switchbacks up to a 10,947-ft pass and a treeless alpine plateau into Yellowstone's northeast gate. High alpine highway with stacked switchbacks and a treeless plateau above treeline, leading to Yellowstone's northeast entrance.</p>
         <div class="lab">64 mi · Best: Jul–Sep (opens late May)</div>
@@ -829,10 +877,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/beartooth-highway.html">Open the Beartooth Highway page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/million-dollar-highway.webp" alt="Million Dollar Highway" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 4 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 4 of 10</span></div>
         <h3>Million Dollar Highway · US 550, Ouray to Silverton, CO</h3>
         <p>Cliff-cut lanes over 11,018-ft Red Mountain Pass, part of the San Juan Skyway. A narrow mountain highway over 11,018-ft Red Mountain Pass, carved into cliffs above steep drop-offs, part of the San Juan Skyway.</p>
         <div class="lab">32 mi · Best: Summer–fall</div>
@@ -843,10 +891,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/million-dollar-highway.html">Open the Million Dollar Highway page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/pacific-coast-highway.webp" alt="Pacific Coast Highway (CA 1)" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 5 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 5 of 10</span></div>
         <h3>Pacific Coast Highway · Big Sur coast, California (Carmel to San Simeon)</h3>
         <p>Two-lane cliff road above the Pacific, with the Bixby Creek Bridge. California's coastal highway; the Big Sur stretch is a two-lane cliff road above the Pacific with the Bixby Creek Bridge.</p>
         <div class="lab">70 mi (Big Sur scenic section) · Best: Year-round; late Sep–Oct</div>
@@ -857,10 +905,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/pacific-coast-highway.html">Open the Pacific Coast Highway page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/cherohala-skyway.webp" alt="Cherohala Skyway" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 6 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 6 of 10</span></div>
         <h3>Cherohala Skyway · Tellico Plains, TN to Robbinsville, NC</h3>
         <p>A 43-mile National Scenic Byway over high mountains, with sweeping corners and ridge views. A 43-mile National Scenic Byway over 5,400-ft mountains, known for sweeping corners and ridge views; no services along the route.</p>
         <div class="lab">43 mi (published) · Best: Spring–fall</div>
@@ -871,10 +919,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/cherohala-skyway.html">Open the Cherohala Skyway page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/lolo-pass.webp" alt="Lolo Pass (US 12)" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 7 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 7 of 10</span></div>
         <h3>Lolo Pass (US 12) · US 12, Kooskia, ID to Lolo, MT</h3>
         <p>Mile after mile of river curves along the Lochsa, then over Lolo Pass into Montana. US 12 follows the Lochsa River through the Clearwater National Forest with mile after mile of river curves, crossing Lolo Pass into Montana.</p>
         <div class="lab">136 mi · Best: Jun–Sep</div>
@@ -885,10 +933,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/lolo-pass.html">Open the Lolo Pass (US 12) page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/utah-scenic-byway.webp" alt="Utah Scenic Byway 12" loading="lazy">
       <div class="body">
-        <span class="tag open">Assumption: Byway 12</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag open">Assumption: Byway 12</span></div>
         <h3>Utah Scenic Byway (likely Scenic Byway 12) · US 89 near Panguitch to SR 24 near Torrey, UT</h3>
         <p>Red-rock canyons, the exposed Hogback ridge, and Boulder Mountain at about 9,600 ft. The reel only says "Utah Scenic Byway"; this guide treats it as Scenic Byway 12, which is unconfirmed.</p>
         <div class="lab">123 mi · Best: Late spring–fall</div>
@@ -899,10 +947,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/utah-scenic-byway.html">Open the Utah Scenic Byway (likely Scenic Byway 12) page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/twisted-sisters.webp" alt="The Twisted Sisters" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 9 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 9 of 10</span></div>
         <h3>The Twisted Sisters · RM 335, 336 and 337, Texas Hill Country, around Leakey</h3>
         <p>Three twisting ranch roads forming a roughly 100-mile loop through Camp Wood, Barksdale and Leakey. Three twisting Hill Country ranch roads forming a roughly 100-mile loop through Camp Wood, Barksdale, Leakey and Vanderpool.</p>
         <div class="lab">99 mi loop · Best: Mar–May, Sep–Nov</div>
@@ -913,10 +961,10 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
         <a class="btn" href="roads/twisted-sisters.html">Open the The Twisted Sisters page</a>
       </div>
     </article>
-    <article class="trip">
+    <article class="trip" data-category="motorcycle">
       <img src="img/roads/iron-mountain-road.webp" alt="Iron Mountain Road" loading="lazy">
       <div class="body">
-        <span class="tag locked">Legendary road 10 of 10</span>
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 10 of 10</span></div>
         <h3>Iron Mountain Road · US 16A, Custer State Park to Mount Rushmore / Keystone, SD</h3>
         <p>Three pigtail bridges and three one-lane tunnels, some framing Mount Rushmore. Black Hills road famous for three pigtail bridges and three one-lane tunnels, some of which frame Mount Rushmore.</p>
         <div class="lab">17 mi · Best: Spring–fall</div>
@@ -952,8 +1000,8 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
 </main>
 
 <footer>
-  <div class="q">Questions: ask Jay</div>
-  <div>Plan drafted Dec 7, 2026. Prices and details can change; nothing here is booked.</div>
+  <div class="q">The Bucket List</div>
+  <div>Questions: ask Jay. Plan drafted Dec 7, 2026. Prices and details can change; nothing here is booked.</div>
   <div class="src">
     Full itineraries, hotel picks, packing lists and sources are on each trip page:
     <a href="https://big-bend-moto-2027.onrender.com">Big Bend</a> ·
@@ -1006,6 +1054,38 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
   if(location.hash&&location.hash!=='#roads'){var el=null;try{el=document.querySelector(location.hash)}catch(e){}if(el)setTimeout(function(){el.scrollIntoView()},50);}
 })();
 </script>
+<div id="bucket-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bucket-modal-title">
+    <h2 id="bucket-modal-title">Add to Bucket List</h2>
+    <p class="lead">Any signed-in member can add a trip or another experience.</p>
+    <form id="bucket-form">
+      <label for="bucket-title">Title</label>
+      <input id="bucket-title" name="title" required maxlength="80" autocomplete="off">
+      <label for="bucket-category">Category</label>
+      <select id="bucket-category" name="category" required>
+        <option value="motorcycle">Motorcycle</option>
+        <option value="travel">Travel</option>
+        <option value="adventure">Off-Road / Adventure</option>
+        <option value="event">Events</option>
+        <option value="experience">Experiences</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="bucket-summary">Summary</label>
+      <textarea id="bucket-summary" name="summary" required maxlength="600"></textarea>
+      <label for="bucket-timing">Timing <span class="small">(optional)</span></label>
+      <input id="bucket-timing" name="timing" maxlength="60" placeholder="June 2027, or Someday" autocomplete="off">
+      <label for="bucket-location">Location <span class="small">(optional)</span></label>
+      <input id="bucket-location" name="location" maxlength="80" autocomplete="off">
+      <label for="bucket-link">Link <span class="small">(optional, http or https)</span></label>
+      <input id="bucket-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://" autocomplete="off">
+      <p class="mstatus" role="status"></p>
+      <div class="rowbtns">
+        <button class="btn" type="submit">Add to Bucket List</button>
+        <button class="btn ghost" type="button" id="bucket-cancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
 <script src="auth.js"></script>
 <script src="vote.js" defer></script>
 </body>

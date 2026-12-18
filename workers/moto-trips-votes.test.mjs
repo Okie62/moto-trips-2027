@@ -39,6 +39,7 @@ async function sha256Hex(text) {
 
 const SECRET = "test-secret-at-least-32-characters-long";
 const ORIGIN = "https://five-moto-trips.apps.grok.bot";
+const BUCKET = "https://the-bucket-list.apps.grok.bot";
 const RENDER = "https://moto-trips-2027.onrender.com";
 const mf = new Miniflare({
   modules: true,
@@ -212,6 +213,111 @@ try {
   const inviteBlocked = await call("/invite/accept", { method: "POST", ip: inviteIp, body: { token: token(), name: "Nope", email: "still@example.com", password: "password123" } });
   check("invite accept 429 has CORS", inviteBlocked.status === 429 && inviteBlocked.headers.get("access-control-allow-origin") === ORIGIN, inviteBlocked.text);
 
+  const samToken = newSignIn.headers.get("set-auth-token");
+  const anonCreate = await call("/items", { method: "POST", ip: "10.11.0.1", body: { title: "Nope", category: "travel", summary: "No" } });
+  check("POST /items without session is 401", anonCreate.status === 401, anonCreate.text);
+  const badUrl = await call("/items", {
+    method: "POST", ip: "10.11.0.2", token: samToken,
+    body: { title: "Bad link", category: "travel", summary: "A pitch for the group.", url: "javascript:alert(1)" },
+  });
+  check("POST /items rejects a javascript URL", badUrl.status === 400, badUrl.text);
+  const badCat = await call("/items", {
+    method: "POST", ip: "10.11.0.3", token: samToken,
+    body: { title: "Bad category", category: "skiing", summary: "A pitch for the group." },
+  });
+  check("POST /items rejects an unknown category", badCat.status === 400, badCat.text);
+  const missing = await call("/items", {
+    method: "POST", ip: "10.11.0.4", token: samToken,
+    body: { title: " ", category: "travel", summary: "A pitch for the group." },
+  });
+  check("POST /items requires a title", missing.status === 400, missing.text);
+  const created = await call("/items", {
+    method: "POST", ip: "10.11.0.5", token: samToken,
+    body: {
+      title: "Hot air balloon over Cappadocia",
+      category: "experience",
+      summary: "Sunrise flight above the valleys.",
+      timing: "Someday",
+      location: "Cappadocia",
+      url: "https://example.com/balloon",
+    },
+  });
+  check(
+    "POST /items creates a member idea",
+    created.status === 201 && created.json.item && created.json.item.category === "experience" && created.json.item.created_by_name === "Sam Rider" && String(created.json.item.url).startsWith("https://example.com/balloon"),
+    created.text,
+  );
+  const itemId = created.json.item.id;
+  const anonItems = await call("/items", { ip: "10.11.0.6" });
+  check(
+    "anonymous GET /items hides the creator",
+    anonItems.status === 200 && anonItems.json.items.length === 1 && anonItems.json.items[0].title === "Hot air balloon over Cappadocia" && anonItems.json.items[0].created_by_name === undefined && anonItems.json.items[0].created_by_user_id === undefined && !anonItems.text.includes("Sam Rider"),
+    anonItems.text,
+  );
+  const namedItems = await call("/items", { ip: "10.11.0.7", token: adminToken2 });
+  check("signed-in GET /items shows the creator", namedItems.status === 200 && namedItems.json.items[0].created_by_name === "Sam Rider" && namedItems.json.items[0].id === itemId, namedItems.text);
+  const rileyInvite = await insertInvite(db, { role: "rider", name: "Riley" });
+  const rileyAccept = await call("/invite/accept", {
+    method: "POST", ip: "10.11.0.8",
+    body: { token: rileyInvite, name: "Riley", email: "riley@example.com", password: "password123" },
+  });
+  const rileyToken = rileyAccept.headers.get("set-auth-token");
+  check("second rider can sign up", rileyAccept.status === 200 && !!rileyToken, rileyAccept.text);
+  const forbiddenDel = await call("/items/" + itemId, { method: "DELETE", ip: "10.11.0.9", token: rileyToken });
+  check("non-owner DELETE /items is 403", forbiddenDel.status === 403, forbiddenDel.text);
+  const anonDel = await call("/items/" + itemId, { method: "DELETE", ip: "10.11.0.10" });
+  check("anonymous DELETE /items is 401", anonDel.status === 401, anonDel.text);
+  const unknownVote = await call("/vote", {
+    method: "POST", ip: "10.11.0.11", token: samToken,
+    body: { kind: "bucket", item: "00000000-0000-4000-8000-000000000000", vote: true },
+  });
+  check("vote on an unknown bucket item is 400", unknownVote.status === 400, unknownVote.text);
+  const bucketVote = await call("/vote", { method: "POST", ip: "10.11.0.12", token: samToken, body: { kind: "bucket", item: itemId, vote: true } });
+  check("vote on a bucket item", bucketVote.status === 200 && bucketVote.json.bucket[itemId].count === 1 && bucketVote.json.bucket[itemId].mine === true && bucketVote.json.trip["big-bend"], JSON.stringify(bucketVote.json.bucket[itemId]));
+  const bucketAgain = await call("/vote", { method: "POST", ip: "10.11.0.13", token: rileyToken, body: { kind: "bucket", item: itemId, vote: true } });
+  check("second rider can vote on a bucket item", bucketAgain.status === 200 && bucketAgain.json.bucket[itemId].count === 2, JSON.stringify(bucketAgain.json.bucket[itemId]));
+  const anonBucket = await call("/votes", { ip: "10.11.0.14" });
+  check(
+    "anonymous bucket votes hide names",
+    anonBucket.json.bucket[itemId].count === 2 && anonBucket.json.bucket[itemId].voters.length === 0 && !anonBucket.text.includes("Sam Rider") && !anonBucket.text.includes("Riley"),
+    JSON.stringify(anonBucket.json.bucket[itemId]),
+  );
+  const namedBucket = await call("/votes", { ip: "10.11.0.15", token: adminToken2 });
+  check(
+    "signed-in bucket votes show names",
+    namedBucket.json.bucket[itemId].voters.includes("Sam Rider") && namedBucket.json.bucket[itemId].voters.includes("Riley") && namedBucket.json.bucket[itemId].mine === false,
+    JSON.stringify(namedBucket.json.bucket[itemId]),
+  );
+  const unvote = await call("/vote", { method: "POST", ip: "10.11.0.16", token: rileyToken, body: { kind: "bucket", item: itemId, vote: false } });
+  check("unvote a bucket item", unvote.status === 200 && unvote.json.bucket[itemId].count === 1 && unvote.json.bucket[itemId].mine === false, JSON.stringify(unvote.json.bucket[itemId]));
+  const ownerDel = await call("/items/" + itemId, { method: "DELETE", ip: "10.11.0.18", token: samToken });
+  const afterOwnerVotes = await call("/votes", { ip: "10.11.0.19", token: samToken });
+  const afterOwnerItems = await call("/items", { ip: "10.11.0.20" });
+  check("creator DELETE removes the item and its votes", ownerDel.status === 200 && afterOwnerItems.json.items.length === 0 && !afterOwnerVotes.json.bucket[itemId], ownerDel.text + " " + afterOwnerItems.text);
+  const adminItem = await call("/items", {
+    method: "POST", ip: "10.11.0.21", token: adminToken2,
+    body: { title: "Group dinner", category: "event", summary: "A long table after a ride." },
+  });
+  const adminId = adminItem.json.item.id;
+  await call("/vote", { method: "POST", ip: "10.11.0.22", token: samToken, body: { kind: "bucket", item: adminId, vote: true } });
+  const riderDelAdmin = await call("/items/" + adminId, { method: "DELETE", ip: "10.11.0.23", token: samToken });
+  check("rider cannot delete another member's idea", riderDelAdmin.status === 403, riderDelAdmin.text);
+  const adminDel = await call("/items/" + adminId, { method: "DELETE", ip: "10.11.0.24", token: adminToken2 });
+  const votesAfterAdmin = await call("/votes", { ip: "10.11.0.25" });
+  check("admin DELETE removes another member's idea and its votes", adminDel.status === 200 && !votesAfterAdmin.json.bucket[adminId] && votesAfterAdmin.json.totals.bucket === 0, adminDel.text);
+  const tripStill = await call("/vote", { method: "POST", ip: "10.11.0.26", token: samToken, body: { kind: "trip", item: "nepal", vote: true } });
+  check("built-in trips and roads still vote", tripStill.status === 200 && tripStill.json.trip.nepal.count >= 1 && tripStill.json.trip["great-malle-rally"] && tripStill.json.road["iron-mountain-road"], tripStill.text.slice(0, 160));
+  const bucketOrigin = await call("/items", { origin: BUCKET, ip: "10.11.0.27" });
+  check("Bucket List origin allowed", bucketOrigin.status === 200 && bucketOrigin.headers.get("access-control-allow-origin") === BUCKET, bucketOrigin.text);
+  const delOpt = await call("/items/placeholder", { method: "OPTIONS", origin: BUCKET, ip: "10.11.0.28" });
+  check("DELETE preflight allows the Bucket List origin", delOpt.status === 204 && (delOpt.headers.get("access-control-allow-methods") || "").includes("DELETE"), [...delOpt.headers.entries()].join(";"));
+  let itemLimited = 0;
+  for (let i = 0; i < 31; i++) {
+    const r = await call("/items", { method: "POST", ip: "10.11.1.1", token: samToken, body: { title: "", category: "nope", summary: "" } });
+    if (r.status === 429) { itemLimited = i + 1; break; }
+  }
+  check("POST /items hits the write rate limit on the 31st request", itemLimited === 31, "first 429 at " + itemLimited);
+
   const browser = await chromium.launch({ executablePath: "/usr/local/bin/google-chrome", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const raw = await insertInvite(db, { role: "rider", name: "Casey" });
   async function attach(page) {
@@ -249,21 +355,62 @@ try {
     const el = document.querySelector(".vname");
     return el && el.textContent.includes("Casey");
   });
-  await page.locator("#trips article.trip .votebtn").first().click();
+  check("page is branded The Bucket List", await page.title() === "The Bucket List");
+  check("six trips are tagged Motorcycle", await page.locator("#trips article.trip .catpill").count() === 6);
+  check("add button shows for a signed-in member", await page.locator("#add-bucket").isVisible() && await page.locator("#bucket-gate").isHidden());
+  await page.locator("#add-bucket").click();
+  await page.locator("#bucket-title").fill("Sunrise balloon");
+  await page.locator("#bucket-category").selectOption("experience");
+  await page.locator("#bucket-summary").fill("A quiet flight at dawn.");
+  await page.locator("#bucket-timing").fill("Someday");
+  await page.locator("#bucket-location").fill("Cappadocia");
+  await page.locator("#bucket-link").fill("https://example.com/balloon");
+  await page.locator("#bucket-form button[type=submit]").click();
   await page.waitForFunction(() => {
-    const who = document.querySelector("#trip-votes .vwho");
-    return who && who.textContent.includes("Casey");
+    const card = document.querySelector("#bucket-list article.trip");
+    return card && card.textContent.includes("Sunrise balloon") && card.textContent.includes("Experiences");
   });
+  const cardRel = await page.locator("#bucket-list a.btn").getAttribute("rel");
+  const cardTarget = await page.locator("#bucket-list a.btn").getAttribute("target");
+  check("member card link opens safely", cardTarget === "_blank" && cardRel.includes("noopener") && cardRel.includes("noreferrer"));
+  await page.locator("#bucket-list .votebtn").click();
+  await page.waitForFunction(() => {
+    const b = document.querySelector("#bucket-list .votebtn");
+    return b && b.getAttribute("aria-pressed") === "true" && b.querySelector(".vcount").textContent === "1";
+  });
+  await page.locator("#catbar button[data-cat=travel]").click();
+  check("travel filter hides motorcycle trips and other ideas", await page.locator("#trips article.trip").first().isHidden() && await page.locator("#bucket-list article.trip").isHidden());
+  await page.locator("#catbar button[data-cat=experience]").click();
+  await page.locator("#bucket-list article.trip").waitFor({ state: "visible" });
+  await page.locator("#catbar button[data-cat=all]").click();
+  await page.locator("#view-trips > section#trips > div.trips > article.trip .votebtn").first().click();
+  await page.waitForFunction(() => {
+    return [...document.querySelectorAll("#trip-votes .vwho")].some((who) => who.textContent.includes("Casey"));
+  });
+  const wideOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  check("desktop has no horizontal overflow", wideOverflow === false);
+  await page.locator("#tab-roads").click();
+  await page.waitForFunction(() => document.body.classList.contains("show-roads"));
+  check("legendary roads stay tagged Motorcycle", await page.locator("#roads .catpill").count() === 10);
+  check("category filters hide on Legendary Roads", await page.locator("#catbar").isHidden());
+  await page.locator("#tab-trips").click();
+  await page.waitForFunction(() => !document.body.classList.contains("show-roads") && !document.querySelector("#catbar").hidden);
+  page.once("dialog", (d) => d.accept());
+  await page.locator("#bucket-list .bucket-del").click();
+  await page.waitForFunction(() => !document.querySelector("#bucket-list article.trip"));
   await page.locator("#trips article.trip .votebtn").first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: "/opt/cursor/artifacts/auth-signed-in-1440.png", fullPage: false });
   check("browser signed in and shows the voter name", true);
   await page.setViewportSize({ width: 390, height: 844 });
+  const narrowOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  check("mobile has no horizontal overflow", narrowOverflow === false);
   await page.locator("#trips article.trip .votebtn").first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: "/opt/cursor/artifacts/auth-signed-in-390.png", fullPage: false });
   await page.locator(".vsignout").click();
   await page.waitForFunction(() => !document.querySelector(".vname") && !!document.querySelector("a.vsign"));
   const hidden = await page.locator("#trip-votes").innerText();
-  check("browser sign-out hides names", !hidden.includes("Casey") && errors.length === 0, hidden.slice(0, 180) + " " + errors.join("|"));
+  const gate = await page.locator("#bucket-gate").innerText();
+  check("browser sign-out hides names", !hidden.includes("Casey") && gate.includes("Sign in to add ideas or vote") && await page.locator("#add-bucket").isHidden() && errors.length === 0, hidden.slice(0, 180) + " " + gate + " " + errors.join("|"));
   await page.screenshot({ path: "/opt/cursor/artifacts/auth-signed-out-1440.png" });
   await browser.close();
 
