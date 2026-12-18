@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accept invite · The Bucket List</title>
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="card">
+  <p class="eyebrow">The Bucket List · 2027</p>
+  <h1>Accept your invite</h1>
+  <p class="lead" id="lead">Set the name, email, and password for your account.</p>
+  <form id="form">
+    <label>Name <input name="name" type="text" maxlength="48" required autocomplete="name"></label>
+    <label>Email <input name="email" type="email" required autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button type="submit">Create account</button>
+    <p class="status" role="status"></p>
+  </form>
+  <p class="back"><a href="index.html">Back to The Bucket List</a></p>
+</main>
+<script src="auth.js"></script>
+<script>
+var token = new URLSearchParams(location.search).get("t") || "";
+var form = document.getElementById("form");
+var status = form.querySelector(".status");
+if (!/^[0-9a-f]{64}$/i.test(token)) {
+  form.hidden = true;
+  document.getElementById("lead").textContent = "This invite link is not valid.";
+} else {
+  motoFetch("/invite/preview?t=" + encodeURIComponent(token)).then(function (res) {
+    if (!res.ok) {
+      form.hidden = true;
+      document.getElementById("lead").textContent = (res.body && res.body.error) || "This invite link is not valid.";
+      return;
+    }
+    if (res.body.displayName) form.name.value = res.body.displayName;
+    if (res.body.role) document.getElementById("lead").textContent = "You are invited as " + res.body.role + ". Set your name, email, and password.";
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.textContent = "Creating your account…";
+    motoFetch("/invite/accept", { method: "POST", body: { token: token, name: form.name.value, email: form.email.value, password: form.password.value } })
+      .then(motoRemember)
+      .then(function (res) {
+        if (!res.ok || !motoToken()) throw new Error((res.body && res.body.error) || (res.body && res.body.message) || "Could not accept this invite.");
+        location.href = "index.html";
+      })
+      .catch(function (err) { status.textContent = err.message || "Could not accept this invite."; });
+  });
+}
+</script>
+</body>
+</html>

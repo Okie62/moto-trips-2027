@@ -1,0 +1,73 @@
+PASS  health
+PASS  public sign-up rejected
+PASS  invite accept signs in
+PASS  reused invite rejected
+PASS  expired invite rejected
+PASS  signed-in /me
+PASS  sign-out
+PASS  sign-in
+PASS  vote without session is 401
+PASS  vote with session
+PASS  duplicate vote is a no-op
+PASS  anonymous GET has no names
+PASS  signed-in GET shows names
+PASS  unvote
+PASS  non-admin gets 403
+PASS  admin lists users
+PASS  disable user
+PASS  disabled user cannot sign in
+PASS  delete user removes votes
+PASS  reset link issued once in the response
+PASS  password reset link works
+PASS  password reset link works only once
+PASS  new password signs in
+PASS  CORS allows Authorization
+PASS  Render origin allowed
+PASS  bad origin 403
+PASS  read 429 on the 121st request
+PASS  write 429 on the 31st request
+PASS  good sign-in works before the limit
+PASS  6th sign-in within a minute returns 429
+PASS  sign-in 429 has CORS
+PASS  invite accept 1 under the cap
+PASS  invite accept 2 under the cap
+PASS  invite accept 3 under the cap
+PASS  invite accept 4 under the cap
+PASS  invite accept 5 under the cap
+PASS  6th invite accept returns 429
+PASS  invite accept 429 has CORS
+PASS  POST /items without session is 401
+PASS  POST /items rejects a javascript URL
+PASS  POST /items rejects an unknown category
+PASS  POST /items requires a title
+PASS  POST /items creates a member idea
+PASS  anonymous GET /items hides the creator
+PASS  signed-in GET /items shows the creator
+PASS  second rider can sign up
+PASS  non-owner DELETE /items is 403
+PASS  anonymous DELETE /items is 401
+PASS  vote on an unknown bucket item is 400
+PASS  vote on a bucket item
+PASS  second rider can vote on a bucket item
+PASS  anonymous bucket votes hide names
+PASS  signed-in bucket votes show names
+PASS  unvote a bucket item
+PASS  creator DELETE removes the item and its votes
+PASS  rider cannot delete another member's idea
+PASS  admin DELETE removes another member's idea and its votes
+PASS  built-in trips and roads still vote
+PASS  Bucket List origin allowed
+PASS  DELETE preflight allows the Bucket List origin
+PASS  POST /items hits the write rate limit on the 31st request
+PASS  page is branded The Bucket List
+PASS  six trips are tagged Motorcycle
+PASS  add button shows for a signed-in member
+PASS  member card link opens safely
+PASS  travel filter hides motorcycle trips and other ideas
+PASS  desktop has no horizontal overflow
+PASS  legendary roads stay tagged Motorcycle
+PASS  category filters hide on Legendary Roads
+PASS  browser signed in and shows the voter name
+PASS  mobile has no horizontal overflow
+PASS  browser sign-out hides names
+ALL PASSED
