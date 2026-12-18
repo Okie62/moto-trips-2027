@@ -58426,7 +58426,7 @@ function createAuth(env2) {
 
 // src/index.js
 var ITEMS = {
-  trip: ["big-bend", "moab-telluride", "italy", "vietnam", "nepal"],
+  trip: ["big-bend", "moab-telluride", "italy", "vietnam", "nepal", "great-malle-rally"],
   road: ["tail-of-the-dragon", "blue-ridge-parkway", "beartooth-highway", "million-dollar-highway", "pacific-coast-highway", "cherohala-skyway", "lolo-pass", "utah-scenic-byway", "twisted-sisters", "iron-mountain-road"]
 };
 var WRITE_MAX = 30;

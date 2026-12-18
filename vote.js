@@ -1,7 +1,7 @@
 /* Group voting. A signed-in rider votes as their account. Anonymous visitors see counts only. */
 (function () {
   var API = window.MOTO_API || "https://moto-trips-votes.jay-d31.workers.dev";
-  var TRIPS = [["big-bend", "Big Bend"], ["moab-telluride", "Moab–Telluride"], ["italy", "Italy"], ["vietnam", "Vietnam"], ["nepal", "Nepal"]];
+  var TRIPS = [["big-bend", "Big Bend"], ["moab-telluride", "Moab–Telluride"], ["italy", "Italy"], ["vietnam", "Vietnam"], ["nepal", "Nepal"], ["great-malle-rally", "Great Malle Rally"]];
   var state = null, me = null, online = true, pending = {};
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -12,7 +12,7 @@
     return window.motoHeaders ? motoHeaders(false) : {};
   }
   function rootPrefix() {
-    return /\/roads\//.test(location.pathname) ? "../" : "";
+    return /\/(roads|great-malle-rally)(\/|$)/.test(location.pathname) ? "../" : "";
   }
 
   var style = document.createElement("style");
@@ -204,11 +204,16 @@
     tv.insertBefore(totalsSection("trip"), tv.firstChild);
     rv.insertBefore(totalsSection("road"), rv.firstChild);
     var map = { "big-bend-moto-2027": "big-bend", "moab-telluride-moto-2027": "moab-telluride", "italy-moto-2027": "italy", "vietnam-moto-2027": "vietnam", "nepal-moto-2027": "nepal" };
+    var local = { "great-malle-rally/": "great-malle-rally", "great-malle-rally/index.html": "great-malle-rally" };
     tv.querySelectorAll("#trips article.trip").forEach(function (card) {
       var id = null;
       card.querySelectorAll("a[href]").forEach(function (a) {
         var href = a.getAttribute("href") || "";
         for (var k in map) if (!id && href.indexOf("https://" + k + ".onrender.com") === 0) id = map[k];
+      });
+      if (!id) card.querySelectorAll("a[href]").forEach(function (a) {
+        var href = (a.getAttribute("href") || "").replace(/^\.\//, "");
+        if (!id && local[href]) id = local[href];
       });
       if (!id) return;
       card.querySelector(".body").insertAdjacentHTML("beforeend", btnHTML("trip", id));
@@ -222,7 +227,7 @@
       card.querySelector(".body").insertAdjacentHTML("beforeend", btnHTML("road", id));
     });
     TRIPS.forEach(function (t) {
-      t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "https://italy-moto-2027.onrender.com", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com" }[t[0]];
+      t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "https://italy-moto-2027.onrender.com", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com", "great-malle-rally": "great-malle-rally/" }[t[0]];
     });
     roadOrder.forEach(function (r) { r.href = r[2]; });
   }
@@ -240,7 +245,19 @@
     document.getElementById("glance").appendChild(box);
     roadOrder = [[id, name, location.pathname]];
   }
+  function initTrip() {
+    var bar = document.createElement("div");
+    var nav = document.querySelector("nav");
+    nav.parentNode.insertBefore(bar, nav);
+    buildBar(bar);
+    bar.className = "voterbar roadpage";
+    var box = document.createElement("div");
+    box.className = "roadvote";
+    box.innerHTML = '<div class="rvtxt"><strong>Like The Great Malle Rally for the group?</strong> <span>Vote here or on the trips overview.</span></div>' + btnHTML("trip", "great-malle-rally");
+    document.getElementById("glance").appendChild(box);
+  }
   if (document.getElementById("view-trips")) initOverview();
+  else if (document.getElementById("glance") && /\/great-malle-rally(\/|$)/.test(location.pathname)) initTrip();
   else if (document.getElementById("glance") && /\/roads\//.test(location.pathname)) initRoad();
   renderBars();
   load();

@@ -5,7 +5,7 @@ import migrationSql from "../migrations/002_user_management.sql";
 import { ORIGINS, createAuth } from "./auth.js";
 
 const ITEMS = {
-  trip: ["big-bend", "moab-telluride", "italy", "vietnam", "nepal"],
+  trip: ["big-bend", "moab-telluride", "italy", "vietnam", "nepal", "great-malle-rally"],
   road: ["tail-of-the-dragon", "blue-ridge-parkway", "beartooth-highway", "million-dollar-highway", "pacific-coast-highway", "cherohala-skyway", "lolo-pass", "utah-scenic-byway", "twisted-sisters", "iron-mountain-road"],
 };
 const WRITE_MAX = 30;
