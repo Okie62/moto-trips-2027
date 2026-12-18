@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Riders · Five moto trips</title>
+<title>Riders · Moto Trips 2027</title>
 <link rel="stylesheet" href="auth.css">
 </head>
 <body>
 <main class="wide">
-  <p class="eyebrow">Five moto trips · 2027</p>
+  <p class="eyebrow">Moto Trips 2027</p>
   <h1>Riders</h1>
   <p class="lead" id="lead">Admins create invites and can turn an account off.</p>
   <p class="back"><a href="index.html">Back to the trips</a></p>
@@ -40,19 +40,24 @@ var lead = document.getElementById("lead");
 var inviteStatus = document.getElementById("invite-status");
 var linkBox = document.getElementById("link");
 var linkA = document.getElementById("link-a");
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
 function fail(res) { throw new Error((res.body && res.body.error) || "Request failed."); }
 function load() {
   return motoFetch("/admin/users").then(function (res) {
     if (res.status === 401) { location.href = "signin.html"; return; }
     if (!res.ok) { lead.textContent = (res.body && res.body.error) || "Admins only."; return; }
     document.getElementById("invites").innerHTML = (res.body.invites || []).map(function (inv) {
-      return "<li><span>" + inv.kind + " · " + (inv.display_name || "") + " · " + (inv.role || "") + "</span> <button data-revoke=\"" + inv.id + "\">Revoke</button></li>";
+      return "<li><span>" + esc(inv.kind) + " · " + esc(inv.display_name || "") + " · " + esc(inv.role || "") + "</span> <button data-revoke=\"" + esc(inv.id) + "\">Revoke</button></li>";
     }).join("") || "<li>No open invites.</li>";
     document.getElementById("users").innerHTML = (res.body.users || []).map(function (u) {
-      return "<li><span>" + u.name + " · " + u.email + " · " + u.role + (u.disabled ? " · disabled" : "") + "</span> " +
-        "<button data-disable=\"" + u.id + "\" data-off=\"" + (u.disabled ? "0" : "1") + "\">" + (u.disabled ? "Enable" : "Disable") + "</button> " +
-        "<button data-reset=\"" + u.id + "\">Reset password</button> " +
-        "<button data-delete=\"" + u.id + "\">Delete</button></li>";
+      return "<li><span>" + esc(u.name) + " · " + esc(u.email) + " · " + esc(u.role) + (u.disabled ? " · disabled" : "") + "</span> " +
+        "<button data-disable=\"" + esc(u.id) + "\" data-off=\"" + (u.disabled ? "0" : "1") + "\">" + (u.disabled ? "Enable" : "Disable") + "</button> " +
+        "<button data-reset=\"" + esc(u.id) + "\">Reset password</button> " +
+        "<button data-delete=\"" + esc(u.id) + "\">Delete</button></li>";
     }).join("");
   });
 }

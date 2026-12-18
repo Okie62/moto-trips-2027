@@ -12,7 +12,7 @@
     return window.motoHeaders ? motoHeaders(false) : {};
   }
   function rootPrefix() {
-    return /\/(roads|great-malle-rally)(\/|$)/.test(location.pathname) ? "../" : "";
+    return /\/(roads|great-malle-rally|big-bend|moab-telluride|italy|vietnam|nepal)(\/|$)/.test(location.pathname) ? "../" : "";
   }
 
   var style = document.createElement("style");
@@ -203,17 +203,16 @@
     var tv = document.getElementById("view-trips"), rv = document.getElementById("view-roads");
     tv.insertBefore(totalsSection("trip"), tv.firstChild);
     rv.insertBefore(totalsSection("road"), rv.firstChild);
-    var map = { "big-bend-moto-2027": "big-bend", "moab-telluride-moto-2027": "moab-telluride", "italy-moto-2027": "italy", "vietnam-moto-2027": "vietnam", "nepal-moto-2027": "nepal" };
-    var local = { "great-malle-rally/": "great-malle-rally", "great-malle-rally/index.html": "great-malle-rally" };
+    var tripsByPath = { "big-bend": "big-bend", "moab-telluride": "moab-telluride", italy: "italy", vietnam: "vietnam", nepal: "nepal", "great-malle-rally": "great-malle-rally" };
+    function tripIdFromHref(href) {
+      var path = (href || "").split("#")[0].split("?")[0].replace(/^\.\//, "").replace(/^\//, "");
+      var seg = path.split("/")[0];
+      return tripsByPath[seg] || null;
+    }
     tv.querySelectorAll("#trips article.trip").forEach(function (card) {
       var id = null;
       card.querySelectorAll("a[href]").forEach(function (a) {
-        var href = a.getAttribute("href") || "";
-        for (var k in map) if (!id && href.indexOf("https://" + k + ".onrender.com") === 0) id = map[k];
-      });
-      if (!id) card.querySelectorAll("a[href]").forEach(function (a) {
-        var href = (a.getAttribute("href") || "").replace(/^\.\//, "");
-        if (!id && local[href]) id = local[href];
+        if (!id) id = tripIdFromHref(a.getAttribute("href"));
       });
       if (!id) return;
       card.querySelector(".body").insertAdjacentHTML("beforeend", btnHTML("trip", id));
@@ -227,7 +226,7 @@
       card.querySelector(".body").insertAdjacentHTML("beforeend", btnHTML("road", id));
     });
     TRIPS.forEach(function (t) {
-      t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "https://italy-moto-2027.onrender.com", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com", "great-malle-rally": "great-malle-rally/" }[t[0]];
+      t.href = { "big-bend": "/big-bend/", "moab-telluride": "/moab-telluride/", italy: "/italy/", vietnam: "/vietnam/", nepal: "/nepal/", "great-malle-rally": "/great-malle-rally/" }[t[0]];
     });
     roadOrder.forEach(function (r) { r.href = r[2]; });
   }

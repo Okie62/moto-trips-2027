@@ -58360,11 +58360,11 @@ var D1Connection = class {
 _D1Connection_config = /* @__PURE__ */ new WeakMap();
 
 // src/auth.js
-var ORIGINS = ["https://moto-trips-2027.onrender.com", "https://five-moto-trips.apps.grok.bot"];
+var ORIGINS = ["https://moto-trips-2027.onrender.com", "https://five-moto-trips.apps.grok.bot", "https://moto-trips-2027.apps.grok.bot"];
 function createAuth(env2) {
   if (!env2.BETTER_AUTH_SECRET) throw new Error("BETTER_AUTH_SECRET is not set");
   return betterAuth({
-    appName: "Five moto trips",
+    appName: "Moto Trips 2027",
     baseURL: env2.BETTER_AUTH_URL || "https://moto-trips-votes.jay-d31.workers.dev",
     basePath: "/api/auth",
     secret: env2.BETTER_AUTH_SECRET,
