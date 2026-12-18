@@ -20,6 +20,8 @@ a{color:var(--accent2)}
 .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
 h1{font-size:clamp(30px,6.4vw,54px);line-height:1.08;margin:8px 0 12px}
 .hero p{margin:0;font-size:18px;max-width:36em}
+.heroquote{font-size:clamp(18px,2.5vw,22px);line-height:1.45;max-width:22em;font-weight:550}
+.heroquote span{display:block;margin-top:8px;font-size:.82em;font-weight:500;opacity:.9}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:14px}
 nav{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -123,9 +125,9 @@ span.navset{display:contents}
 body.show-roads span.navset.view-roads{display:contents}
 body:not(.show-roads) span.navset.view-roads{display:none}
 body.show-roads span.navset.view-trips{display:none}
-body.show-roads .view-trips,body.show-roads .hero-trips{display:none}
+body.show-roads .view-trips{display:none}
 body.show-roads .view-roads{display:block}
-body:not(.show-roads) .hero-roads{display:none}
+body.show-roads .hero-trips{display:flex}
 .trip .lab.hl{color:var(--accent2)}
 @media (max-width:520px){.viewbar .in{padding:12px 16px 10px}.segtoggle{width:100%}.segtoggle a{flex:1;text-align:center;padding:10px 8px}.viewbar .vl{display:none}}
 @media print{.viewbar{display:none}}
@@ -186,7 +188,7 @@ ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px s
 .tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
 .tagrow .tag{margin-bottom:0}
 .catpill{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 9px;background:#efe6dc;color:#5e2a16;border:1px solid #e0d3c4}
-.catbar{display:flex;flex-wrap:wrap;gap:8px;max-width:1040px;margin:0 auto;padding:0 20px 14px}
+.catbar{display:flex;flex-wrap:wrap;gap:8px;max-width:1040px;margin:0 auto;padding:14px 20px}
 .catbar button{font:inherit;font-size:14px;font-weight:650;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:#fff;color:var(--accent2);cursor:pointer}
 .catbar button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .catbar button:focus-visible{outline:3px solid #d9a58f;outline-offset:2px}
@@ -231,51 +233,13 @@ body.modal-open{overflow:hidden}
     <div style="background-image:url(img/malle-kynance-cove.webp)"></div>
   </div>
   <div class="in">
-    <div class="eyebrow">The Bucket List</div>
-    <h1>Big Bend, Moab–Telluride, The Great Malle Rally, Italy, Vietnam and Nepal, side by side</h1>
-    <p>A small group of about five experienced riders, each on their own bike. Big Bend and Moab to Telluride are the two US rides, both added Dec 7, 2026. Nepal and Italy are locked. Vietnam still has a choice to make. The Great Malle Rally, Jun 20–27 in Britain, was added Dec 17, 2026.</p>
-    <div class="chips">
-      <span class="chip">Big Bend · Apr 3–10</span>
-      <span class="chip">Moab–Telluride · Jun 5–12</span>
-      <span class="chip">Great Malle Rally · Jun 20–27</span>
-      <span class="chip">Italy · Sep 1–9</span>
-      <span class="chip">Vietnam · ride Sep 28–Oct 6</span>
-      <span class="chip">Nepal · Nov 7–14</span>
-    </div>
-  </div>
-</header>
-
-<header class="hero hero-roads">
-  <div class="hero-photos" aria-hidden="true">
-    <div style="background-image:url(img/roads/tail-of-the-dragon.webp)"></div>
-    <div style="background-image:url(img/roads/million-dollar-highway.webp)"></div>
-    <div style="background-image:url(img/roads/beartooth-highway.webp)"></div>
-    <div style="background-image:url(img/roads/pacific-coast-highway.webp)"></div>
-    <div style="background-image:url(img/roads/blue-ridge-parkway.webp)"></div>
-  </div>
-  <div class="in">
-    <div class="eyebrow">The Bucket List · Legendary roads</div>
-    <h1>The legendary roads, side by side</h1>
-    <p>The ten roads from the bucket-list reel, each with a deep-dive guide: route, season, closures, base towns, stays and food, and how far each is from Edmond, Oklahoma.</p>
-    <div class="chips">
-      <span class="chip">Southeast · Dragon, Cherohala, Blue Ridge</span>
-      <span class="chip">Rockies · Beartooth, Lolo Pass, Million Dollar Highway</span>
-      <span class="chip">West · Byway 12, Big Sur</span>
-      <span class="chip">Texas · Twisted Sisters</span>
-      <span class="chip">Black Hills · Iron Mountain Road</span>
-    </div>
+    <h1>The Bucket List</h1>
+    <p class="heroquote">"A ship in harbor is safe, but that's not what ships are built for." <span>— John A. Shedd, 1928</span></p>
   </div>
 </header>
 
 <div class="viewbar" id="viewbar">
-  <div class="in">
-    <span class="vl" id="viewbar-label">Show</span>
-    <div class="segtoggle" role="tablist" aria-labelledby="viewbar-label">
-      <a href="#trips" id="tab-trips" role="tab" aria-selected="true" aria-controls="view-trips" data-view="trips">The Bucket List</a>
-      <a href="#roads" id="tab-roads" role="tab" aria-selected="false" aria-controls="view-roads" data-view="roads">Legendary Roads</a>
-    </div>
-  </div>
-  <div class="catbar view-trips" id="catbar" role="toolbar" aria-label="Filter the bucket list">
+  <div class="catbar" id="catbar" role="toolbar" aria-label="Filter the bucket list">
     <button type="button" data-cat="all" aria-pressed="true">All</button>
     <button type="button" data-cat="motorcycle" aria-pressed="false">Motorcycle</button>
     <button type="button" data-cat="travel" aria-pressed="false">Travel</button>
@@ -283,6 +247,7 @@ body.modal-open{overflow:hidden}
     <button type="button" data-cat="event" aria-pressed="false">Events</button>
     <button type="button" data-cat="experience" aria-pressed="false">Experiences</button>
     <button type="button" data-cat="other" aria-pressed="false">Other</button>
+    <button type="button" data-cat="roads" aria-pressed="false">Legendary Roads</button>
   </div>
 </div>
 
@@ -1016,42 +981,14 @@ body.modal-open{overflow:hidden}
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
-/* Trips | Legendary Roads toggle. Roads view when the URL has #roads (or a #roads-* section) or ?view=roads. */
+/* Legendary Roads is a category pill. #roads and #roads-* still open that view. */
 (function(){
-  var loaded=false;
-  function wanted(){
+  function roadsWanted(){
     var q=new URLSearchParams(location.search).get('view');
     var h=location.hash;
-    if(h==='#roads'||h.indexOf('#roads-')===0) return 'roads';
-    if(h==='#trips'||h.indexOf('#')===0&&h.length>1&&document.querySelector('#view-trips '+h)) return 'trips';
-    return q==='roads'?'roads':'trips';
+    return h==='#roads'||h.indexOf('#roads-')===0||q==='roads';
   }
-  function apply(scroll){
-    var v=wanted(), roads=v==='roads';
-    document.body.classList.toggle('show-roads',roads);
-    document.getElementById('tab-trips').setAttribute('aria-selected',String(!roads));
-    document.getElementById('tab-roads').setAttribute('aria-selected',String(roads));
-    if(roads&&!loaded){loaded=true;var s=document.createElement('script');s.src='roads/map.js';document.body.appendChild(s);}
-    if(roads){setTimeout(function(){window.dispatchEvent(new Event('resize'))},400);}
-    if(scroll){
-      var h=location.hash;
-      if(h&&h!=='#roads'&&h!=='#trips'){var el=document.querySelector(h);if(el){el.scrollIntoView();return;}}
-      window.scrollTo(0,0);
-    }
-  }
-  document.querySelectorAll('.segtoggle a').forEach(function(a){
-    a.addEventListener('click',function(e){
-      e.preventDefault();
-      var v=a.getAttribute('data-view');
-      var url=location.pathname+(v==='roads'?'#roads':'');
-      history.pushState(null,'',url);
-      apply(true);
-    });
-  });
-  window.addEventListener('hashchange',function(){apply(true)});
-  window.addEventListener('popstate',function(){apply(true)});
-  apply(false);
-  if(location.hash&&location.hash!=='#roads'){var el=null;try{el=document.querySelector(location.hash)}catch(e){}if(el)setTimeout(function(){el.scrollIntoView()},50);}
+  if(roadsWanted()) document.body.classList.add('show-roads');
 })();
 </script>
 <div id="bucket-modal" hidden>

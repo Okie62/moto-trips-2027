@@ -321,15 +321,65 @@
       t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "https://italy-moto-2027.onrender.com", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com", "great-malle-rally": "great-malle-rally/" }[t[0]];
     });
     roadOrder.forEach(function (r) { r.href = r[2]; });
+    function roadsWanted() {
+      var q = new URLSearchParams(location.search).get("view");
+      var h = location.hash;
+      return h === "#roads" || h.indexOf("#roads-") === 0 || q === "roads";
+    }
+    function ensureRoadMap() {
+      if (window.__roadsMapLoaded) return;
+      window.__roadsMapLoaded = true;
+      var s = document.createElement("script");
+      s.src = "roads/map.js";
+      document.body.appendChild(s);
+      setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 400);
+    }
+    function showRoads(on) {
+      document.body.classList.toggle("show-roads", on);
+      if (on) ensureRoadMap();
+    }
+    function pressCat(name) {
+      var bar = document.getElementById("catbar");
+      if (!bar) return;
+      bar.querySelectorAll("button[data-cat]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-cat") === name));
+      });
+    }
+    function syncView(scroll) {
+      var roads = roadsWanted();
+      if (roads) cat = "roads";
+      else if (cat === "roads") cat = "all";
+      showRoads(roads);
+      pressCat(cat);
+      if (!roads) applyFilter();
+      if (scroll) {
+        var h = location.hash;
+        if (h && h !== "#roads" && h !== "#trips") {
+          var el = null;
+          try { el = document.querySelector(h); } catch (err) { el = null; }
+          if (el) { el.scrollIntoView(); return; }
+        }
+        window.scrollTo(0, 0);
+      }
+    }
+    syncView(false);
+    window.addEventListener("hashchange", function () { syncView(true); });
+    window.addEventListener("popstate", function () { syncView(true); });
     var bar = document.getElementById("catbar");
     if (bar) bar.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-cat]");
       if (!b) return;
       cat = b.getAttribute("data-cat");
-      bar.querySelectorAll("button[data-cat]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", String(btn === b));
-      });
-      applyFilter();
+      pressCat(cat);
+      if (cat === "roads") {
+        if (location.hash !== "#roads") history.pushState(null, "", location.pathname + location.search + "#roads");
+        showRoads(true);
+        window.scrollTo(0, 0);
+      } else {
+        if (roadsWanted()) history.pushState(null, "", location.pathname + location.search);
+        showRoads(false);
+        applyFilter();
+      }
     });
     var add = document.getElementById("add-bucket");
     if (add) add.addEventListener("click", function () {
