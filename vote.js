@@ -2,11 +2,21 @@
 (function () {
   var API = window.MOTO_API || "https://moto-trips-votes.jay-d31.workers.dev";
   var TRIPS = [["big-bend", "Big Bend"], ["moab-telluride", "Moab–Telluride"], ["italy", "Italy"], ["vietnam", "Vietnam"], ["nepal", "Nepal"], ["great-malle-rally", "Great Malle Rally"]];
-  var state = null, me = null, online = true, pending = {};
+  var state = null, me = null, online = true, pending = {}, items = [], cat = "all", voteQueue = Promise.resolve();
+  var CAT_LABEL = { motorcycle: "Motorcycle", travel: "Travel", adventure: "Off-Road / Adventure", event: "Events", experience: "Experiences", other: "Other" };
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+  function safeUrl(raw) {
+    var url = String(raw || "").trim();
+    if (!url) return "";
+    try {
+      var u = new URL(url);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+      return u.href;
+    } catch (e) { return null; }
   }
   function headers() {
     return window.motoHeaders ? motoHeaders(false) : {};
@@ -63,6 +73,13 @@
   }
 
   function item(kind, id) {
+    if (state && kind === "bucket") {
+      if (!state.bucket) state.bucket = {};
+      if (!state.bucket[id]) state.bucket[id] = { count: 0, voters: [], mine: false };
+      if (!state.totals) state.totals = {};
+      if (state.totals.bucket == null) state.totals.bucket = 0;
+      return state.bucket[id];
+    }
     return state && state[kind] && state[kind][id] ? state[kind][id] : { count: 0, voters: [] };
   }
   function hasVoted(kind, id) {
@@ -83,7 +100,7 @@
       it.mine = false;
       it.voters = it.voters.filter(function (n) { return n !== me.name; });
     }
-    state.totals[kind] = Object.keys(state[kind]).reduce(function (a, x) { return a + (state[kind][x].count || 0); }, 0);
+    if (state.totals) state.totals[kind] = Object.keys(state[kind] || {}).reduce(function (a, x) { return a + (state[kind][x].count || 0); }, 0);
   }
 
   function namesHTML(voters) {
@@ -115,6 +132,21 @@
   }
 
   document.addEventListener("click", function (e) {
+    var del = e.target.closest && e.target.closest(".bucket-del");
+    if (del) {
+      if (!me) { status("Sign in to add ideas or vote.", true); return; }
+      var id = del.getAttribute("data-id");
+      if (!id || pending["del:" + id]) return;
+      if (!window.confirm("Delete this idea from The Bucket List?")) return;
+      pending["del:" + id] = true;
+      del.disabled = true;
+      fetch(API + "/items/" + encodeURIComponent(id), { method: "DELETE", headers: headers() })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); })
+        .then(function () { status(""); return load(); })
+        .catch(function (err) { status(err && err.message ? err.message : "Could not delete that idea.", true); del.disabled = false; })
+        .then(function () { delete pending["del:" + id]; });
+      return;
+    }
     var b = e.target.closest && e.target.closest(".votebtn");
     if (!b) return;
     if (!me) {
@@ -126,18 +158,20 @@
     if (!state) { status("Votes are not available right now. Try again in a moment.", true); load(); return; }
     var kind = b.getAttribute("data-kind"), id = b.getAttribute("data-item"), pk = kind + ":" + id;
     if (pending[pk]) return;
-    var want = !hasVoted(kind, id);
     pending[pk] = true;
-    applyLocal(kind, id, want);
-    renderAll();
-    fetch(API + "/vote", { method: "POST", headers: window.motoHeaders ? motoHeaders(true) : { "Content-Type": "application/json" }, body: JSON.stringify({ kind: kind, item: id, vote: want }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); })
-      .then(function (j) { state = j; online = true; status(""); })
-      .catch(function (err) {
-        applyLocal(kind, id, !want);
-        status("Could not save your vote" + (err && err.message && !/fetch|network/i.test(err.message) ? ": " + err.message : ". The vote service is not reachable right now."), true);
-      })
-      .then(function () { delete pending[pk]; renderAll(); });
+    voteQueue = voteQueue.then(function () {
+      var want = !hasVoted(kind, id);
+      applyLocal(kind, id, want);
+      renderAll();
+      return fetch(API + "/vote", { method: "POST", headers: window.motoHeaders ? motoHeaders(true) : { "Content-Type": "application/json" }, body: JSON.stringify({ kind: kind, item: id, vote: want }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); })
+        .then(function (j) { state = j; online = true; status(""); })
+        .catch(function (err) {
+          applyLocal(kind, id, !want);
+          status("Could not save your vote" + (err && err.message && !/fetch|network/i.test(err.message) ? ": " + err.message : ". The vote service is not reachable right now."), true);
+        })
+        .then(function () { delete pending[pk]; renderAll(); });
+    });
   });
 
   function renderTotals() {
@@ -164,16 +198,73 @@
     });
   }
   var roadOrder = [];
-  function renderAll() { renderBars(); renderTotals(); renderButtons(); }
+  function renderGate() {
+    var btn = document.getElementById("add-bucket");
+    var gate = document.getElementById("bucket-gate");
+    if (btn) btn.hidden = !me;
+    if (gate) gate.hidden = !!me;
+  }
+  function bucketCard(it) {
+    var label = CAT_LABEL[it.category] || "Other";
+    var href = safeUrl(it.url);
+    var meta = "";
+    if (it.timing) meta += '<span class="meta-chip">' + esc(it.timing) + "</span>";
+    if (it.location) meta += '<span class="meta-chip">' + esc(it.location) + "</span>";
+    var link = href ? '<a class="btn ghost" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Open link</a>' : "";
+    var canDelete = !!(me && (me.role === "admin" || (it.created_by_user_id && it.created_by_user_id === me.id)));
+    var del = canDelete ? '<button type="button" class="btn ghost bucket-del" data-id="' + esc(it.id) + '">Delete</button>' : "";
+    var by = me && it.created_by_name ? '<div class="lab">Added by ' + esc(it.created_by_name) + "</div>" : "";
+    return '<article class="trip bucket-card" data-category="' + esc(it.category) + '"><div class="body">' +
+      '<div class="tagrow"><span class="catpill" data-cat="' + esc(it.category) + '">' + esc(label) + "</span></div>" +
+      "<h3>" + esc(it.title) + "</h3><p>" + esc(it.summary) + "</p>" +
+      (meta ? '<div class="meta-row">' + meta + "</div>" : "") + by + link +
+      btnHTML("bucket", it.id) + del + "</div></article>";
+  }
+  function applyFilter() {
+    document.querySelectorAll("#trips article.trip, #bucket-list article.trip").forEach(function (card) {
+      var c = card.getAttribute("data-category") || "motorcycle";
+      card.hidden = cat !== "all" && c !== cat;
+    });
+    var empty = document.getElementById("filter-empty");
+    if (!empty) return;
+    var any = document.querySelector("#trips article.trip:not([hidden]), #bucket-list article.trip:not([hidden])");
+    empty.hidden = cat === "all" || !!any;
+  }
+  function renderBucket() {
+    var host = document.getElementById("bucket-list");
+    if (!host) return;
+    host.innerHTML = items.length ? items.map(bucketCard).join("") : '<p class="small bucket-empty">No member ideas yet.</p>';
+    applyFilter();
+  }
+  function renderAll() { renderBars(); renderGate(); renderTotals(); renderBucket(); renderButtons(); }
+
+  function setModal(open) {
+    var dlg = document.getElementById("bucket-modal");
+    if (!dlg) return;
+    dlg.hidden = !open;
+    document.body.classList.toggle("modal-open", !!open);
+    if (open) {
+      var title = dlg.querySelector("input[name=title]");
+      if (title) title.focus();
+    }
+  }
+  function modalStatus(msg, bad) {
+    var s = document.querySelector("#bucket-form .mstatus");
+    if (!s) return;
+    s.textContent = msg || "";
+    s.classList.toggle("bad", !!bad);
+  }
 
   function load() {
     var h = headers();
     return Promise.all([
       fetch(API + "/votes", { headers: h, cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
       fetch(API + "/me", { headers: h, cache: "no-store" }).then(function (r) { return r.json().catch(function () { return {}; }); }),
+      fetch(API + "/items", { headers: h, cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).catch(function () { return { items: items }; }),
     ]).then(function (pair) {
       state = pair[0];
       me = pair[1] && pair[1].user ? pair[1].user : null;
+      items = pair[2] && Array.isArray(pair[2].items) ? pair[2].items : [];
       online = true;
       status("");
       renderAll();
@@ -229,6 +320,54 @@
       t.href = { "big-bend": "/big-bend/", "moab-telluride": "/moab-telluride/", italy: "/italy/", vietnam: "/vietnam/", nepal: "/nepal/", "great-malle-rally": "/great-malle-rally/" }[t[0]];
     });
     roadOrder.forEach(function (r) { r.href = r[2]; });
+    var bar = document.getElementById("catbar");
+    if (bar) bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-cat]");
+      if (!b) return;
+      cat = b.getAttribute("data-cat");
+      bar.querySelectorAll("button[data-cat]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn === b));
+      });
+      applyFilter();
+    });
+    var add = document.getElementById("add-bucket");
+    if (add) add.addEventListener("click", function () {
+      if (!me) { status("Sign in to add ideas or vote.", true); return; }
+      modalStatus("");
+      setModal(true);
+    });
+    var form = document.getElementById("bucket-form");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!me) { setModal(false); status("Sign in to add ideas or vote.", true); return; }
+        var link = safeUrl(form.link.value);
+        if (link == null) { modalStatus("Link must start with http:// or https://.", true); return; }
+        var payload = {
+          title: form.title.value,
+          category: form.category.value,
+          summary: form.summary.value,
+          timing: form.timing.value,
+          location: form.location.value,
+          url: link,
+        };
+        var submit = form.querySelector("button[type=submit]");
+        submit.disabled = true;
+        modalStatus("Saving…");
+        fetch(API + "/items", { method: "POST", headers: window.motoHeaders ? motoHeaders(true) : { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); })
+          .then(function () { form.reset(); setModal(false); modalStatus(""); return load(); })
+          .catch(function (err) { modalStatus(err && err.message ? err.message : "Could not save that idea.", true); })
+          .then(function () { submit.disabled = false; });
+      });
+      var cancel = document.getElementById("bucket-cancel");
+      if (cancel) cancel.addEventListener("click", function () { setModal(false); });
+      var dlg = document.getElementById("bucket-modal");
+      if (dlg) dlg.addEventListener("click", function (e) { if (e.target === dlg) setModal(false); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dlg && !dlg.hidden) setModal(false);
+      });
+    }
   }
   function initRoad() {
     var id = location.pathname.split("/").pop().replace(".html", "");

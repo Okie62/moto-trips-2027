@@ -2,7 +2,12 @@ import { betterAuth } from "better-auth";
 import { bearer } from "better-auth/plugins";
 import { D1Dialect } from "kysely-d1";
 
-const ORIGINS = ["https://moto-trips-2027.onrender.com", "https://five-moto-trips.apps.grok.bot", "https://moto-trips-2027.apps.grok.bot"];
+const ORIGINS = [
+  "https://moto-trips-2027.onrender.com",
+  "https://five-moto-trips.apps.grok.bot",
+  "https://moto-trips-2027.apps.grok.bot",
+  "https://the-bucket-list.apps.grok.bot",
+];
 
 export function createAuth(env) {
   if (!env.BETTER_AUTH_SECRET) throw new Error("BETTER_AUTH_SECRET is not set");

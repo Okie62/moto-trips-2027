@@ -11,7 +11,7 @@ The site is static HTML. It never sees the database. The Worker `moto-trips-vote
 - Sessions: after sign-in, Better Auth returns a `set-auth-token` header. The browser stores that value in `localStorage` under `motoAuthToken` and sends `Authorization: Bearer …` on later requests. Cookies are not used, because Safari blocks cross-site cookies and the site and the Worker are different origins.
 - Public sign-up is off (`emailAndPassword.disableSignUp`). The only way to create an account is a one-time invite link.
 
-Allowed browser origins are `https://moto-trips-2027.onrender.com`, `https://five-moto-trips.apps.grok.bot`, and `https://moto-trips-2027.apps.grok.bot`. Any other `Origin` gets 403. CORS allows `Content-Type` and `Authorization`, and exposes `set-auth-token`.
+Allowed browser origins are `https://moto-trips-2027.onrender.com`, `https://five-moto-trips.apps.grok.bot`, `https://moto-trips-2027.apps.grok.bot`, and `https://the-bucket-list.apps.grok.bot`. Any other `Origin` gets 403. CORS allows `Content-Type` and `Authorization`, and exposes `set-auth-token`.
 
 ## Tables
 

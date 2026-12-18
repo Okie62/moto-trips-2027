@@ -41648,6 +41648,9 @@ CREATE TABLE IF NOT EXISTS "rateLimit" (
 );
 `;
 
+// migrations/003_bucket_items.sql
+var bucket_items_default = "-- Member-submitted Bucket List items.\n-- Idempotent. The worker runs this file on startup next to 002_user_management.sql.\n-- Does not alter ride_vote, user, or any earlier table.\n\nCREATE TABLE IF NOT EXISTS bucket_item (\n  id TEXT NOT NULL PRIMARY KEY,\n  title TEXT NOT NULL,\n  category TEXT NOT NULL,\n  summary TEXT NOT NULL,\n  timing TEXT,\n  location TEXT,\n  url TEXT,\n  created_by_user_id TEXT NOT NULL,\n  created_by_name TEXT NOT NULL,\n  created_at INTEGER NOT NULL DEFAULT (strftime('%s','now'))\n);\n";
+
 // node_modules/better-auth/dist/crypto/random.mjs
 init_random();
 var generateRandomString = createRandomStringGenerator("a-z", "0-9", "A-Z", "-_");
@@ -58360,7 +58363,12 @@ var D1Connection = class {
 _D1Connection_config = /* @__PURE__ */ new WeakMap();
 
 // src/auth.js
-var ORIGINS = ["https://moto-trips-2027.onrender.com", "https://five-moto-trips.apps.grok.bot", "https://moto-trips-2027.apps.grok.bot"];
+var ORIGINS = [
+  "https://moto-trips-2027.onrender.com",
+  "https://five-moto-trips.apps.grok.bot",
+  "https://moto-trips-2027.apps.grok.bot",
+  "https://the-bucket-list.apps.grok.bot"
+];
 function createAuth(env2) {
   if (!env2.BETTER_AUTH_SECRET) throw new Error("BETTER_AUTH_SECRET is not set");
   return betterAuth({
@@ -58462,7 +58470,7 @@ function cors(origin) {
   };
   if (ORIGINS.includes(origin)) {
     h["Access-Control-Allow-Origin"] = origin;
-    h["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    h["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS";
     h["Access-Control-Allow-Headers"] = "Content-Type, Authorization";
     h["Access-Control-Max-Age"] = "86400";
   }
@@ -58485,7 +58493,7 @@ async function sha256Hex(text) {
 }
 function migrate(env2) {
   if (!schemaReady) {
-    const statements = user_management_default.split(";").map((part) => part.split("\n").filter((line3) => !line3.trim().startsWith("--")).join("\n").trim()).filter(Boolean);
+    const statements = (user_management_default + "\n" + bucket_items_default).split(";").map((part) => part.split("\n").filter((line3) => !line3.trim().startsWith("--")).join("\n").trim()).filter(Boolean);
     schemaReady = (async () => {
       for (const sql2 of statements) await env2.DB.prepare(sql2).run();
     })().catch((err) => {
@@ -58538,6 +58546,57 @@ function cleanPassword(raw) {
 function cleanRole(raw) {
   return raw === "admin" || raw === "rider" ? raw : null;
 }
+var CATEGORIES = ["motorcycle", "travel", "adventure", "event", "experience", "other"];
+function cleanText(raw, min, max) {
+  if (typeof raw !== "string") return null;
+  const text = raw.normalize("NFKC").replace(/[\u0000-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim();
+  if (text.length < min || text.length > max) return null;
+  return text;
+}
+function cleanOptional(raw, max) {
+  if (raw == null || raw === "") return "";
+  return cleanText(raw, 1, max);
+}
+function cleanCategory(raw) {
+  return typeof raw === "string" && CATEGORIES.includes(raw) ? raw : null;
+}
+function cleanUrl(raw) {
+  if (raw == null || raw === "") return "";
+  if (typeof raw !== "string") return null;
+  const url2 = raw.trim();
+  if (!url2 || url2.length > 500) return null;
+  let parsed;
+  try {
+    parsed = new URL(url2);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+  return parsed.toString();
+}
+function cleanId(raw) {
+  if (typeof raw !== "string") return null;
+  const id = raw.trim();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
+  return id;
+}
+function publicItem(row, signedIn) {
+  const item = {
+    id: row.id,
+    title: row.title,
+    category: row.category,
+    summary: row.summary,
+    timing: row.timing || "",
+    location: row.location || "",
+    url: row.url || "",
+    created_at: row.created_at
+  };
+  if (signedIn) {
+    item.created_by_user_id = row.created_by_user_id;
+    item.created_by_name = row.created_by_name;
+  }
+  return item;
+}
 async function sessionUser(auth, request) {
   const probe = new Request(new URL("/api/auth/get-session", request.url), { method: "GET", headers: request.headers });
   const res = await auth.handler(probe);
@@ -58553,8 +58612,10 @@ async function totals(env2, userId) {
   const { results } = await env2.DB.prepare(
     "SELECT v.kind, v.item, v.user_id, u.name AS name FROM ride_vote v JOIN user u ON u.id = v.user_id"
   ).all();
-  const out = { trip: {}, road: {}, totals: { trip: 0, road: 0 } };
+  const buckets = await env2.DB.prepare("SELECT id FROM bucket_item").all();
+  const out = { trip: {}, road: {}, bucket: {}, totals: { trip: 0, road: 0, bucket: 0 } };
   for (const k of Object.keys(ITEMS)) for (const id of ITEMS[k]) out[k][id] = { count: 0, voters: [] };
+  for (const row of buckets.results || []) out.bucket[row.id] = { count: 0, voters: [] };
   for (const r of results || []) {
     if (!out[r.kind] || !out[r.kind][r.item]) continue;
     const item = out[r.kind][r.item];
@@ -58566,7 +58627,8 @@ async function totals(env2, userId) {
     }
   }
   if (userId) {
-    for (const k of Object.keys(ITEMS)) for (const id of ITEMS[k]) {
+    const kinds = Object.keys(ITEMS).concat("bucket");
+    for (const k of kinds) for (const id of Object.keys(out[k])) {
       out[k][id].voters.sort((a, b) => a.localeCompare(b));
       if (!out[k][id].mine) out[k][id].mine = false;
     }
@@ -58640,8 +58702,8 @@ var index_default = {
     try {
       await migrate(env2);
       const auth = authFor(env2);
-      const isRead = request.method === "GET" && (url2.pathname === "/" || url2.pathname === "/votes" || url2.pathname === "/me" || url2.pathname === "/admin/users");
-      const isWrite = request.method === "POST";
+      const isRead = request.method === "GET" && (url2.pathname === "/" || url2.pathname === "/votes" || url2.pathname === "/items" || url2.pathname === "/me" || url2.pathname === "/admin/users");
+      const isWrite = request.method === "POST" || request.method === "DELETE";
       if (isRead && hit("read", ip, READ_MAX)) return json2({ error: "Too many requests. Wait a minute and try again." }, 429, origin);
       if (isWrite && url2.pathname !== "/api/auth/sign-out" && hit("write", ip, WRITE_MAX)) {
         return json2({ error: "Too many requests. Wait a minute and try again." }, 429, origin);
@@ -58709,14 +58771,69 @@ var index_default = {
         const person = await env2.DB.prepare("SELECT email FROM user WHERE id = ?").bind(found.row.user_id).first();
         return signInResponse(auth, request, person.email, password, origin);
       }
+      if (request.method === "GET" && url2.pathname === "/items") {
+        const user = await sessionUser(auth, request);
+        const rows = await env2.DB.prepare(
+          "SELECT id, title, category, summary, timing, location, url, created_by_user_id, created_by_name, created_at FROM bucket_item ORDER BY created_at DESC, title ASC"
+        ).all();
+        return json2({ items: (rows.results || []).map((row) => publicItem(row, !!user)) }, 200, origin);
+      }
+      if (request.method === "POST" && url2.pathname === "/items") {
+        const user = await sessionUser(auth, request);
+        if (!user) return json2({ error: "Sign in to add ideas or vote." }, 401, origin);
+        const read = await readBody(request, origin);
+        if (read.error) return read.error;
+        const title = cleanText(read.body.title, 1, 80);
+        const category = cleanCategory(read.body.category);
+        const summary = cleanText(read.body.summary, 1, 600);
+        const timing = cleanOptional(read.body.timing, 60);
+        const location = cleanOptional(read.body.location, 80);
+        const link = cleanUrl(read.body.url);
+        if (!title) return json2({ error: "Enter a title, up to 80 characters." }, 400, origin);
+        if (!category) return json2({ error: "Choose a category." }, 400, origin);
+        if (!summary) return json2({ error: "Enter a summary, up to 600 characters." }, 400, origin);
+        if (timing == null) return json2({ error: "Timing must be 60 characters or fewer." }, 400, origin);
+        if (location == null) return json2({ error: "Location must be 80 characters or fewer." }, 400, origin);
+        if (link == null) return json2({ error: "Link must be an http or https URL." }, 400, origin);
+        const id = crypto.randomUUID();
+        const now2 = Math.floor(Date.now() / 1e3);
+        const creator = cleanName(user.name) || "Member";
+        await env2.DB.prepare(
+          "INSERT INTO bucket_item (id, title, category, summary, timing, location, url, created_by_user_id, created_by_name, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        ).bind(id, title, category, summary, timing || null, location || null, link || null, user.id, creator, now2).run();
+        const row = await env2.DB.prepare("SELECT * FROM bucket_item WHERE id = ?").bind(id).first();
+        return json2({ item: publicItem(row, true) }, 201, origin);
+      }
+      const itemPath = url2.pathname.match(/^\/items\/([^/]+)$/);
+      if (request.method === "DELETE" && itemPath) {
+        const user = await sessionUser(auth, request);
+        if (!user) return json2({ error: "Sign in to add ideas or vote." }, 401, origin);
+        const id = cleanId(decodeURIComponent(itemPath[1]));
+        if (!id) return json2({ error: "unknown item" }, 400, origin);
+        const row = await env2.DB.prepare("SELECT id, created_by_user_id FROM bucket_item WHERE id = ?").bind(id).first();
+        if (!row) return json2({ error: "unknown item" }, 404, origin);
+        if (row.created_by_user_id !== user.id && user.role !== "admin") return json2({ error: "You can only delete your own ideas." }, 403, origin);
+        await env2.DB.prepare("DELETE FROM ride_vote WHERE kind = 'bucket' AND item = ?").bind(id).run();
+        await env2.DB.prepare("DELETE FROM bucket_item WHERE id = ?").bind(id).run();
+        return json2({ ok: true }, 200, origin);
+      }
       if (request.method === "POST" && url2.pathname === "/vote") {
         const user = await sessionUser(auth, request);
         if (!user) return json2({ error: "Sign in to vote." }, 401, origin);
         const read = await readBody(request, origin);
         if (read.error) return read.error;
         const kind = read.body.kind;
-        if (kind !== "trip" && kind !== "road") return json2({ error: "invalid kind" }, 400, origin);
-        if (typeof read.body.item !== "string" || !ITEMS[kind].includes(read.body.item)) return json2({ error: "unknown item" }, 400, origin);
+        if (kind !== "trip" && kind !== "road" && kind !== "bucket") return json2({ error: "invalid kind" }, 400, origin);
+        if (typeof read.body.item !== "string") return json2({ error: "unknown item" }, 400, origin);
+        if (kind === "bucket") {
+          const id = cleanId(read.body.item);
+          if (!id) return json2({ error: "unknown item" }, 400, origin);
+          const row = await env2.DB.prepare("SELECT id FROM bucket_item WHERE id = ?").bind(id).first();
+          if (!row) return json2({ error: "unknown item" }, 400, origin);
+          read.body.item = id;
+        } else if (!ITEMS[kind].includes(read.body.item)) {
+          return json2({ error: "unknown item" }, 400, origin);
+        }
         if (typeof read.body.vote !== "boolean") return json2({ error: "vote must be true or false" }, 400, origin);
         if (read.body.vote) {
           await env2.DB.prepare(
