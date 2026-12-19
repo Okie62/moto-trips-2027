@@ -61,12 +61,13 @@ PASS  DELETE preflight allows the Bucket List origin
 PASS  POST /items hits the write rate limit on the 31st request
 PASS  page is branded The Bucket List
 PASS  six trips are tagged Motorcycle
+PASS  Lewis Expedition is not a motorcycle card
 PASS  add button shows for a signed-in member
 PASS  member card link opens safely
 PASS  travel filter hides motorcycle trips and other ideas
 PASS  desktop has no horizontal overflow
 PASS  legendary roads stay tagged Motorcycle
-PASS  category filters hide on Legendary Roads
+PASS  category filters stay available on Legendary Roads
 PASS  browser signed in and shows the voter name
 PASS  mobile has no horizontal overflow
 PASS  browser sign-out hides names

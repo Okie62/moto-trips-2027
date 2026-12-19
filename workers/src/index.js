@@ -6,7 +6,7 @@ import bucketMigrationSql from "../migrations/003_bucket_items.sql";
 import { ORIGINS, createAuth } from "./auth.js";
 
 const ITEMS = {
-  trip: ["big-bend", "moab-telluride", "italy", "vietnam", "nepal", "great-malle-rally"],
+  trip: ["big-bend", "moab-telluride", "italy", "vietnam", "nepal", "great-malle-rally", "lewis-expedition"],
   road: ["tail-of-the-dragon", "blue-ridge-parkway", "beartooth-highway", "million-dollar-highway", "pacific-coast-highway", "cherohala-skyway", "lolo-pass", "utah-scenic-byway", "twisted-sisters", "iron-mountain-road"],
 };
 const WRITE_MAX = 30;

@@ -346,7 +346,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await attach(page);
-  await page.goto("http://127.0.0.1:8765/invite.html?t=" + raw, { waitUntil: "domcontentloaded" });
+  await page.goto("http://127.0.0.1:8765/the-bucket-list/invite.html?t=" + raw, { waitUntil: "domcontentloaded" });
   await page.locator("input[name=email]").fill("casey@example.com");
   await page.locator("input[name=password]").fill("password123");
   await page.locator("button[type=submit]").click();
@@ -356,7 +356,8 @@ try {
     return el && el.textContent.includes("Casey");
   });
   check("page is branded The Bucket List", await page.title() === "The Bucket List");
-  check("six trips are tagged Motorcycle", await page.locator("#trips article.trip .catpill").count() === 6);
+  check("six trips are tagged Motorcycle", await page.locator('#trips article.trip[data-category="motorcycle"] .catpill').count() === 6);
+  check("Lewis Expedition is not a motorcycle card", await page.locator('#trips article.trip[data-category="travel yacht"]').count() === 1);
   check("add button shows for a signed-in member", await page.locator("#add-bucket").isVisible() && await page.locator("#bucket-gate").isHidden());
   await page.locator("#add-bucket").click();
   await page.locator("#bucket-title").fill("Sunrise balloon");
@@ -389,12 +390,12 @@ try {
   });
   const wideOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   check("desktop has no horizontal overflow", wideOverflow === false);
-  await page.locator("#tab-roads").click();
+  await page.locator('#catbar button[data-cat="roads"]').click();
   await page.waitForFunction(() => document.body.classList.contains("show-roads"));
   check("legendary roads stay tagged Motorcycle", await page.locator("#roads .catpill").count() === 10);
-  check("category filters hide on Legendary Roads", await page.locator("#catbar").isHidden());
-  await page.locator("#tab-trips").click();
-  await page.waitForFunction(() => !document.body.classList.contains("show-roads") && !document.querySelector("#catbar").hidden);
+  check("category filters stay available on Legendary Roads", await page.locator("#catbar").isVisible());
+  await page.locator('#catbar button[data-cat="all"]').click();
+  await page.waitForFunction(() => !document.body.classList.contains("show-roads"));
   page.once("dialog", (d) => d.accept());
   await page.locator("#bucket-list .bucket-del").click();
   await page.waitForFunction(() => !document.querySelector("#bucket-list article.trip"));

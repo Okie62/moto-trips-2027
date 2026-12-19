@@ -1,7 +1,7 @@
 /* Group voting. A signed-in rider votes as their account. Anonymous visitors see counts only. */
 (function () {
   var API = window.MOTO_API || "https://moto-trips-votes.jay-d31.workers.dev";
-  var TRIPS = [["big-bend", "Big Bend"], ["moab-telluride", "Moab–Telluride"], ["italy", "Italy"], ["vietnam", "Vietnam"], ["nepal", "Nepal"], ["great-malle-rally", "Great Malle Rally"]];
+  var TRIPS = [["big-bend", "Big Bend"], ["moab-telluride", "Moab–Telluride"], ["italy", "Italy"], ["vietnam", "Vietnam"], ["nepal", "Nepal"], ["great-malle-rally", "Great Malle Rally"], ["lewis-expedition", "Lewis Expedition"]];
   var state = null, me = null, online = true, pending = {}, items = [], cat = "all", voteQueue = Promise.resolve();
   var CAT_LABEL = { motorcycle: "Motorcycle", travel: "Travel", adventure: "Off-Road / Adventure", event: "Events", experience: "Experiences", other: "Other" };
   function esc(s) {
@@ -222,8 +222,8 @@
   }
   function applyFilter() {
     document.querySelectorAll("#trips article.trip, #bucket-list article.trip").forEach(function (card) {
-      var c = card.getAttribute("data-category") || "motorcycle";
-      card.hidden = cat !== "all" && c !== cat;
+      var cats = (card.getAttribute("data-category") || "motorcycle").split(/\s+/);
+      card.hidden = cat !== "all" && cats.indexOf(cat) < 0;
     });
     var empty = document.getElementById("filter-empty");
     if (!empty) return;
@@ -295,7 +295,7 @@
     tv.insertBefore(totalsSection("trip"), tv.firstChild);
     rv.insertBefore(totalsSection("road"), rv.firstChild);
     var map = { "big-bend-moto-2027": "big-bend", "moab-telluride-moto-2027": "moab-telluride", "italy-moto-2027": "italy", "vietnam-moto-2027": "vietnam", "nepal-moto-2027": "nepal" };
-    var local = { "great-malle-rally/": "great-malle-rally", "great-malle-rally/index.html": "great-malle-rally" };
+    var local = { "great-malle-rally/": "great-malle-rally", "great-malle-rally/index.html": "great-malle-rally", "lewis-expedition/": "lewis-expedition", "lewis-expedition/index.html": "lewis-expedition" };
     tv.querySelectorAll("#trips article.trip").forEach(function (card) {
       var id = null;
       card.querySelectorAll("a[href]").forEach(function (a) {
@@ -318,7 +318,7 @@
       card.querySelector(".body").insertAdjacentHTML("beforeend", btnHTML("road", id));
     });
     TRIPS.forEach(function (t) {
-      t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "https://italy-moto-2027.onrender.com", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com", "great-malle-rally": "great-malle-rally/" }[t[0]];
+      t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "https://italy-moto-2027.onrender.com", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com", "great-malle-rally": "great-malle-rally/", "lewis-expedition": "lewis-expedition/" }[t[0]];
     });
     roadOrder.forEach(function (r) { r.href = r[2]; });
     function roadsWanted() {
@@ -445,8 +445,20 @@
     box.innerHTML = '<div class="rvtxt"><strong>Like The Great Malle Rally for the group?</strong> <span>Vote here or on the trips overview.</span></div>' + btnHTML("trip", "great-malle-rally");
     document.getElementById("glance").appendChild(box);
   }
+  function initLewis() {
+    var bar = document.createElement("div");
+    var nav = document.querySelector("nav");
+    nav.parentNode.insertBefore(bar, nav);
+    buildBar(bar);
+    bar.className = "voterbar roadpage";
+    var box = document.createElement("div");
+    box.className = "roadvote";
+    box.innerHTML = '<div class="rvtxt"><strong>Like the Lewis Expedition for the group?</strong> <span>Vote here or on the bucket list.</span></div>' + btnHTML("trip", "lewis-expedition").replace("<button ", '<button data-vote-kind="trip" data-vote-id="lewis-expedition" ');
+    document.getElementById("glance").appendChild(box);
+  }
   if (document.getElementById("view-trips")) initOverview();
   else if (document.getElementById("glance") && /\/great-malle-rally(\/|$)/.test(location.pathname)) initTrip();
+  else if (document.getElementById("glance") && /\/lewis-expedition(\/|$)/.test(location.pathname)) initLewis();
   else if (document.getElementById("glance") && /\/roads\//.test(location.pathname)) initRoad();
   renderBars();
   load();
