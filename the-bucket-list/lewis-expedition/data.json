@@ -1,0 +1,3462 @@
+{
+  "meta": {
+    "title": "Lewis Expedition",
+    "subtitle": "24-Month Yacht Expedition — Fort Lauderdale to Southeast Alaska",
+    "dates": "Nov 2026 – Oct 2028",
+    "duration_months": 24,
+    "total_stops": 54,
+    "total_side_trips": 10,
+    "approx_total_nm_range": "7,565–10,330 nm",
+    "approx_total_nm_min": 7565,
+    "approx_total_nm_max": 10330,
+    "vessel_capabilities": "Horizon FD80 (~80 ft, ~1,600 nm range), equipped with tender, certified divers, winch/crane, freezer space, and Starlink (no dive compressor on board).",
+    "science_program": "Coordinated as a marine science and citizen-science voyage with Heartland Ocean Foundation.",
+    "hof_link": "https://heartlandocean.org/",
+    "privacy_note": "Public-safe guide edition: all coordinates rounded to 2 decimal places; no live vessel tracking, vessel identifiers, hull numbers, or personal contact information."
+  },
+  "top_10": [
+    {
+      "rank": 1,
+      "title": "Exuma Cays & Staniel Cay (Bahamas)",
+      "month_range": "Months 1–2 (Nov–Dec 2026)",
+      "stop_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "why": "Crystal-clear turquoise sandbars, Thunderball Grotto at slack low tide, swimming pigs at Big Major Cay, nurse sharks at Compass Cay, and 176 sq miles of no-take reefs in the Exuma Cays Land and Sea Park."
+    },
+    {
+      "rank": 2,
+      "title": "Humpback Whale Season in Samaná Bay (Dominican Republic)",
+      "month_range": "Month 4 (Feb 2027)",
+      "stop_ids": [
+        "S09"
+      ],
+      "why": "Peak calving and singing season for North Atlantic humpback whales right outside Puerto Bahía Marina, paired with Los Haitises limestone caves and El Limón Waterfall."
+    },
+    {
+      "rank": 3,
+      "title": "St. Barths, Antigua & The Virgin Islands",
+      "month_range": "Months 5–6 (Mar–Apr 2027)",
+      "stop_ids": [
+        "S12",
+        "S13",
+        "S15",
+        "S16"
+      ],
+      "why": "The Baths on Virgin Gorda, RMS Rhone wreck, chic Gustavia harbor and Colombier Bay in St. Barths, and Georgian-era Nelson's Dockyard plus Sunday steelband sunsets at Shirley Heights in Antigua."
+    },
+    {
+      "rank": 4,
+      "title": "The Pitons of St. Lucia & Tobago Cays Marine Park",
+      "month_range": "Months 7–8 (May–Jun 2027)",
+      "stop_ids": [
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "why": "Anchoring beneath twin volcanic spires in St. Lucia followed by swimming with dozens of wild green sea turtles inside the uninhabited Horseshoe Reef lagoon of the Tobago Cays."
+    },
+    {
+      "rank": 5,
+      "title": "Bonaire Coral Spawning & Willemstad (ABC Islands)",
+      "month_range": "Month 11 (Sep 2027)",
+      "stop_ids": [
+        "S25",
+        "S26"
+      ],
+      "why": "World-class protected reef diving in Bonaire timed for late-August/September southern Caribbean coral spawning, plus Willemstad's pastel Dutch waterfront in Curaçao safely south of the hurricane belt."
+    },
+    {
+      "rank": 6,
+      "title": "Cartagena's Walled City & Panama Canal Transit",
+      "month_range": "Months 12–14 (Oct–Dec 2027)",
+      "stop_ids": [
+        "S28",
+        "S29",
+        "S30"
+      ],
+      "why": "Exploring South America's best-preserved Spanish colonial fortress city, cruising the San Blas Islands, and completing the iconic 50-mile Panama Canal lock transit from the Caribbean into the Pacific."
+    },
+    {
+      "rank": 7,
+      "title": "Costa Rica's Pacific Coast & Golfo Dulce / Cocos Option",
+      "month_range": "Months 15–16 (Jan–Feb 2028)",
+      "stop_ids": [
+        "S31",
+        "S32"
+      ],
+      "why": "Rainforest wildlife in Manuel Antonio, North Pacific humpbacks in Golfo Dulce, bull sharks and giant mantas at the Bat Islands off Papagayo, and optional offshore staging for Cocos or Galápagos."
+    },
+    {
+      "rank": 8,
+      "title": "Cabo San Lucas & Isla Espíritu Santo (Sea of Cortez)",
+      "month_range": "Month 18 (Apr 2028)",
+      "stop_ids": [
+        "S36",
+        "S37"
+      ],
+      "why": "Cruising past El Arco into Jacques Cousteau's 'world's aquarium' to snorkel with wild sea lions at Los Islotes and anchor in the desert-ringed turquoise coves of Isla Espíritu Santo and Balandra."
+    },
+    {
+      "rank": 9,
+      "title": "San Juan Islands & British Columbia's Inside Passage",
+      "month_range": "Months 20–21 (Jun–Jul 2028)",
+      "stop_ids": [
+        "S43",
+        "S44",
+        "S47",
+        "S48"
+      ],
+      "why": "Roche Harbor's nightly Colors ceremony, orca watching off Lime Kiln Point, emerald fjords of the Broughton Archipelago, northern resident orcas in Johnstone Strait, and grizzly bear sanctuaries near Prince Rupert."
+    },
+    {
+      "rank": 10,
+      "title": "Southeast Alaska — Tracy Arm, Sitka & Glacier Bay",
+      "month_range": "Months 22–23 (Aug–Sep 2028)",
+      "stop_ids": [
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "S53"
+      ],
+      "why": "The grand northern climax: tidewater glaciers at Tracy Arm, LeConte, and Glacier Bay (T09), bubble-net feeding humpback whales in Frederick Sound and Stephens Passage, salmon runs, and black/brown bears at Anan Wildlife Observatory."
+    }
+  ],
+  "reserve_ahead": [
+    {
+      "item": "Panama Canal Transit Agent & Slot",
+      "timing": "2–3 months ahead (Sep–Oct 2027 for Dec 2027 transit)",
+      "applies_to": "S29 -> S30 (Month 14)",
+      "details": "Hire a registered Panama Canal yacht agent to handle admeasurement, transit fee deposit, linehandlers, tires/fenders, and lock scheduling."
+    },
+    {
+      "item": "Glacier Bay National Park Private-Vessel Permit (T09)",
+      "timing": "Winter/Spring lottery windows (e.g. Jan 1–31 & Mar 1–15 for summer season; watch NPS for 2028 dates)",
+      "applies_to": "T09 / S50 (Month 22, Aug 2028)",
+      "details": "NPS enforces a strict daily quota of 25 private vessels between June 1 and August 31. Enter the permit lottery as soon as 2028 windows publish."
+    },
+    {
+      "item": "Galápagos Entry Authorization (Autógrafo) & Research Permits (T06)",
+      "timing": ">=60 days ahead for entry Autógrafo; >=6 months ahead for scientific research",
+      "applies_to": "T06 (Optional, Jan–Mar 2028)",
+      "details": "Must apply through a registered Ecuadorian maritime agent; strict hull biosecurity inspection, park entry fees, and mandatory naturalist guide apply."
+    },
+    {
+      "item": "Costa Rica Research & Cocos Island Permits (T03, T04)",
+      "timing": ">=3 months ahead (SINAC/CONAGEBIO research); >=15 working days ahead (ACMIC Cocos park authorization)",
+      "applies_to": "T03, T04, S31 (Months 15–16)",
+      "details": "Required for any formal marine research in Golfo Dulce or vessel entry/research at Cocos Island National Park. Also book Manuel Antonio Park tickets online ahead."
+    },
+    {
+      "item": "Dominica Sperm Whale Reserve Permit (T02)",
+      "timing": "2–3 months ahead (before May 2027)",
+      "applies_to": "T02 (Month 7)",
+      "details": "Research and close observation/swimming require permits under Dominica's 2025 Sperm Whale Reserve Act; partner with an authorized local operator or researcher."
+    },
+    {
+      "item": "Mexico CONANP Notices & Revillagigedo / Sea of Cortez Bracelets (T07, S37)",
+      "timing": "30–60 days ahead for Revillagigedo; prior to departure for Isla Espíritu Santo",
+      "applies_to": "T07, S36, S37 (Month 18)",
+      "details": "CONANP 'Doy Aviso de mi visita' notice, park bracelet fees, dive certifications, and DAN-type dive insurance required for Revillagigedo; CONANP bracelets required for Espíritu Santo & whale sharks."
+    },
+    {
+      "item": "Malpelo Island Entry Permit (T05)",
+      "timing": "2–3 months ahead",
+      "applies_to": "T05 (Optional, Dec 2027–Jan 2028)",
+      "details": "Advance permit required from Parques Nacionales Naturales de Colombia; restricted to advanced divers and normally coordinated via authorized operators."
+    },
+    {
+      "item": "Peak-Season Superyacht Marina Slips (80 ft)",
+      "timing": "3–6 months ahead",
+      "applies_to": "S03 Highbourne Cay, S15 Port de Gustavia (Apr regattas), S16 Falmouth Harbour (Antigua Sailing Week), S25 Harbour Village Bonaire, S36 IGY Cabo, S43 Roche Harbor (Jun–Jul)",
+      "details": "80-ft face docks and stern-to slips sell out early during winter Caribbean regattas and summer Pacific Northwest cruising."
+    }
+  ],
+  "fly_in_legs": [
+    {
+      "leg_name": "Exumas Turquoise Loop (Bahamas)",
+      "month_no": 2,
+      "dates": "Dec 2026",
+      "airports": "NAS (Nassau) -> charter to Staniel Cay (TYM), or direct commercial to GGT (Georgetown)",
+      "stops": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "why_great_for_guests": "Short, calm, crystal-clear island hops with Thunderball Grotto, swimming pigs, nurse sharks, and beachfront resorts."
+    },
+    {
+      "leg_name": "Virgin Islands to St. Barths & Antigua",
+      "month_no": 6,
+      "dates": "Apr 2027",
+      "airports": "STT (St. Thomas), SXM (St. Maarten), or ANU (Antigua)",
+      "stops": [
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "why_great_for_guests": "Abundant nonstop US flights, world-class dining in Grand Case and Gustavia, The Baths, and prime spring trade-wind cruising."
+    },
+    {
+      "leg_name": "St. Lucia & The Grenadines (Tobago Cays)",
+      "month_no": 8,
+      "dates": "Jun 2027",
+      "airports": "UVF (St. Lucia) -> fly out of GND (Grenada)",
+      "stops": [
+        "S19",
+        "S20",
+        "S21",
+        "S22"
+      ],
+      "why_great_for_guests": "Unbeatable one-way island hop from the Pitons through Bequia and Tobago Cays sea turtles to Grenada's Port Louis Marina."
+    },
+    {
+      "leg_name": "Cartagena & The Panama Canal Transit",
+      "month_no": 14,
+      "dates": "Nov–Dec 2027",
+      "airports": "CTG (Cartagena) or PTY (Panama City)",
+      "stops": [
+        "S28",
+        "S29",
+        "S30"
+      ],
+      "why_great_for_guests": "Once-in-a-lifetime chance for friends to join onboard as linehandlers or guests during the Panama Canal lock transit."
+    },
+    {
+      "leg_name": "Costa Rica Pacific Coast (Quepos to Papagayo)",
+      "month_no": 15,
+      "dates": "Jan–Feb 2028",
+      "airports": "SJO (San José) -> fly out of LIR (Liberia)",
+      "stops": [
+        "S31",
+        "S32"
+      ],
+      "why_great_for_guests": "Dry-season sunshine, Manuel Antonio wildlife, world-class sportfishing, and ultra-easy 35-minute transfer to Liberia Airport from Marina Papagayo."
+    },
+    {
+      "leg_name": "Cabo San Lucas & Sea of Cortez (La Paz)",
+      "month_no": 18,
+      "dates": "Apr 2028",
+      "airports": "SJD (Los Cabos) or LAP (La Paz)",
+      "stops": [
+        "S36",
+        "S37"
+      ],
+      "why_great_for_guests": "Direct flights from across the US, El Arco, sea lions at Isla Espíritu Santo, and incredible Baja seafood."
+    },
+    {
+      "leg_name": "Southeast Alaska Glaciers & Whales",
+      "month_no": 22,
+      "dates": "Aug 2028",
+      "airports": "JNU (Juneau), SIT (Sitka), or KTN (Ketchikan)",
+      "stops": [
+        "S50",
+        "S51",
+        "S52"
+      ],
+      "why_great_for_guests": "Daily Alaska Airlines jet service from Seattle drops friends right into Tracy Arm, Glacier Bay, humpback whale bubble-net feeding, and king crab."
+    }
+  ],
+  "months": [
+    {
+      "month_no": 1,
+      "month": "2026-11",
+      "region": "Bahamas",
+      "primary_route": "Fort Lauderdale (start: minor repairs & provisioning) -> Bimini -> Nassau -> Exumas",
+      "approx_nm_min": 180,
+      "approx_nm_max": 230,
+      "recommended_marinas": "Bimini Blue Water Marina; Nassau Harbour Club/Atlantis Marina; Highbourne Cay Marina",
+      "why_these_stops_work": "Easy first month for systems shake-down. Short customs hop, plenty of support, and Highbourne has face dockage for larger yachts.",
+      "season_note": "Atlantic hurricane season ends Nov 30",
+      "stop_ids": [
+        "S00",
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "photo": {
+        "filename": "m01-bahamas-nassau.webp",
+        "bytes": 77914,
+        "width": 800,
+        "height": 450,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Nassau_Harbor_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Nassau Harbour and Paradise Island, Bahamas",
+        "credit": "Larry D. Moore (CC BY 4.0)",
+        "license": "CC BY 4.0",
+        "month_no": 1,
+        "stop_id": "S02"
+      }
+    },
+    {
+      "month_no": 2,
+      "month": "2026-12",
+      "region": "Bahamas (Exumas)",
+      "primary_route": "Central & southern Exumas loop",
+      "approx_nm_min": 140,
+      "approx_nm_max": 190,
+      "recommended_marinas": "Highbourne Cay Marina; Staniel Cay Yacht Club; Exuma Yacht Club (Georgetown)",
+      "why_these_stops_work": "Protected training ground with short legs, clear water anchoring practice, and straightforward provisioning.",
+      "season_note": "",
+      "stop_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "photo": {
+        "filename": "m02-exumas-staniel-cay.webp",
+        "bytes": 90486,
+        "width": 800,
+        "height": 523,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Bahamas_1989_%28535%29_Little_Exuma_Williamstown_%2824569757813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Turquoise waters of the Exuma Cays, Bahamas",
+        "credit": "Rüdiger Stehn from Kiel, Deutschland (CC BY-SA 2.0)",
+        "license": "CC BY-SA 2.0",
+        "month_no": 2,
+        "stop_id": "S04"
+      }
+    },
+    {
+      "month_no": 3,
+      "month": "2027-01",
+      "region": "Bahamas -> Turks & Caicos",
+      "primary_route": "Georgetown -> Mayaguana/Turks & Caicos",
+      "approx_nm_min": 280,
+      "approx_nm_max": 340,
+      "recommended_marinas": "Blue Haven Marina (Providenciales)",
+      "why_these_stops_work": "First meaningful offshore leg. Blue Haven is a practical 80 ft stop for fuel, dockage, and clearing formalities.",
+      "season_note": "",
+      "stop_ids": [
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "photo": {
+        "filename": "m03-turks-caicos-grace-bay.webp",
+        "bytes": 49820,
+        "width": 800,
+        "height": 470,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Sunset_in_Grace_Bay%2C_Turks_and_Caicos_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Grace Bay on Providenciales, Turks & Caicos",
+        "credit": "Jason Boldero (CC BY 2.0)",
+        "license": "CC BY 2.0",
+        "month_no": 3,
+        "stop_id": "S07"
+      }
+    },
+    {
+      "month_no": 4,
+      "month": "2027-02",
+      "region": "Turks & Caicos -> Dominican Republic",
+      "primary_route": "Turks -> north coast Dominican Republic",
+      "approx_nm_min": 180,
+      "approx_nm_max": 240,
+      "recommended_marinas": "Ocean World Marina or Puerto Bahia Marina / Samana",
+      "why_these_stops_work": "Weather-window month. Use a secure marina and wait for a favorable run along the DR coast.",
+      "season_note": "Samana humpback season ~Jan 15-Mar 31",
+      "stop_ids": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "photo": {
+        "filename": "m04-samana-bay-dr.webp",
+        "bytes": 80930,
+        "width": 800,
+        "height": 533,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Samana-Laslovarga_%2896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Samaná Bay coastline, Dominican Republic",
+        "credit": "Laslovarga (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 4,
+        "stop_id": "S09"
+      }
+    },
+    {
+      "month_no": 5,
+      "month": "2027-03",
+      "region": "Dominican Republic -> Puerto Rico -> USVI/BVI",
+      "primary_route": "DR -> Puerto Rico -> USVI/BVI",
+      "approx_nm_min": 320,
+      "approx_nm_max": 420,
+      "recommended_marinas": "Club Nautico de San Juan or Marina Puerto del Rey; IGY Yacht Haven Grande St. Thomas; Nanny Cay or Village Cay",
+      "why_these_stops_work": "Excellent services and easy island-hopping once east of the Mona Passage.",
+      "season_note": "",
+      "stop_ids": [
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "photo": {
+        "filename": "m05-old-san-juan.webp",
+        "bytes": 100236,
+        "width": 800,
+        "height": 450,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Castillo_San_Felipe_del_Morro_aerial%2C_May_2024_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Castillo San Felipe del Morro, Old San Juan, Puerto Rico",
+        "credit": "Nils Huenerfuerst (CC BY 4.0)",
+        "license": "CC BY 4.0",
+        "month_no": 5,
+        "stop_id": "S10"
+      }
+    },
+    {
+      "month_no": 6,
+      "month": "2027-04",
+      "region": "Eastern Caribbean (Leewards)",
+      "primary_route": "BVI -> St. Martin -> St. Barths -> Antigua",
+      "approx_nm_min": 180,
+      "approx_nm_max": 260,
+      "recommended_marinas": "IGY Simpson Bay Marina; Port de Gustavia; Falmouth Harbour Marina / Antigua Yacht Club Marina",
+      "why_these_stops_work": "Strong yachting infrastructure, customs flexibility, and good social/provisioning hubs.",
+      "season_note": "",
+      "stop_ids": [
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "photo": {
+        "filename": "m06-st-barths-gustavia.webp",
+        "bytes": 98758,
+        "width": 800,
+        "height": 600,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Gustavia_Harbor%2C_Saint-Barth%C3%A9lemy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Port de Gustavia, St. Barths",
+        "credit": "Originally uploaded at en.wikipedia by en:User:Evaneggers as en:Image:Stb.jpg (CC BY-SA 3.0)",
+        "license": "CC BY-SA 3.0",
+        "month_no": 6,
+        "stop_id": "S15"
+      }
+    },
+    {
+      "month_no": 7,
+      "month": "2027-05",
+      "region": "Eastern Caribbean (Leewards/Windwards)",
+      "primary_route": "Antigua -> Guadeloupe -> Martinique -> St. Lucia",
+      "approx_nm_min": 220,
+      "approx_nm_max": 300,
+      "recommended_marinas": "Marina Bas-du-Fort; Le Marin; IGY Rodney Bay Marina",
+      "why_these_stops_work": "Deliberate southbound positioning before hurricane season, with excellent full-service stops.",
+      "season_note": "",
+      "stop_ids": [
+        "S16",
+        "S17",
+        "S18",
+        "S19"
+      ],
+      "photo": {
+        "filename": "m07-st-lucia-pitons.webp",
+        "bytes": 119044,
+        "width": 800,
+        "height": 657,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/PetitPiton.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "The Pitons rising above the coast of St. Lucia",
+        "credit": "Jayen466 (Public domain)",
+        "license": "Public domain",
+        "month_no": 7,
+        "stop_id": "S19"
+      }
+    },
+    {
+      "month_no": 8,
+      "month": "2027-06",
+      "region": "Southern Windwards -> Grenada",
+      "primary_route": "St. Lucia -> Bequia -> Tobago Cays -> Grenada",
+      "approx_nm_min": 140,
+      "approx_nm_max": 210,
+      "recommended_marinas": "Port Louis Marina Grenada or Camper & Nicholsons Port Louis",
+      "why_these_stops_work": "Finish the month in Grenada to reduce hurricane exposure and set up service work.",
+      "season_note": "Atlantic hurricane season starts Jun 1",
+      "stop_ids": [
+        "S19",
+        "S20",
+        "S21",
+        "S22"
+      ],
+      "photo": {
+        "filename": "m08-tobago-cays.webp",
+        "bytes": 78790,
+        "width": 800,
+        "height": 600,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Tobago_Cays_%2850002453711%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Tobago Cays Marine Park, St. Vincent & the Grenadines",
+        "credit": "David Stanley from Nanaimo, Canada (CC BY 2.0)",
+        "license": "CC BY 2.0",
+        "month_no": 8,
+        "stop_id": "S21"
+      }
+    },
+    {
+      "month_no": 9,
+      "month": "2027-07",
+      "region": "Grenada",
+      "primary_route": "Grenada base month",
+      "approx_nm_min": 20,
+      "approx_nm_max": 60,
+      "recommended_marinas": "Port Louis Marina Grenada; Secret Harbour Marina (light service use)",
+      "why_these_stops_work": "Hold position for maintenance, crew rotation, and storm-season conservatism.",
+      "season_note": "Hurricane season",
+      "stop_ids": [
+        "S22",
+        "S23"
+      ],
+      "photo": {
+        "filename": "m09-grenada-st-georges.webp",
+        "bytes": 114660,
+        "width": 800,
+        "height": 600,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/St_Georges_Grenada_Fort_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "St. George's Carenage harbor, Grenada",
+        "credit": "cwi.aida (CC BY-SA 3.0)",
+        "license": "CC BY-SA 3.0",
+        "month_no": 9,
+        "stop_id": "S22"
+      }
+    },
+    {
+      "month_no": 10,
+      "month": "2027-08",
+      "region": "Grenada / Trinidad",
+      "primary_route": "Grenada / Trinidad support month",
+      "approx_nm_min": 40,
+      "approx_nm_max": 120,
+      "recommended_marinas": "Port Louis Marina Grenada; Power Boats Marina Trinidad",
+      "why_these_stops_work": "Stay flexible and south. Trinidad is useful for yard/service if needed.",
+      "season_note": "Hurricane season; regional coral spawning late Aug-Sep",
+      "stop_ids": [
+        "S22",
+        "S24"
+      ],
+      "photo": {
+        "filename": "m10-trinidad-chaguaramas.webp",
+        "bytes": 69966,
+        "width": 800,
+        "height": 450,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Maracas_Bay_-_Trinidad%2C_West_Indies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "North coast of Trinidad",
+        "credit": "Kalamazadkhan (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 10,
+        "stop_id": "S24"
+      }
+    },
+    {
+      "month_no": 11,
+      "month": "2027-09",
+      "region": "ABC islands",
+      "primary_route": "Grenada -> Bonaire -> Curacao -> Aruba",
+      "approx_nm_min": 420,
+      "approx_nm_max": 520,
+      "recommended_marinas": "Harbour Village Marina; Curacao Marine / Seru Boca Marina; Varadero Aruba Marina",
+      "why_these_stops_work": "ABCs are a strong late-season base outside the core hurricane belt.",
+      "season_note": "Hurricane season; southern Caribbean coral spawning late Aug-Sep",
+      "stop_ids": [
+        "S22",
+        "S25",
+        "S26",
+        "S27"
+      ],
+      "photo": {
+        "filename": "m11-curacao-willemstad.webp",
+        "bytes": 94240,
+        "width": 800,
+        "height": 450,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Handelskade_Willemstad_-_Curacao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Handelskade waterfront in Willemstad, Curaçao",
+        "credit": "Fraganda (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 11,
+        "stop_id": "S26"
+      }
+    },
+    {
+      "month_no": 12,
+      "month": "2027-10",
+      "region": "ABC -> Colombia",
+      "primary_route": "Aruba -> Cartagena",
+      "approx_nm_min": 380,
+      "approx_nm_max": 450,
+      "recommended_marinas": "Club de Pesca Marina or Todomar Marina",
+      "why_these_stops_work": "Cartagena is the best logistics/provisioning reset before Panama.",
+      "season_note": "",
+      "stop_ids": [
+        "S27",
+        "S28"
+      ],
+      "photo": {
+        "filename": "m12-cartagena-colombia.webp",
+        "bytes": 46766,
+        "width": 800,
+        "height": 531,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Sunset-cartagena-tower-dewired.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Historic walled city of Cartagena, Colombia",
+        "credit": "Igvir Ramirez (CC BY-SA 2.0)",
+        "license": "CC BY-SA 2.0",
+        "month_no": 12,
+        "stop_id": "S28"
+      }
+    },
+    {
+      "month_no": 13,
+      "month": "2027-11",
+      "region": "Colombia -> Caribbean Panama",
+      "primary_route": "Cartagena -> Colon / Shelter Bay",
+      "approx_nm_min": 230,
+      "approx_nm_max": 300,
+      "recommended_marinas": "Shelter Bay Marina",
+      "why_these_stops_work": "Ideal canal staging marina with agents, lines/fenders support, and full yacht services.",
+      "season_note": "Atlantic hurricane season ends Nov 30",
+      "stop_ids": [
+        "S28",
+        "S29"
+      ],
+      "photo": {
+        "filename": "m13-san-blas-panama-caribbean.webp",
+        "bytes": 26950,
+        "width": 800,
+        "height": 351,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/San_Blas_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "San Blas Islands on Panama's Caribbean coast",
+        "credit": "User:Stan Shebs (CC BY-SA 3.0)",
+        "license": "CC BY-SA 3.0",
+        "month_no": 13,
+        "stop_id": "S29"
+      }
+    },
+    {
+      "month_no": 14,
+      "month": "2027-12",
+      "region": "Panama (canal / Pacific)",
+      "primary_route": "Panama Canal transit -> Pacific Panama",
+      "approx_nm_min": 65,
+      "approx_nm_max": 100,
+      "recommended_marinas": "La Playita Marina or Vista Mar Marina",
+      "why_these_stops_work": "Use December for canal transit, restock, and a short Pacific-side settling period.",
+      "season_note": "",
+      "stop_ids": [
+        "S29",
+        "S30"
+      ],
+      "photo": {
+        "filename": "m14-panama-canal.webp",
+        "bytes": 61352,
+        "width": 800,
+        "height": 532,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Two_Ships_Transit_Miraflores_Locks_as_Secretary_Kerry_Visits_Panama_Canal_After_Attending_Summit_of_the_Americas_in_Panama_%2817108904531%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Panama Canal Miraflores Locks transit",
+        "credit": "U.S. Department of State (Public domain)",
+        "license": "Public domain",
+        "month_no": 14,
+        "stop_id": "S30"
+      }
+    },
+    {
+      "month_no": 15,
+      "month": "2028-01",
+      "region": "Pacific Panama -> Costa Rica",
+      "primary_route": "Panama Pacific -> Costa Rica",
+      "approx_nm_min": 360,
+      "approx_nm_max": 470,
+      "recommended_marinas": "Marina Pez Vela or Marina Papagayo",
+      "why_these_stops_work": "Your 1600 nm range makes this easy; choose the better service stop for your schedule.",
+      "season_note": "North Pacific humpbacks in Golfo Dulce ~Dec-Mar",
+      "stop_ids": [
+        "S30",
+        "S31",
+        "S32"
+      ],
+      "photo": {
+        "filename": "m15-manuel-antonio-quepos.webp",
+        "bytes": 81416,
+        "width": 800,
+        "height": 600,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Manuel_antonio_06_april_2005.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Manuel Antonio National Park coastline near Quepos, Costa Rica",
+        "credit": "No machine-readable author provided. Jakes19 assumed (based on copyright claims) (Public domain)",
+        "license": "Public domain",
+        "month_no": 15,
+        "stop_id": "S31"
+      }
+    },
+    {
+      "month_no": 16,
+      "month": "2028-02",
+      "region": "Costa Rica -> Central America (Pacific)",
+      "primary_route": "Costa Rica -> Nicaragua / El Salvador transit or linger CR",
+      "approx_nm_min": 180,
+      "approx_nm_max": 320,
+      "recommended_marinas": "Marina Papagayo; Bahia del Sol Marina",
+      "why_these_stops_work": "For an 80 ft program, fewer but better-supported stops are preferable to many small ports.",
+      "season_note": "",
+      "stop_ids": [
+        "S32",
+        "S33"
+      ],
+      "photo": {
+        "filename": "m16-papagayo-costa-rica.webp",
+        "bytes": 41074,
+        "width": 800,
+        "height": 600,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Playa_Hermosa_Guanacaste_Sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Gulf of Papagayo coastline, Costa Rica",
+        "credit": "Guacamolio (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 16,
+        "stop_id": "S32"
+      }
+    },
+    {
+      "month_no": 17,
+      "month": "2028-03",
+      "region": "Pacific Central America -> Mexico",
+      "primary_route": "Central America -> southern / central Mexico",
+      "approx_nm_min": 700,
+      "approx_nm_max": 950,
+      "recommended_marinas": "Marina Chiapas; Marina Puerto Vallarta",
+      "why_these_stops_work": "Longer repositioning month. Still well within range, but break it up for comfort and fuel planning.",
+      "season_note": "Long repositioning months Mar-May 2028",
+      "stop_ids": [
+        "S33",
+        "S34",
+        "S35"
+      ],
+      "photo": {
+        "filename": "m17-puerto-vallarta.webp",
+        "bytes": 34846,
+        "width": 800,
+        "height": 600,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sunset%2C_Banderas_Bay_from_Velas_Vallarta%2C_Puerto_Vallarta_%282014%29_-_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Puerto Vallarta bay and Malecón, Mexico",
+        "credit": "Another Believer (CC BY-SA 3.0)",
+        "license": "CC BY-SA 3.0",
+        "month_no": 17,
+        "stop_id": "S35"
+      }
+    },
+    {
+      "month_no": 18,
+      "month": "2028-04",
+      "region": "Mexico (Pacific / Baja)",
+      "primary_route": "Mexican Riviera -> Cabo / La Paz",
+      "approx_nm_min": 450,
+      "approx_nm_max": 650,
+      "recommended_marinas": "IGY Cabo San Lucas; Marina CostaBaja",
+      "why_these_stops_work": "Comfortable northbound weather window before Eastern Pacific risk climbs later in spring.",
+      "season_note": "Gray whale lagoons (Pacific Baja) ~late Jan-late Mar, mostly over by April",
+      "stop_ids": [
+        "S35",
+        "S36",
+        "S37"
+      ],
+      "photo": {
+        "filename": "m18-cabo-san-lucas-arch.webp",
+        "bytes": 88286,
+        "width": 800,
+        "height": 533,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/El_Arco%2C_Cabo_San_Lucas%2C_M%C3%A9xico%2C_2024-12-22%2C_DD_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "El Arco de Cabo San Lucas, Baja California Sur",
+        "credit": "Diego Delso (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 18,
+        "stop_id": "S36"
+      }
+    },
+    {
+      "month_no": 19,
+      "month": "2028-05",
+      "region": "Baja -> California",
+      "primary_route": "Baja -> Southern California -> Central California",
+      "approx_nm_min": 760,
+      "approx_nm_max": 980,
+      "recommended_marinas": "Safe Harbor San Diego; Santa Barbara Harbor; Safe Harbor Pillar Point or Oyster Point Marina",
+      "why_these_stops_work": "Keep moving north as Eastern Pacific season opens mid-May; this is a transit-focused month.",
+      "season_note": "Eastern Pacific hurricane season starts May 15",
+      "stop_ids": [
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S41"
+      ],
+      "photo": {
+        "filename": "m19-santa-barbara-harbor.webp",
+        "bytes": 54552,
+        "width": 800,
+        "height": 557,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Santa_Barbara_Harbor_by_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Santa Barbara Harbor, California",
+        "credit": "Don Ramey Logan (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 19,
+        "stop_id": "S39"
+      }
+    },
+    {
+      "month_no": 20,
+      "month": "2028-06",
+      "region": "California -> Pacific Northwest",
+      "primary_route": "Central / Northern California -> Puget Sound",
+      "approx_nm_min": 650,
+      "approx_nm_max": 800,
+      "recommended_marinas": "Elliott Bay Marina Seattle; Roche Harbor / Friday Harbor",
+      "why_these_stops_work": "Best month to prep cold-weather gear, charts, spares, and Alaska logistics.",
+      "season_note": "Alaska prep month",
+      "stop_ids": [
+        "S40",
+        "S41",
+        "S42",
+        "S43",
+        "S44"
+      ],
+      "photo": {
+        "filename": "m20-san-juan-islands.webp",
+        "bytes": 122342,
+        "width": 800,
+        "height": 531,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Friday_Harbor%2C_WA_-_ferry_landing_02_%2820015926384%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "San Juan Island coastline, Washington",
+        "credit": "Joe Mabel (on Flickr as Joe Mabel from Seattle, US) (CC BY-SA 3.0)",
+        "license": "CC BY-SA 3.0",
+        "month_no": 20,
+        "stop_id": "S43"
+      }
+    },
+    {
+      "month_no": 21,
+      "month": "2028-07",
+      "region": "PNW -> British Columbia -> SE Alaska",
+      "primary_route": "Puget Sound -> BC Inside Passage -> Ketchikan",
+      "approx_nm_min": 520,
+      "approx_nm_max": 700,
+      "recommended_marinas": "Port Sidney Marina; Cowichan Bay / Port McNeill area; Prince Rupert Rowing & Yacht Club; Bar Harbor / transient Ketchikan",
+      "why_these_stops_work": "Protected northbound track with customs and fuel options before entering Alaska.",
+      "season_note": "Pink salmon coastal waters early-late summer",
+      "stop_ids": [
+        "S42",
+        "S43",
+        "S44",
+        "S45",
+        "S46",
+        "S47",
+        "S48",
+        "S49"
+      ],
+      "photo": {
+        "filename": "m21-bc-inside-passage.webp",
+        "bytes": 97746,
+        "width": 800,
+        "height": 535,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Inside_Passage_aboard_MV_Queen_of_Prince_Rupert%2C_British_Columbia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "British Columbia Inside Passage",
+        "credit": "Heqs (CC SA 1.0)",
+        "license": "CC SA 1.0",
+        "month_no": 21,
+        "stop_id": "S47"
+      }
+    },
+    {
+      "month_no": 22,
+      "month": "2028-08",
+      "region": "Southeast Alaska",
+      "primary_route": "Southeast Alaska prime cruising",
+      "approx_nm_min": 350,
+      "approx_nm_max": 550,
+      "recommended_marinas": "Bar Harbor Juneau / Statter Harbor; Petersburg Municipal Marina; Sitka Harbor System",
+      "why_these_stops_work": "Peak Alaska month. Focus on scenery and wildlife rather than long repositioning legs.",
+      "season_note": "Peak SE Alaska cruising; pink salmon middle run ~mid-Aug",
+      "stop_ids": [
+        "S50",
+        "S51",
+        "S52"
+      ],
+      "photo": {
+        "filename": "m22-sitka-alaska.webp",
+        "bytes": 41278,
+        "width": 800,
+        "height": 533,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Solitary_boat_on_Sitka_Sound_010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Sitka Harbor and surrounding peaks, Southeast Alaska",
+        "credit": "Dankarl (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 22,
+        "stop_id": "S52"
+      }
+    },
+    {
+      "month_no": 23,
+      "month": "2028-09",
+      "region": "Southeast Alaska",
+      "primary_route": "SE Alaska wrap-up and selective southbound moves",
+      "approx_nm_min": 250,
+      "approx_nm_max": 420,
+      "recommended_marinas": "Juneau transient facilities; Wrangell / Petersburg; Ketchikan Bar Harbor",
+      "why_these_stops_work": "Still worthwhile, with fewer crowds, but begin thinking about shoulder-season weather.",
+      "season_note": "Shoulder season",
+      "stop_ids": [
+        "S50",
+        "S53",
+        "S51",
+        "S49"
+      ],
+      "photo": {
+        "filename": "m23-ketchikan-alaska.webp",
+        "bytes": 81420,
+        "width": 800,
+        "height": 533,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ketchikan%2C_AK_-_Creek_Street_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Ketchikan waterfront and Creek Street, Southeast Alaska",
+        "credit": "Photo by Joe Mabel (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": 23,
+        "stop_id": "S49"
+      }
+    },
+    {
+      "month_no": 24,
+      "month": "2028-10",
+      "region": "SE Alaska -> British Columbia -> PNW",
+      "primary_route": "Return to British Columbia / Pacific Northwest",
+      "approx_nm_min": 550,
+      "approx_nm_max": 750,
+      "recommended_marinas": "Prince Rupert; Port McNeill; Port Sidney; Elliott Bay Marina",
+      "why_these_stops_work": "Best strategic pause point is the PNW rather than rushing south into a less pleasant autumn coast run.",
+      "season_note": "",
+      "stop_ids": [
+        "S48",
+        "S47",
+        "S45",
+        "S42"
+      ],
+      "photo": {
+        "filename": "m24-seattle-elliott-bay.webp",
+        "bytes": 36970,
+        "width": 800,
+        "height": 540,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/ELLIOTT_BAY_AT_SUNRISE._AN_INLET_OF_PUGET_SOUND_AND_WATERFRONT_OF_THE_CITY_OF_SEATTLE%2C_ELLIOTT_BAY_REPUTEDLY_HAS_THE..._-_NARA_-_552264.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Seattle skyline over Elliott Bay, Washington",
+        "credit": "Doug Wilson (Public domain)",
+        "license": "Public domain",
+        "month_no": 24,
+        "stop_id": "S42"
+      }
+    }
+  ],
+  "stops": {
+    "S00": {
+      "stop_id": "S00",
+      "stop_name": "Fort Lauderdale, FL (start: minor repairs & provisioning)",
+      "country": "USA (Florida)",
+      "stop_type": "start / yard & provisioning",
+      "lat": 26.12,
+      "lon": -80.11,
+      "months": [
+        1
+      ],
+      "highlights": [
+        "Cruising the New River and Intracoastal Waterway past Fort Lauderdale's superyacht shipyards and waterfront estates",
+        "Final systems shakedown, provisioning, and dive-gear checks along the 17th Street Causeway marine corridor",
+        "Strolling Las Olas Boulevard's galleries, boutiques, and riverfront Riverwalk before heading offshore",
+        "Optional pre-departure snorkel or shakedown run to the nearshore reefs off Hugh Taylor Birch State Park"
+      ],
+      "eat_drink": [
+        "Boatyard — lively Intracoastal dock-and-dine seafood and raw bar right on 17th Street Causeway",
+        "15th Street Fisheries — classic Lauderdale Mariner waterfront dining with tarpon feeding off the docks",
+        "Southport Raw Bar — no-frills local institution for steamed oysters, conch fritters, and cold beer"
+      ],
+      "stay_marina": "Fort Lauderdale marine yards and marinas (Bahia Mar, Pier Sixty-Six, or Las Olas Marina) for final repairs and provisioning; Pier Sixty-Six Resort or The Ritz-Carlton Fort Lauderdale for guests flying in.",
+      "tip": "FLL (Fort Lauderdale-Hollywood International Airport) is 10 minutes from the 17th Street marine corridor. Wait for a calm Gulf Stream window with southerly or light winds before crossing to Bimini — avoid north winds against the north-flowing Stream.",
+      "links": [
+        {
+          "label": "Visit Lauderdale",
+          "url": "https://www.visitlauderdale.com/"
+        },
+        {
+          "label": "Bahia Mar Yachting Center",
+          "url": "https://www.bahiamaryachtingcenter.com/"
+        },
+        {
+          "label": "15th Street Fisheries",
+          "url": "https://www.15streetfisheries.com/"
+        }
+      ]
+    },
+    "S01": {
+      "stop_id": "S01",
+      "stop_name": "Bimini - Bimini Blue Water Marina",
+      "country": "Bahamas",
+      "stop_type": "marina / customs",
+      "lat": 25.73,
+      "lon": -79.3,
+      "months": [
+        1
+      ],
+      "highlights": [
+        "Snorkeling the SS Sapona shipwreck, a WWII-era concrete hull resting in 15 feet of crystal-clear water south of Bimini",
+        "Swimming with wild Atlantic spotted dolphins and reef sharks on the shallow sandbars of the Great Bahama Bank",
+        "Exploring Bimini Road, the famous submerged limestone formation off North Bimini, and Honeymoon Harbour's friendly stingrays",
+        "Walking Alice Town's King's Highway and visiting the historic Hemingway haunts around the Bimini Big Game Club"
+      ],
+      "eat_drink": [
+        "Stuart's Conch Stand (Bailey Town) — legendary fresh-cut conch salad made to order right on the water",
+        "Bimini Big Game Club Bar & Grill — classic sportfishing watering hole overlooking the harbor",
+        "Joe's Conch Shack — beloved local spot in Alice Town for grilled snapper, cracked conch, and Kalik beer"
+      ],
+      "stay_marina": "Bimini Blue Water Marina (North Bimini) or Bimini Big Game Club Marina for clearing customs; Resorts World Bimini for fly-in guests.",
+      "tip": "First port of entry into the Bahamas (just ~48 nm across the Gulf Stream from Fort Lauderdale). Clear Bahamas Customs & Immigration immediately upon arrival using Click2Clear, and watch the shifting sandbar at the Bimini channel entrance on falling tides.",
+      "links": [
+        {
+          "label": "Bahamas Official — Bimini",
+          "url": "https://www.bahamas.com/islands/bimini"
+        },
+        {
+          "label": "Bimini Big Game Club",
+          "url": "https://biggameclubbimini.com/"
+        },
+        {
+          "label": "Bahamas Customs Click2Clear",
+          "url": "https://www.bahamascustoms.gov.bs/"
+        }
+      ]
+    },
+    "S02": {
+      "stop_id": "S02",
+      "stop_name": "Nassau - Nassau Harbour Club / Atlantis Marina",
+      "country": "Bahamas",
+      "stop_type": "marina",
+      "lat": 25.08,
+      "lon": -77.32,
+      "months": [
+        1
+      ],
+      "highlights": [
+        "Exploring the coral walls, blue holes, and James Bond film shipwrecks (Tears of Allah, Vulcan Bomber) off New Providence",
+        "Walking historic downtown Nassau: Queen's Staircase, Fort Fincastle, Graycliff's colonial estate, and John Watling's Distillery",
+        "Visiting Atlantis Paradise Island's massive marine habitats, lagoons, and Aquaventure water park",
+        "Optional day-boat run to Rose Island for sheltered turquoise snorkeling just 5 miles east of Nassau Harbour"
+      ],
+      "eat_drink": [
+        "Arawak Cay (Fish Fry) — iconic cluster of Bahamian shacks (try Twin Brothers or Oh Andros) for conch salad and fried snapper",
+        "Graycliff Restaurant — storied historic mansion offering fine dining and one of the world's largest wine cellars",
+        "Poop Deck (East Bay Street) — longtime waterfront favorite for fresh grouper, conch fritters, and harbor views"
+      ],
+      "stay_marina": "Nassau Harbour Club or Atlantis Marina (Paradise Island) for full superyacht provisioning and crew swaps; The Ocean Club (Four Seasons) or Atlantis for fly-in guests.",
+      "tip": "Lynden Pindling International Airport (NAS) has frequent nonstop flights from the US — ideal for provisioning, marine parts, and crew or guest swaps before heading into the remote Exumas.",
+      "links": [
+        {
+          "label": "Bahamas Official — Nassau & Paradise Island",
+          "url": "https://www.bahamas.com/islands/nassau-paradise-island"
+        },
+        {
+          "label": "Atlantis Marina",
+          "url": "https://www.atlantisbahamas.com/"
+        },
+        {
+          "label": "John Watling's Distillery",
+          "url": "https://www.johnwatlings.com/"
+        }
+      ]
+    },
+    "S03": {
+      "stop_id": "S03",
+      "stop_name": "Highbourne Cay Marina (Exumas)",
+      "country": "Bahamas",
+      "stop_type": "service hub / marina",
+      "lat": 24.71,
+      "lon": -76.82,
+      "months": [
+        1,
+        2
+      ],
+      "highlights": [
+        "Tender excursions to Allen's Cay (2 nm north) to see endangered Northern Bahamian rock iguanas on the beach",
+        "Snorkeling the sunken drug-smuggler plane wreck near Norman's Cay and the vibrant coral heads of the northern Exumas",
+        "Kayaking and paddleboarding through the crystal-clear shallows and sandbars of Horseshoe Bay and East Beach",
+        "Gateway to the Exuma Cays Land and Sea Park (Warderick Wells), a 176-square-mile no-take marine reserve just south"
+      ],
+      "eat_drink": [
+        "Xuma Restaurant & Bar (Highbourne Cay) — hilltop open-air dining with panoramic 360-degree views of the Exuma Sound and Bank",
+        "MacDuff's at Norman's Cay (short tender/cruising hop south) — laid-back beachfront restaurant with fresh catch and cocktails"
+      ],
+      "stay_marina": "Highbourne Cay Marina — premier northern Exumas service hub with face dockage for 80+ ft yachts, fuel, water, and a well-stocked commissary; beachfront cottages on the cay for guests.",
+      "tip": "Book face dockage well ahead in winter season. Highbourne is the last major fuel and provisioning hub before the Exuma Cays Land and Sea Park — top off fuel, water, and fresh produce here.",
+      "links": [
+        {
+          "label": "Bahamas Official — The Exumas",
+          "url": "https://www.bahamas.com/islands/the-exumas"
+        },
+        {
+          "label": "Exuma Cays Land and Sea Park (BNT)",
+          "url": "https://bnt.bs/explore/exuma/exuma-cays-land-and-sea-park/"
+        }
+      ]
+    },
+    "S04": {
+      "stop_id": "S04",
+      "stop_name": "Staniel Cay Yacht Club (Exumas)",
+      "country": "Bahamas",
+      "stop_type": "marina",
+      "lat": 24.17,
+      "lon": -76.44,
+      "months": [
+        2
+      ],
+      "highlights": [
+        "Snorkeling Thunderball Grotto, the famous tidal marine cave featured in James Bond films, packed with sergeant majors and yellowtail snapper",
+        "Visiting Big Major Cay (Pig Beach) by tender in the early morning before day-tripper boats arrive",
+        "Swimming with gentle nurse sharks at Compass Cay Marina and exploring the sandbars of Pipe Creek",
+        "Diving the underwater piano sculpture near Rudder Cut Cay and the coral gardens of Rachel's Bubble Bath"
+      ],
+      "eat_drink": [
+        "Staniel Cay Yacht Club — legendary cruisers' bar and restaurant with nightly set dinners and lively waterfront dock scene",
+        "Taste and Sea (Staniel Cay village) — friendly local spot for Bahamian stew fish, conch, and peas 'n' rice"
+      ],
+      "stay_marina": "Staniel Cay Yacht Club Marina (or nearby Embrace Resort / private bungalows on Staniel Cay for fly-in guests arriving via Staniel Cay's 3,000-ft airstrip from Nassau or Fort Lauderdale).",
+      "tip": "Time Thunderball Grotto strictly for slack low tide so swimmers can easily glide under the rock arch. Staniel Cay airstrip (TYM) makes this one of the easiest mid-Exumas spots for guests to fly in by charter.",
+      "links": [
+        {
+          "label": "Bahamas Official — The Exumas",
+          "url": "https://www.bahamas.com/islands/exumas"
+        }
+      ]
+    },
+    "S05": {
+      "stop_id": "S05",
+      "stop_name": "Georgetown - Exuma Yacht Club",
+      "country": "Bahamas",
+      "stop_type": "marina",
+      "lat": 23.51,
+      "lon": -75.77,
+      "months": [
+        2,
+        3
+      ],
+      "highlights": [
+        "Anchoring in Elizabeth Harbour and taking the tender across to Stocking Island's Monument Trail, blue holes, and Atlantic surf beaches",
+        "Snorkeling Mystery Cave and the submerged stromatolite reefs around Stocking Island and Little Exuma",
+        "Renting a car on Great Exuma to drive down to the Tropic of Cancer Beach (Pelican Beach), one of the most photogenic white-sand arcs in the Bahamas",
+        "Strolling Georgetown's Victoria Pond, straw market, and lively winter cruisers' community"
+      ],
+      "eat_drink": [
+        "Chat 'N' Chill (Stocking Island) — iconic barefoot beach bar famous for its Sunday pig roast and conch salad bar",
+        "Santanna's Bar & Grill (Little Exuma) — beloved roadside waterfront shack for fried lobster and snapper",
+        "Peace & Plenty Beach Club / Restaurant (Georgetown) — historic harborfront landmark for Bahamian classics and cocktails"
+      ],
+      "stay_marina": "Exuma Yacht Club or Emerald Bay Marina (for larger yacht slips and full services); Grand Isle Resort or Peace & Plenty Resort for fly-in guests.",
+      "tip": "Exuma International Airport (GGT) has direct commercial flights from Miami, Atlanta, and Nassau. Georgetown is your last full provisioning and fuel stop before the offshore run southeast toward Mayaguana and Turks & Caicos.",
+      "links": [
+        {
+          "label": "Peace & Plenty Exuma",
+          "url": "https://www.peaceandplenty.com/"
+        },
+        {
+          "label": "Chat 'N' Chill Stocking Island",
+          "url": "https://www.chatnchill.com/"
+        },
+        {
+          "label": "Bahamas Official — Exuma",
+          "url": "https://www.bahamas.com/islands/exumas"
+        }
+      ]
+    },
+    "S06": {
+      "stop_id": "S06",
+      "stop_name": "Mayaguana (en route)",
+      "country": "Bahamas",
+      "stop_type": "waypoint area",
+      "lat": 22.38,
+      "lon": -73.0,
+      "months": [
+        3
+      ],
+      "highlights": [
+        "Remote, unspoiled stopover in Abraham's Bay on the easternmost island of the Bahamas — quiet reefs, empty beaches, and dark-sky stargazing",
+        "Snorkeling the healthy outer barrier reef off Southeast Point and Booby Cay, home to rare Bahamian hutias and nesting seabirds",
+        "Walking the quiet settlements of Abraham's Bay and Pirate's Well for an authentic glimpse of Out Island life"
+      ],
+      "eat_drink": [
+        "Local island kitchens in Abraham's Bay (call ahead on VHF or ask in town — dining is small-scale, home-cooked Bahamian fare like fresh conch and boiled fish)"
+      ],
+      "stay_marina": "No full-service superyacht marina; Abraham's Bay is a protected reef-guarded anchorage used as an offshore staging waypoint between the Exumas and Turks & Caicos.",
+      "tip": "Enter Abraham's Bay pass ONLY in good overhead sunlight to read the coral heads. Provision fully in Georgetown before departing — supplies and fuel on Mayaguana are very limited.",
+      "links": [
+        {
+          "label": "Bahamas Official — Mayaguana",
+          "url": "https://www.bahamas.com/islands/mayaguana"
+        }
+      ]
+    },
+    "S07": {
+      "stop_id": "S07",
+      "stop_name": "Providenciales - Blue Haven Marina",
+      "country": "Turks & Caicos",
+      "stop_type": "marina / customs",
+      "lat": 21.81,
+      "lon": -72.24,
+      "months": [
+        3,
+        4
+      ],
+      "highlights": [
+        "Diving and snorkeling the sheer 7,000-foot coral wall drops at West Caicos, French Cay, and Northwest Point Marine National Park",
+        "Relaxing on Grace Bay Beach — consistently ranked among the world's top beaches — and snorkeling Bight Reef (Coral Gardens)",
+        "Paddleboarding through the red-mangrove channels of Princess Alexandra Nature Reserve and Iguana Island (Little Water Cay)",
+        "Watching winter humpback whales migrating through the Turks Island Passage (Jan–Mar)"
+      ],
+      "eat_drink": [
+        "Coco Bistro — acclaimed fine dining set inside a lush palm grove near Grace Bay (reserve well ahead)",
+        "Da Conch Shack (Blue Hills) — famous toes-in-the-sand beachfront spot for fresh cracked conch and rum punch",
+        "Salt Bar & Grill (Blue Haven Marina) — convenient upscale waterfront dining right on the marina promenade"
+      ],
+      "stay_marina": "Blue Haven Marina (IGY, Leeward Channel, Providenciales) — modern deep-water marina tailored for 80+ ft yachts with fuel, customs clearance, and resort amenities; Blue Haven Resort or Wymara Resort for fly-in guests.",
+      "tip": "Providenciales International Airport (PLS) has abundant nonstop US flights. Watch the marked Leeward Channel carefully on approach to Blue Haven Marina and clear TCI Customs & Immigration on arrival.",
+      "links": [
+        {
+          "label": "Blue Haven Marina (IGY)",
+          "url": "https://www.igymarinas.com/marinas/blue-haven-marina/"
+        },
+        {
+          "label": "Visit Turks & Caicos Islands",
+          "url": "https://www.visittci.com/"
+        },
+        {
+          "label": "Da Conch Shack",
+          "url": "https://daconchshack.com/"
+        }
+      ]
+    },
+    "S08": {
+      "stop_id": "S08",
+      "stop_name": "Ocean World Marina (Puerto Plata)",
+      "country": "Dominican Republic",
+      "stop_type": "marina",
+      "lat": 19.82,
+      "lon": -70.73,
+      "months": [
+        4
+      ],
+      "highlights": [
+        "Riding the Teleférico cable car up Mount Isabel de Torres for sweeping north-coast views and botanical gardens",
+        "Exploring historic Puerto Plata: 16th-century Fortaleza San Felipe, Victorian-era Paseo de Doña Blanca, and the Amber Museum",
+        "Day trip to the 27 Waterfalls of Damajagua (Charcos de Damajagua) for guided canyoneering and natural limestone slides",
+        "Kitesurfing and beach-town energy at nearby Cabarete (45 minutes east)"
+      ],
+      "eat_drink": [
+        "Mares Restaurant & Lounge (Puerto Plata) — refined Dominican-fusion seafood and steaks in a charming courtyard",
+        "Kaffe (Puerto Plata) — beloved local bistro known for creative Caribbean plates and warm hospitality",
+        "Ocean World Terrace — convenient marina-side dining overlooking the slips and Cofresí Bay"
+      ],
+      "stay_marina": "Ocean World Marina (Cofresí, just west of Puerto Plata) — full-service concrete slips, fuel, 24-hour security, and on-site customs/immigration; Casa Colonial Beach & Spa for fly-in guests.",
+      "tip": "Clear Dominican Republic Customs, Immigration, and Armada (Navy) despacho at Ocean World Marina — using a local agent streamlines paperwork. Keep an eye on north Atlantic winter swells when timing the eastbound hop along the north coast to Samaná.",
+      "links": [
+        {
+          "label": "Ocean World Marina",
+          "url": "https://www.oceanworldmarina.com/"
+        },
+        {
+          "label": "Go Dominican Republic — Puerto Plata",
+          "url": "https://www.godominicanrepublic.com/destinations/puerto-plata/"
+        }
+      ]
+    },
+    "S09": {
+      "stop_id": "S09",
+      "stop_name": "Puerto Bahia Marina (Samana Bay)",
+      "country": "Dominican Republic",
+      "stop_type": "marina",
+      "lat": 19.2,
+      "lon": -69.34,
+      "months": [
+        4,
+        5
+      ],
+      "highlights": [
+        "Peak North Atlantic humpback whale season in Samaná Bay (~Jan 15–Mar 31) — hundreds of whales gather to calve and sing (join licensed local whale-watch boats)",
+        "Exploring Los Haitises National Park by tender or guided boat: towering limestone mogotes, mangrove labyrinths, and Taíno pictograph caves",
+        "Hiking or horseback riding through lush rainforest to the 130-foot El Limón Waterfall",
+        "Day trip to Cayo Levantado (Bacardí Island) or the unspoiled beaches of Las Galeras and Playa Rincón"
+      ],
+      "eat_drink": [
+        "Café del Mar (Puerto Bahía Marina) — breezy marina-front restaurant for grilled seafood, sushi, and bay views",
+        "El Cabito (Las Galeras) — dramatic cliffside dining famous for sunset views, fresh catch, and whale spotting from the deck",
+        "La Mata Rosada (Santa Bárbara de Samaná) — lively Malecón spot for Dominican mofongo, grilled fish, and Presidente beer"
+      ],
+      "stay_marina": "Marina Puerto Bahía (Samaná Bay) — sheltered, modern full-service marina with fuel, pools, and hillside Bannister Hotel suites right above the docks for guests.",
+      "tip": "February is prime humpback whale season in Samaná Bay — obey all Dominican whale-watching sanctuary rules and stay clear of mothers with calves. Obtain your Armada despacho before crossing the Mona Passage to Puerto Rico.",
+      "links": [
+        {
+          "label": "Marina Puerto Bahía",
+          "url": "https://www.puertobahia.do/"
+        },
+        {
+          "label": "Go Dominican Republic — Samaná",
+          "url": "https://www.godominicanrepublic.com/destinations/samana/"
+        }
+      ]
+    },
+    "S10": {
+      "stop_id": "S10",
+      "stop_name": "San Juan - Club Nautico de San Juan",
+      "country": "Puerto Rico (USA)",
+      "stop_type": "marina",
+      "lat": 18.46,
+      "lon": -66.09,
+      "months": [
+        5
+      ],
+      "highlights": [
+        "Walking the 500-year-old cobblestone streets of Old San Juan, Castillo San Felipe del Morro, and Castillo San Cristóbal (UNESCO World Heritage)",
+        "Sunset stroll along Paseo de la Princesa and the massive Spanish colonial sea walls overlooking San Juan Bay",
+        "Exploring Santurce's vibrant street-art murals, La Placita night market, and Casa Bacardí across the bay",
+        "Day excursion to El Yunque National Forest, the only tropical rainforest in the U.S. National Forest System"
+      ],
+      "eat_drink": [
+        "Marmalade (Old San Juan) — acclaimed fine-dining tasting menu in a sleek historic setting",
+        "La Factoría (Old San Juan) — world-famous multi-room craft cocktail bar with live salsa in the back room",
+        "Princesa Cocina Cultura — lush outdoor patio along Paseo de la Princesa serving elevated Puerto Rican cuisine and rum flights"
+      ],
+      "stay_marina": "Club Náutico de San Juan (San Juan Bay) — historic yacht club marina minutes from Old San Juan and SJU airport; Hotel El Convento or Condado Vanderbilt for fly-in guests.",
+      "tip": "US territory — clear CBP via CBP ROAM app upon arriving from the Dominican Republic. Time the Mona Passage crossing carefully for light trade winds and minimal north swell.",
+      "links": [
+        {
+          "label": "Discover Puerto Rico — San Juan",
+          "url": "https://www.discoverpuertorico.com/regions/metro/san-juan"
+        },
+        {
+          "label": "Club Náutico de San Juan",
+          "url": "https://www.nauticodesanjuan.com/"
+        },
+        {
+          "label": "NPS — San Juan National Historic Site",
+          "url": "https://www.nps.gov/saju/index.htm"
+        }
+      ]
+    },
+    "S11": {
+      "stop_id": "S11",
+      "stop_name": "Fajardo - Marina Puerto del Rey",
+      "country": "Puerto Rico (USA)",
+      "stop_type": "marina",
+      "lat": 18.29,
+      "lon": -65.64,
+      "months": [
+        5
+      ],
+      "highlights": [
+        "Nighttime kayaking in Laguna Grande, one of the world's brightest bioluminescent bays, right next to Fajardo",
+        "Day cruising to the Spanish Virgin Islands — Culebra's Flamenco Beach and Vieques's Mosquito Bay and wild horses",
+        "Snorkeling the clear coral cays of La Cordillera Nature Reserve (Icacos and Palomino islands) just offshore",
+        "Hiking the waterfalls and cloud-forest trails of El Yunque National Forest (25 minutes inland)"
+      ],
+      "eat_drink": [
+        "La Estación (Fajardo) — celebrated 'Nuyorican' smokehouse and seafood grill in a converted gas station (must-visit)",
+        "Pasión por el Fogón (Fajardo) — beloved local restaurant for mofongo relleno, fresh red snapper, and tostones"
+      ],
+      "stay_marina": "Marina Puerto del Rey — the largest and most comprehensive superyacht marina and haul-out facility in the Caribbean; El Conquistador Resort nearby for guests.",
+      "tip": "Ideal staging and maintenance hub before heading east into the Virgin Islands; full marine parts, haul-out, fuel, and supermarkets are right at hand.",
+      "links": [
+        {
+          "label": "Marina Puerto del Rey",
+          "url": "https://www.puertodelrey.com/"
+        },
+        {
+          "label": "Discover Puerto Rico — Fajardo",
+          "url": "https://www.discoverpuertorico.com/regions/east/fajardo"
+        }
+      ]
+    },
+    "S12": {
+      "stop_id": "S12",
+      "stop_name": "St. Thomas - IGY Yacht Haven Grande",
+      "country": "U.S. Virgin Islands",
+      "stop_type": "marina",
+      "lat": 18.34,
+      "lon": -64.92,
+      "months": [
+        5
+      ],
+      "highlights": [
+        "Taking the tender or ferry across Pillsbury Sound to St. John's Virgin Islands National Park (Trunk Bay, Cinnamon Bay, and Annaberg Sugar Plantation)",
+        "Snorkeling with green sea turtles at Maho Bay and Buck Island National Wildlife Refuge",
+        "Riding the Skyride to Paradise Point for panoramic views of Charlotte Amalie harbor and exploring Blackbeard's Castle",
+        "Duty-free provisioning and vibrant waterfront scene right at Yacht Haven Grande"
+      ],
+      "eat_drink": [
+        "Oceana Restaurant & Bistro (Frenchtown) — upscale waterfront seafood in a historic Russian consulate building",
+        "Gladys' Café (Charlotte Amalie) — legendary local spot for Caribbean curries, kallaloo, and house hot sauce",
+        "Twistt 340 or Enkai Sushi Bar at Yacht Haven Grande — easy steps-from-the-dock dining"
+      ],
+      "stay_marina": "IGY Yacht Haven Grande St. Thomas — premier superyacht marina with deep slips, high-speed fueling, and waterfront shops; The Ritz-Carlton St. Thomas or Lovango Resort for fly-in guests.",
+      "tip": "Cyril E. King Airport (STT) has frequent direct US mainland flights, making St. Thomas a top crew-change and guest-arrival hub. Still US territory — no customs clearance needed coming from Puerto Rico, but clear out before entering the BVI.",
+      "links": [
+        {
+          "label": "IGY Yacht Haven Grande St. Thomas",
+          "url": "https://www.igymarinas.com/marinas/yacht-haven-grande-st-thomas/"
+        },
+        {
+          "label": "Visit USVI — St. Thomas",
+          "url": "https://www.visitusvi.com/st-thomas/"
+        },
+        {
+          "label": "NPS — Virgin Islands National Park",
+          "url": "https://www.nps.gov/viis/index.htm"
+        }
+      ]
+    },
+    "S13": {
+      "stop_id": "S13",
+      "stop_name": "Tortola - Nanny Cay / Village Cay",
+      "country": "British Virgin Islands",
+      "stop_type": "marina",
+      "lat": 18.41,
+      "lon": -64.61,
+      "months": [
+        5,
+        6
+      ],
+      "highlights": [
+        "Cruising the Sir Francis Drake Channel to Virgin Gorda's iconic granite boulders and sea pools at The Baths",
+        "Diving the RMS Rhone shipwreck off Salt Island, one of the Caribbean's most famous historic wreck dives",
+        "Snorkeling the coral caves of Norman Island and the pinnacles of The Indians",
+        "Visiting Jost Van Dyke's White Bay and Great Harbour for classic Caribbean beach-bar culture"
+      ],
+      "eat_drink": [
+        "Soggy Dollar Bar (White Bay, Jost Van Dyke) — birthplace of the Painkiller cocktail, swim-up beach legend",
+        "Foxy's Tamarind Bar (Jost Van Dyke) — iconic cruisers' institution with live calypso and BBQ",
+        "Brandywine Estate Restaurant (Tortola) — refined Mediterranean-Caribbean dining overlooking the Drake Channel"
+      ],
+      "stay_marina": "Nanny Cay Marina or Village Cay Marina (Road Town, Tortola); Oil Nut Bay (Virgin Gorda) or Rosewood Little Dix Bay for fly-in guests.",
+      "tip": "Clear BVI Customs & Immigration at Road Town or West End (SailClear speeds up processing) and purchase a BVI National Parks Trust mooring permit if picking up park balls at The Baths or Norman Island.",
+      "links": [
+        {
+          "label": "BVI Tourism",
+          "url": "https://www.bvitourism.com/"
+        },
+        {
+          "label": "Nanny Cay Marina",
+          "url": "https://nannycay.com/"
+        },
+        {
+          "label": "BVI National Parks Trust",
+          "url": "https://www.bvinpt.org/"
+        }
+      ]
+    },
+    "S14": {
+      "stop_id": "S14",
+      "stop_name": "St. Martin - IGY Simpson Bay Marina",
+      "country": "Sint Maarten / St. Martin",
+      "stop_type": "marina",
+      "lat": 18.04,
+      "lon": -63.09,
+      "months": [
+        6
+      ],
+      "highlights": [
+        "Experiencing the dual Dutch-French island culture — duty-free yachting hub on the Dutch side, Riviera-style bistros in Grand Case and Marigot on the French side",
+        "Watching jumbo jets skim directly over beachgoers at Maho Beach",
+        "Snorkeling Creole Rock and Tintamarre Island in the Réserve Naturelle de Saint-Martin",
+        "Day hop to Anguilla (just 6 nm north) for Shoal Bay East and world-class beach dining"
+      ],
+      "eat_drink": [
+        "Bistrot Caraïbes (Grand Case) — acclaimed French-Caribbean gastronomy in the 'Culinary Capital of the Caribbean'",
+        "Rainbow Café (Grand Case) — chic beachfront lounge and restaurant with sunset cocktails",
+        "SkipJack's (Simpson Bay) — lively lagoon-front seafood and steakhouse right near the yacht marinas"
+      ],
+      "stay_marina": "IGY Simpson Bay Marina (or Yacht Club at Isle de Sol) on the Dutch side — top Caribbean superyacht service and provisioning hub; Belmond La Samanna for fly-in guests.",
+      "tip": "Princess Juliana International Airport (SXM) is a major Caribbean gateway with direct flights from the US and Europe. Plan arrivals around the Simpson Bay Bridge opening schedule if entering the lagoon.",
+      "links": [
+        {
+          "label": "IGY Simpson Bay Marina",
+          "url": "https://www.igymarinas.com/marinas/simpson-bay-marina/"
+        },
+        {
+          "label": "Vacation St. Maarten",
+          "url": "https://www.vacationstmaarten.com/"
+        }
+      ]
+    },
+    "S15": {
+      "stop_id": "S15",
+      "stop_name": "St. Barths - Port de Gustavia",
+      "country": "St. Barthelemy (France)",
+      "stop_type": "marina",
+      "lat": 17.9,
+      "lon": -62.85,
+      "months": [
+        6
+      ],
+      "highlights": [
+        "Anchoring in Colombier Bay, a pristine marine-reserve cove reachable only by boat or footpath, teeming with sea turtles",
+        "Strolling Gustavia's chic red-roofed harborfront, Fort Karl sunset overlook, and duty-free French boutiques",
+        "Beach-hopping to St. Jean Bay (watch small planes skim over the hillside into the runway), Saline Beach, and Gouverneur Beach",
+        "Snorkeling the rocky islets of Pain de Sucre and Fourchue just outside Gustavia"
+      ],
+      "eat_drink": [
+        "Shellona (Shell Beach, Gustavia) — iconic Mediterranean beachfront lunch and sunset spot steps from the harbor",
+        "Le Select (Gustavia) — legendary no-frills garden cheeseburger bar (inspiration for Jimmy Buffett's 'Cheeseburger in Paradise')",
+        "Bonito St. Barth — elevated French-Latin seafood and ceviche overlooking Gustavia harbor"
+      ],
+      "stay_marina": "Port de Gustavia (stern-to quay berths or outer harbor anchorage); Eden Rock – St Barths or Cheval Blanc St-Barth for fly-in guests.",
+      "tip": "April is prime St. Barths sailing season (Les Voiles de St. Barth typically runs in mid-April) — reserve quay space in Gustavia well in advance or anchor outside in the designated yacht zone.",
+      "links": [
+        {
+          "label": "Port de Gustavia",
+          "url": "https://www.portdegustavia.fr/"
+        },
+        {
+          "label": "Saint-Barthélemy Tourism",
+          "url": "https://www.saintbarth-tourisme.com/"
+        }
+      ]
+    },
+    "S16": {
+      "stop_id": "S16",
+      "stop_name": "Antigua - Falmouth Harbour / Antigua Yacht Club Marina",
+      "country": "Antigua & Barbuda",
+      "stop_type": "marina",
+      "lat": 17.02,
+      "lon": -61.78,
+      "months": [
+        6,
+        7
+      ],
+      "highlights": [
+        "Exploring Nelson's Dockyard National Park (English Harbour) — the world's only continuously working Georgian naval dockyard (UNESCO World Heritage)",
+        "Sunday afternoon Sunset & Steelband BBQ at Shirley Heights Lookout overlooking English and Falmouth Harbours",
+        "Diving and snorkeling Cades Reef and the Pillars of Hercules dramatic limestone formations at the mouth of English Harbour",
+        "Cruising north to Barbuda's pink-sand beaches and the Frigate Bird Sanctuary"
+      ],
+      "eat_drink": [
+        "Sheer Rocks (Cocobay) — cliffside tapas and fine dining with plunge pools and sweeping Caribbean views",
+        "Catherine's Café (Pigeon Point Beach) — relaxed French beachfront bistro right near Falmouth Harbour",
+        "Abracadabra or Cloggy's (Antigua Yacht Club) — classic yacht-crew hangouts in Falmouth Harbour"
+      ],
+      "stay_marina": "Falmouth Harbour Marina or Antigua Yacht Club Marina — premier superyacht berths and marine trades; Carlisle Bay or Jumby Bay Island for fly-in guests.",
+      "tip": "Antigua Sailing Week happens at the end of April / early May — fantastic atmosphere, but book marina slips months ahead if overlapping the regatta. V.C. Bird International Airport (ANU) has direct US and UK flights.",
+      "links": [
+        {
+          "label": "Falmouth Harbour Marina",
+          "url": "https://www.antigua-marina.com/"
+        },
+        {
+          "label": "Visit Antigua & Barbuda",
+          "url": "https://www.visitantiguabarbuda.com/"
+        },
+        {
+          "label": "Nelson's Dockyard National Park",
+          "url": "https://www.nationalparksantigua.com/"
+        }
+      ]
+    },
+    "S17": {
+      "stop_id": "S17",
+      "stop_name": "Guadeloupe - Marina Bas-du-Fort",
+      "country": "Guadeloupe (France)",
+      "stop_type": "marina",
+      "lat": 16.22,
+      "lon": -61.53,
+      "months": [
+        7
+      ],
+      "highlights": [
+        "Diving the Jacques Cousteau Underwater Reserve (Pigeon Islands) off Malendure on Basse-Terre — lush coral gardens and sea turtles",
+        "Cruising south to Les Saintes (Terre-de-Haut), a picturesque French archipelago with Fort Napoléon and Pain de Sucre anchorage",
+        "Hiking in Guadeloupe National Park to the towering Carbet Falls or the steaming crater of La Soufrière volcano",
+        "Exploring Pointe-à-Pitre's colorful spice markets and the Mémorial ACTe museum"
+      ],
+      "eat_drink": [
+        "Le Zawag (Saint-François) — fresh Creole lobster and catch overlooking the water",
+        "Ti Bo Doudou or L'Iguane Café (Les Saintes) — charming island spots for tourment d'amour pastries and French-Creole lunches",
+        "La Marina Bas-du-Fort promenade — multiple French bistros and bakeries right on the quay"
+      ],
+      "stay_marina": "Marina Bas-du-Fort (Pointe-à-Pitre) — large protected marina with full French marine services, chandleries, and Carrefour provisioning; La Toubana Hotel & Spa for fly-in guests.",
+      "tip": "Clear French Antilles customs easily via the digital kiosk at the capitainerie. Don't skip Les Saintes on the way south toward Dominica and Martinique — it's one of the prettiest anchorages in the Lesser Antilles.",
+      "links": [
+        {
+          "label": "The Islands of Guadeloupe Tourism",
+          "url": "https://www.guadeloupe-islands.com/"
+        },
+        {
+          "label": "Guadeloupe National Park",
+          "url": "https://www.guadeloupe-parcnational.fr/"
+        }
+      ]
+    },
+    "S18": {
+      "stop_id": "S18",
+      "stop_name": "Martinique - Le Marin",
+      "country": "Martinique (France)",
+      "stop_type": "marina",
+      "lat": 14.47,
+      "lon": -60.87,
+      "months": [
+        7
+      ],
+      "highlights": [
+        "Cruising up the west coast to Les Anses-d'Arlet (clear-water turtle snorkeling) and historic Saint-Pierre, the 'Pompeii of the Caribbean' beneath Mount Pelée",
+        "Tasting world-class AOC rhum agricole at Habitation Clément or Distillerie Depaz",
+        "Anchoring off Grande Anse des Salines, Martinique's palm-lined southern crescent beach",
+        "Exploring the lush Jardin de Balata botanical gardens above Fort-de-France"
+      ],
+      "eat_drink": [
+        "Zanzibar (Le Marin) — popular yachting-hub spot for French-Creole dishes and cocktails right near the marina",
+        "Ti Sable (Grande Anse d'Arlet) — iconic beachfront restaurant with live music on Sundays and grilled mahi-mahi",
+        "Le Petibonum (Le Carbet) — lively beach club and Creole restaurant on the northwest coast"
+      ],
+      "stay_marina": "Marina du Marin (Port de Plaisance du Marin) — the largest yachting hub in the Windward Islands with every marine trade, sailmaker, and French hypermarket provisioning; Cap Est Lagoon Resort for guests.",
+      "tip": "Stock up on French cheeses, wines, baguettes, and marine spares at Le Marin before heading south into St. Lucia and the Grenadines. Short 25 nm channel crossing to Rodney Bay, St. Lucia.",
+      "links": [
+        {
+          "label": "Port de Plaisance du Marin",
+          "url": "https://www.marina-martinique.fr/"
+        },
+        {
+          "label": "Martinique Tourism",
+          "url": "https://www.martinique.org/"
+        }
+      ]
+    },
+    "S19": {
+      "stop_id": "S19",
+      "stop_name": "St. Lucia - IGY Rodney Bay Marina",
+      "country": "St. Lucia",
+      "stop_type": "service hub / marina",
+      "lat": 14.08,
+      "lon": -60.95,
+      "months": [
+        7,
+        8
+      ],
+      "highlights": [
+        "Cruising down the leeward coast to anchor between the twin volcanic spires of Gros Piton and Petit Piton (UNESCO World Heritage)",
+        "Exploring Pigeon Island National Landmark right off Rodney Bay — 18th-century British fort ruins and sweeping views toward Martinique",
+        "Soaking in the Sulphur Springs drive-in volcano mud baths and hiking the Tet Paul Nature Trail near Soufrière",
+        "Diving Anse Chastanet reef and Superman's Flight drift wall beneath the Pitons"
+      ],
+      "eat_drink": [
+        "Dasheene at Ladera Resort (Soufrière) — jaw-dropping open-air dining framed directly between the Pitons",
+        "Jacques Waterfront Dining (Rodney Bay) — refined French-Caribbean seafood right on the marina lagoon",
+        "Gros Islet Friday Night Street Party — legendary local fish fry, rum, and reggae just minutes from Rodney Bay"
+      ],
+      "stay_marina": "IGY Rodney Bay Marina — sheltered hurricane-hole lagoon with superyacht berths, fuel, and customs on-site; Sugar Beach (A Viceroy Resort) or Jade Mountain near the Pitons for fly-in guests.",
+      "tip": "Clear St. Lucia customs right at the Rodney Bay Marina office. If heading south to Marigot Bay or the Pitons, use official SMMA (Soufrière Marine Management Area) moorings — anchoring is restricted to protect the reefs.",
+      "links": [
+        {
+          "label": "IGY Rodney Bay Marina",
+          "url": "https://www.igymarinas.com/marinas/rodney-bay-marina/"
+        },
+        {
+          "label": "Saint Lucia Tourism Authority",
+          "url": "https://www.stlucia.org/"
+        },
+        {
+          "label": "Saint Lucia National Trust (Pigeon Island)",
+          "url": "https://slunatrust.org/"
+        }
+      ]
+    },
+    "S20": {
+      "stop_id": "S20",
+      "stop_name": "Bequia",
+      "country": "St. Vincent & the Grenadines",
+      "stop_type": "anchorage",
+      "lat": 13.01,
+      "lon": -61.24,
+      "months": [
+        8
+      ],
+      "highlights": [
+        "Anchoring in Admiralty Bay and walking the scenic Belmont Walkway past boatbuilders, craft shops, and waterfront bars",
+        "Visiting the Old Hegg Turtle Sanctuary on the windward coast to see endangered hawksbill sea turtles raised for release",
+        "Relaxing on Princess Margaret Beach and Lower Bay — two of the finest uncrowded beaches in the Grenadines",
+        "Hiking up to Fort Hamilton for panoramic views over Admiralty Bay and the Grenadine archipelago"
+      ],
+      "eat_drink": [
+        "Jack's Beach Bar (Princess Margaret Beach) — chic yet relaxed beachside dining, cocktails, and sunset music",
+        "Mac's Pizzeria (Admiralty Bay) — longtime cruisers' favorite famed for its lobster pizza",
+        "Fig Tree (Belmont Walkway) — authentic Vincentian home cooking and waterfront atmosphere"
+      ],
+      "stay_marina": "Admiralty Bay anchorage (protected harbor with mooring buoys and dinghy docks; no large superyacht slips); Bequia Beach Hotel or The Liming for fly-in guests.",
+      "tip": "Clear St. Vincent & the Grenadines Customs & Immigration right in Port Elizabeth (Admiralty Bay). Bequia is the ideal provisioning and ice stop before pushing south to the uninhabited Tobago Cays.",
+      "links": [
+        {
+          "label": "Discover St. Vincent & the Grenadines — Bequia",
+          "url": "https://discoversvg.com/"
+        }
+      ]
+    },
+    "S21": {
+      "stop_id": "S21",
+      "stop_name": "Tobago Cays",
+      "country": "St. Vincent & the Grenadines",
+      "stop_type": "anchorage / marine park",
+      "lat": 12.63,
+      "lon": -61.35,
+      "months": [
+        8
+      ],
+      "highlights": [
+        "Swimming alongside dozens of wild green sea turtles and spotted eagle rays in the crystal-clear Horseshoe Reef lagoon",
+        "Snorkeling World's End Reef and the coral gardens surrounding Petit Rameau, Petit Bateau, Baradal, and Jamesby",
+        "Hiking to the hilltop viewpoints on Petit Bateau or Petit Tabac (filming location for Pirates of the Caribbean) for 360-degree turquoise panoramas",
+        "Enjoying a starlit beach lobster BBQ prepared by local boatboys right on Petit Bateau"
+      ],
+      "eat_drink": [
+        "Beach Lobster BBQ on Petit Bateau — fresh-caught grilled lobster, garlic bread, and rum punch served on picnic tables on the sand (arrange via local boatboys on VHF)",
+        "Nearby Mayreau (Salt Whistle Bay) — Robert Righteous & de Youths for laid-back island rum and roti"
+      ],
+      "stay_marina": "No marina — pure protected reef-lagoon anchoring inside Tobago Cays Marine Park (pick up park moorings or anchor in designated sandy areas; watch depths carefully for an 80 ft yacht).",
+      "tip": "Enter via the well-marked western approaches in high sun and pay the daily Tobago Cays Marine Park conservation fee to park rangers who visit by boat. A highlight of the entire Caribbean leg.",
+      "links": [
+        {
+          "label": "Tobago Cays Marine Park",
+          "url": "https://www.tobagocays.org/"
+        },
+        {
+          "label": "Discover St. Vincent & the Grenadines",
+          "url": "https://discoversvg.com/"
+        }
+      ]
+    },
+    "S22": {
+      "stop_id": "S22",
+      "stop_name": "Grenada - Port Louis Marina (Camper & Nicholsons)",
+      "country": "Grenada",
+      "stop_type": "marina",
+      "lat": 12.05,
+      "lon": -61.75,
+      "months": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "highlights": [
+        "Diving the Molinere Underwater Sculpture Park (the world's first underwater sculpture park) and the massive Bianca C shipwreck ('Titanic of the Caribbean')",
+        "Exploring St. George's picturesque Carenage harbor, Fort George, and the aromatic Spice Market",
+        "Touring River Antoine Rum Distillery (waterwheel-powered since 1785), Belmont Estate chocolate factory, and Grand Etang rainforest crater lake",
+        "Beach days on two-mile-long Grand Anse Beach and hiking to Seven Sisters and Concord Waterfalls"
+      ],
+      "eat_drink": [
+        "BB's Crabback (The Carenage) — legendary Grenadian restaurant famous for crabback, oil down, and harbor views",
+        "Rhodes Restaurant at Calabash (Lance aux Épines) — acclaimed fine dining in a boutique garden setting",
+        "Victory Bar & Restaurant (Port Louis Marina) — lively cruisers' hub right at the marina pool and docks"
+      ],
+      "stay_marina": "Camper & Nicholsons Port Louis Marina (St. George's) — premier southern Caribbean superyacht marina with full hurricane-season support, customs on-site, and haul-out yards nearby; Silversands Grenada or Calabash Luxury Boutique Hotel for fly-in guests.",
+      "tip": "Grenada sits at the southern edge of the Atlantic hurricane belt (~12°N), making Port Louis Marina the ideal base for Months 8–11 (June–September). Maurice Bishop International Airport (GND) has direct flights from Miami and New York.",
+      "links": [
+        {
+          "label": "Camper & Nicholsons Port Louis Marina",
+          "url": "https://cnmarinas.com/marinas/port-louis-marina/"
+        },
+        {
+          "label": "Pure Grenada Tourism",
+          "url": "https://www.puregrenada.com/"
+        },
+        {
+          "label": "Grenada Underwater Sculpture Park",
+          "url": "https://underwatersculptures.com/"
+        }
+      ]
+    },
+    "S23": {
+      "stop_id": "S23",
+      "stop_name": "Grenada - Secret Harbour Marina",
+      "country": "Grenada",
+      "stop_type": "marina",
+      "lat": 12.02,
+      "lon": -61.77,
+      "months": [
+        9
+      ],
+      "highlights": [
+        "Sheltered south-coast hurricane-hole base in Mount Hartman Bay, surrounded by mangrove-lined coves and calm anchorages",
+        "Easy dinghy access to Hog Island's Sunday beach BBQ, Prickly Bay's lively cruisers' scene, and Clarkes Court Bay boatyards",
+        "Snorkeling the nearby reefs of Glover Island and exploring the quiet Lance aux Épines peninsula"
+      ],
+      "eat_drink": [
+        "Secret Harbour Restaurant & Bar — breezy waterfront dining right over the slips known for grilled fish, curries, and sunset cocktails",
+        "Dodgy Dock (True Blue Bay, short taxi/dinghy away) — popular weekly Street Food Wednesday and live music"
+      ],
+      "stay_marina": "Secret Harbour Marina (Mount Hartman Bay) — tranquil boutique marina with on-site restaurant, pool, and cottages, great for light service and quiet south-coast stays alongside Port Louis.",
+      "tip": "Ideal quiet complement to Port Louis during July hurricane-season staging; close to Grenada Marine and Clarkes Court boatyards if mid-voyage maintenance is needed.",
+      "links": [
+        {
+          "label": "Secret Harbour Marina Grenada",
+          "url": "https://www.secretharbourgrenada.com/"
+        },
+        {
+          "label": "Pure Grenada Tourism",
+          "url": "https://www.puregrenada.com/"
+        }
+      ]
+    },
+    "S24": {
+      "stop_id": "S24",
+      "stop_name": "Trinidad - Power Boats Marina (Chaguaramas)",
+      "country": "Trinidad & Tobago",
+      "stop_type": "marina / yard",
+      "lat": 10.68,
+      "lon": -61.63,
+      "months": [
+        10
+      ],
+      "highlights": [
+        "Visiting the Asa Wright Nature Centre in the Northern Range rainforest — world-renowned birdwatching for toucans, oilbirds, and hummingbirds",
+        "Evening flat-bottom boat tour through Caroni Swamp to watch thousands of scarlet ibises return to roost at sunset",
+        "Swimming and eating famous bake-and-shark at scenic Maracas Bay on the north coast",
+        "Top-tier Caribbean marine trades, welding, refrigeration, and haul-out craftsmanship in Chaguaramas"
+      ],
+      "eat_drink": [
+        "Richard's Bake & Shark (Maracas Bay) — Trinidad's most famous beach snack, loaded with chadon beni and tamarind sauce",
+        "Chaud or Buzo Osteria Italiana (Port of Spain) — standout upscale dining in the capital",
+        "Wheelhouse Pub (Chaguaramas) — longtime cruisers' hangout near the boatyards"
+      ],
+      "stay_marina": "Power Boats Marina (Chaguaramas Bay) — renowned Caribbean refit, haul-out, and marine service hub safely below the hurricane belt; Hyatt Regency Trinidad (Port of Spain) for fly-in guests.",
+      "tip": "Trinidad (~10.7°N) is a premier hurricane-season maintenance and refit stop. Approach Chaguaramas through the Boca de Monos in daylight, clear customs at the Chaguaramas station, and use vetted local taxis for inland excursions.",
+      "links": [
+        {
+          "label": "Power Boats Mutual Facilities (Chaguaramas)",
+          "url": "https://powerboats.co.tt/"
+        },
+        {
+          "label": "Visit Trinidad",
+          "url": "https://visittrinidad.tt/"
+        }
+      ]
+    },
+    "S25": {
+      "stop_id": "S25",
+      "stop_name": "Bonaire - Harbour Village Marina",
+      "country": "Bonaire (Caribbean Netherlands)",
+      "stop_type": "marina",
+      "lat": 12.16,
+      "lon": -68.29,
+      "months": [
+        11
+      ],
+      "highlights": [
+        "World-class shore and reef diving inside Bonaire National Marine Park — 80+ marked dive sites including Hilma Hooker wreck, 1000 Steps, and Klein Bonaire",
+        "Witnessing late-August / September southern Caribbean coral spawning on night dives",
+        "Exploring Washington Slagbaai National Park's rugged desert cliffs, blowholes, and wild flamingos at Goto Lake",
+        "Windsurfing the turquoise shallows of Lac Bay and viewing the pink salt pans and historic slave huts on the south coast"
+      ],
+      "eat_drink": [
+        "Brass Boer (Delfins Beach Resort) — Michelin-pedigree Dutch-Caribbean fine dining right on the ocean",
+        "La Balandra (Harbour Village) — romantic shipwreck-themed waterfront dining directly on the beach",
+        "Karel's Beach Bar (Kralendijk) — iconic over-water pier bar for sunset drinks and fresh catch"
+      ],
+      "stay_marina": "Harbour Village Marina (Kralendijk) — Bonaire's premier full-service marina for larger yachts with beachfront resort amenities; Harbour Village Beach Club or Delfins Beach Resort for guests.",
+      "tip": "Anchoring is strictly prohibited throughout Bonaire National Marine Park to protect the reefs — reserve a slip at Harbour Village Marina ahead of time and pay the STINAPA Nature Fee online before diving or snorkeling.",
+      "links": [
+        {
+          "label": "Harbour Village Bonaire Marina",
+          "url": "https://www.harbourvillage.com/marina"
+        },
+        {
+          "label": "Tourism Corporation Bonaire",
+          "url": "https://www.bonaireisland.com/"
+        },
+        {
+          "label": "STINAPA Bonaire National Marine Park",
+          "url": "https://stinapabonaire.org/"
+        }
+      ]
+    },
+    "S26": {
+      "stop_id": "S26",
+      "stop_name": "Curacao - Curacao Marine / Seru Boca Marina",
+      "country": "Curacao",
+      "stop_type": "marina",
+      "lat": 12.13,
+      "lon": -68.94,
+      "months": [
+        11
+      ],
+      "highlights": [
+        "Strolling UNESCO-listed Willemstad's pastel Dutch colonial Handelskade waterfront and crossing the floating Queen Emma Pontoon Bridge",
+        "Cruising to Klein Curaçao, an uninhabited coral island with a historic pink lighthouse, shipwrecks, and sea turtles",
+        "Snorkeling the sunken Tugboat at Caracasbaai and swimming with turtles at Playa Piskadó and Grote Knip",
+        "Exploring Shete Boka National Park's dramatic wave-carved sea caverns and the Kura Hulanda Museum"
+      ],
+      "eat_drink": [
+        "Kome (Pietermaai) — celebrated modern Caribbean-global kitchen in Willemstad's vibrant historic district",
+        "De Gouverneur (Otrobanda) — classic colonial-balcony dining overlooking Handelskade and St. Anna Bay",
+        "Plasa Bieu (Old Market, Punda) — authentic lunchtime food hall for stobá (goat stew) and fresh fried snapper"
+      ],
+      "stay_marina": "Seru Boca Marina (Santa Barbara, Spanish Water — ideal for larger yachts) or Curaçao Marine (haul-out/service in Schottegat); Baoase Luxury Resort or Avila Beach Hotel for fly-in guests.",
+      "tip": "Curaçao sits well south of the hurricane belt with great marine parts, Dutch supermarkets, and direct flights via CUR. Clear customs/immigration at Willemstad upon arriving from Bonaire.",
+      "links": [
+        {
+          "label": "Curaçao Tourist Board",
+          "url": "https://www.curacao.com/"
+        },
+        {
+          "label": "Seru Boca Marina (Curaçao)",
+          "url": "https://www.serubocamarina.com/"
+        }
+      ]
+    },
+    "S27": {
+      "stop_id": "S27",
+      "stop_name": "Aruba - Varadero Aruba Marina",
+      "country": "Aruba",
+      "stop_type": "marina",
+      "lat": 12.53,
+      "lon": -70.04,
+      "months": [
+        11,
+        12
+      ],
+      "highlights": [
+        "Diving the SS Antilla, one of the largest WWII shipwrecks in the Caribbean, resting in 60 feet of clear water off Malmok",
+        "Exploring Arikok National Park's desert landscapes, Fontein and Quadirikiri caves, and the Natural Pool (Conchi)",
+        "Relaxing on Eagle Beach's powder-white sands and twisted divi-divi trees",
+        "Kitesurfing and sunset walks along the Palm Beach and Oranjestad waterfronts"
+      ],
+      "eat_drink": [
+        "Zeerover (Savaneta) — legendary local dockside seafood shack serving basketfuls of fresh-caught fried snapper, shrimp, and plantains",
+        "Flying Fishbone (Savaneta) — famous feet-in-the-water sunset fine dining",
+        "Papiamento Restaurant (Noord) — atmospheric dining in a 19th-century Aruban cunucu house around a lit pool"
+      ],
+      "stay_marina": "Varadero Aruba Marina & Boatyard (Bucuti Yacht Club area, near the airport) or Renaissance Marina (Oranjestad); Bucuti & Tara Beach Resort or Ritz-Carlton Aruba for guests.",
+      "tip": "Last fuel, customs clearance, and provisioning stop before the 380–450 nm offshore passage west to Cartagena, Colombia — watch the notorious Cabo de la Vela wind acceleration zone off Colombia's Guajira Peninsula and pick a lighter trade-wind window.",
+      "links": [
+        {
+          "label": "Varadero Aruba Marina",
+          "url": "https://www.varaderoaruba.com/"
+        },
+        {
+          "label": "Aruba Tourism Authority",
+          "url": "https://www.aruba.com/"
+        }
+      ]
+    },
+    "S28": {
+      "stop_id": "S28",
+      "stop_name": "Cartagena - Club de Pesca / Todomar Marina",
+      "country": "Colombia",
+      "stop_type": "marina",
+      "lat": 10.4,
+      "lon": -75.54,
+      "months": [
+        12,
+        13
+      ],
+      "highlights": [
+        "Wandering the UNESCO-listed Walled City (Centro Histórico) and colorful Getsemaní neighborhood's plazas, colonial balconies, and street art",
+        "Touring Castillo San Felipe de Barajas, the most formidable Spanish colonial fortress in South America",
+        "Day cruising to the Rosario Islands (Islas del Rosario) coral archipelago just 20 nm southwest for turquoise snorkeling",
+        "Sunset drinks atop the 16th-century city walls at Café del Mar overlooking the Caribbean Sea"
+      ],
+      "eat_drink": [
+        "Celele (Getsemaní) — one of Latin America's 50 Best Restaurants, showcasing Colombian Caribbean ingredients",
+        "Club de Pesca Restaurant (Fort San Sebastián del Pastelillo) — iconic open-air seafood dining inside a 1743 stone fort right at the marina",
+        "Carmen Cartagena — lush colonial-courtyard fine dining with inventive Colombian tasting menus"
+      ],
+      "stay_marina": "Club de Pesca Marina (Manga) or Todomar Marina (Bocagrande) — secure full-service berths minutes from the Walled City; Sofitel Legend Santa Clara or Casa San Agustín for fly-in guests.",
+      "tip": "Use a licensed Colombian maritime agent (required by DIMAR) to streamline arrival and zarpe departure clearance. Rafael Núñez International Airport (CTG) has direct flights from Miami and Fort Lauderdale — a top guest fly-in stop.",
+      "links": [
+        {
+          "label": "Club de Pesca de Cartagena",
+          "url": "https://www.clubdepesca.com/"
+        },
+        {
+          "label": "Colombia Travel — Cartagena",
+          "url": "https://colombia.travel/en/cartagena-de-indias"
+        }
+      ]
+    },
+    "S29": {
+      "stop_id": "S29",
+      "stop_name": "Colon - Shelter Bay Marina (Caribbean canal entrance)",
+      "country": "Panama",
+      "stop_type": "service hub / marina",
+      "lat": 9.37,
+      "lon": -79.95,
+      "months": [
+        13,
+        14
+      ],
+      "highlights": [
+        "Optional pre-canal detour through the San Blas Islands (Guna Yala) — 365 unspoiled coral cays governed by the indigenous Guna people",
+        "Exploring historic Fort San Lorenzo (UNESCO World Heritage) perched above the Chagres River mouth right next to Shelter Bay",
+        "Visiting the Agua Clara Locks Visitor Center to watch massive Neo-Panamax ships transit the expanded Panama Canal",
+        "Birdwatching and spotting howler monkeys along the rainforest trails of San Lorenzo National Park"
+      ],
+      "eat_drink": [
+        "The Dock Restaurant (Shelter Bay Marina) — relaxed waterfront hub for cruisers prepping for canal transits",
+        "Portobelo waterfront eateries (short cruising hop east) — fresh Caribbean-Panamanian fried fish and patacones"
+      ],
+      "stay_marina": "Shelter Bay Marina (Fort Sherman, west side of Limón Bay) — the premier Caribbean-side staging marina for Panama Canal transits, with haul-out, fuel, chandlery, and shuttle to Colón/Panama City.",
+      "tip": "Book your Panama Canal transit agent weeks to months ahead (admeasurement, linehandlers, tires/fenders, and lock slot scheduling). Shelter Bay is surrounded by rainforest — keep provisions sealed and enjoy the pre-transit cruisers' community.",
+      "links": [
+        {
+          "label": "Shelter Bay Marina",
+          "url": "https://www.shelterbaymarina.com/"
+        },
+        {
+          "label": "Panama Canal Authority",
+          "url": "https://pancanal.com/en/"
+        }
+      ]
+    },
+    "S30": {
+      "stop_id": "S30",
+      "stop_name": "Panama City - La Playita / Vista Mar Marina (Pacific)",
+      "country": "Panama",
+      "stop_type": "marina",
+      "lat": 8.91,
+      "lon": -79.53,
+      "months": [
+        14,
+        15
+      ],
+      "highlights": [
+        "Completing the bucket-list 50-mile Panama Canal transit through Gatún, Pedro Miguel, and Miraflores Locks into the Pacific Ocean",
+        "Exploring Casco Viejo (UNESCO World Heritage) — restored colonial plazas, rooftop bars, and the Frank Gehry-designed Biomuseo on the Amador Causeway",
+        "Cruising out to the Las Perlas Archipelago (Contadora & Isla del Rey, ~35 nm southeast) for Pacific snorkeling and seasonal whale spotting",
+        "Visiting Miraflores Locks Visitor Center and Ancon Hill for sweeping views of the skyline and canal entrance"
+      ],
+      "eat_drink": [
+        "Maito (Panama City) — acclaimed flagship of modern Panamanian cuisine (Latin America's 50 Best)",
+        "Mercado de Mariscos (Cinta Costera) — bustling waterfront fish market for ultra-fresh $5 ceviche cups",
+        "Fonda Lo Que Hay (Casco Viejo) — lively, creative local bistro serving elevated Panamanian comfort food"
+      ],
+      "stay_marina": "La Playita Marina (Amador Causeway, right at the Pacific canal entrance) or Vista Mar Marina (San Carlos, 45 nm west); Sofitel Legend Casco Viejo or American Trade Hotel for fly-in guests.",
+      "tip": "Tocumen International Airport (PTY) is a major Latin American hub — ideal for guest swaps, marine spares, and staging for optional offshore Pacific side trips (Galápagos, Cocos, or Malpelo). Note Pacific tides here swing up to 16–20 feet!",
+      "links": [
+        {
+          "label": "Visit Panama — Panama City",
+          "url": "https://www.tourismpanama.com/"
+        },
+        {
+          "label": "Biomuseo Panama",
+          "url": "https://biomuseo.org/"
+        },
+        {
+          "label": "Vista Mar Marina",
+          "url": "https://vistamarmarina.com/"
+        }
+      ]
+    },
+    "S31": {
+      "stop_id": "S31",
+      "stop_name": "Quepos - Marina Pez Vela",
+      "country": "Costa Rica",
+      "stop_type": "marina",
+      "lat": 9.43,
+      "lon": -84.17,
+      "months": [
+        15
+      ],
+      "highlights": [
+        "Exploring Manuel Antonio National Park — rainforest trails teeming with sloths, white-faced capuchins, scarlet macaws, and white-sand coves",
+        "World-class offshore sportfishing (sailfish, marlin, yellowfin tuna) and whale/dolphin watching off the central Pacific coast",
+        "Optional southerly excursion to Marino Ballena National Park (Whale's Tail sandbar) or Golfo Dulce for North Pacific humpback whales (Dec–Mar)",
+        "Whitewater rafting the Savegre River or ziplining through the coastal rainforest canopy"
+      ],
+      "eat_drink": [
+        "Runaway Grill (Marina Pez Vela) — waterfront open-air dining right at the docks, great for fresh catch and sunset drinks",
+        "El Avión (Manuel Antonio) — quirky cliffside bar and restaurant built inside a vintage C-123 cargo plane with epic ocean views",
+        "Agua Azul (Manuel Antonio) — beloved hillside spot for fresh tuna, ceviche, and Pacific sunsets"
+      ],
+      "stay_marina": "Marina Pez Vela (Quepos) — Costa Rica's premier central-Pacific full-service superyacht marina with fuel, haul-out, customs clearance, and waterfront dining; Arenas del Mar or Gaia Hotel for fly-in guests.",
+      "tip": "Clear Costa Rica customs/immigration at Marina Pez Vela (a local agent makes it effortless). Book Manuel Antonio National Park tickets online in advance (closed Tuesdays).",
+      "links": [
+        {
+          "label": "Marina Pez Vela",
+          "url": "https://marinapezvela.com/"
+        },
+        {
+          "label": "Visit Costa Rica",
+          "url": "https://www.visitcostarica.com/"
+        }
+      ]
+    },
+    "S32": {
+      "stop_id": "S32",
+      "stop_name": "Papagayo - Marina Papagayo",
+      "country": "Costa Rica",
+      "stop_type": "marina",
+      "lat": 10.64,
+      "lon": -85.66,
+      "months": [
+        15,
+        16
+      ],
+      "highlights": [
+        "Diving the Bat Islands (Islas Murciélago) and Catalina Islands for bull sharks, giant Pacific manta rays, and eagle rays",
+        "Exploring Santa Rosa National Park and Rincón de la Vieja Volcano's bubbling mud pots, waterfalls, and dry-tropical forest",
+        "Cruising the sheltered emerald coves of the Gulf of Papagayo — Playa Prieta, Nacascolo, and Bahía Huevos",
+        "Optional surf sessions at iconic Witch's Rock (Roca Bruja) and Ollie's Point just north"
+      ],
+      "eat_drink": [
+        "Dive Bar (Marina Papagayo) — laid-back marina-front grill and craft cocktail spot right on the boardwalk",
+        "Pesce or Nemare at Four Seasons Peninsula Papagayo — refined coastal Italian and steakhouse dining on the peninsula",
+        "Ginger (Playa Hermosa) — standout Asian-fusion tapas in a breezy treehouse setting"
+      ],
+      "stay_marina": "Marina Papagayo — ultra-modern superyacht marina in Culebra Bay with deep slips, high-speed fuel, and concierge; Four Seasons Resort Peninsula Papagayo or Andaz Costa Rica for fly-in guests.",
+      "tip": "Liberia International Airport (LIR) is just 35 minutes from Marina Papagayo with nonstop US flights — one of the best guest fly-in legs of the entire Pacific coast. Watch for strong seasonal Papagayo offshore gap winds in January–February.",
+      "links": [
+        {
+          "label": "Marina Papagayo",
+          "url": "https://marinapapagayo.com/"
+        },
+        {
+          "label": "Visit Costa Rica — Guanacaste",
+          "url": "https://www.visitcostarica.com/"
+        }
+      ]
+    },
+    "S33": {
+      "stop_id": "S33",
+      "stop_name": "Bahia del Sol Marina (Jiquilisco)",
+      "country": "El Salvador",
+      "stop_type": "marina",
+      "lat": 13.29,
+      "lon": -88.91,
+      "months": [
+        16,
+        17
+      ],
+      "highlights": [
+        "Exploring the Estero de Jaltepeque and Bahía de Jiquilisco UNESCO Biosphere Reserve — Central America's largest mangrove estuary and nesting sanctuary for hawksbill sea turtles",
+        "Inland day trips to the colonial Ruta de las Flores coffee towns, Joya de Cerén ('Pompeii of the Americas'), and Santa Ana Volcano",
+        "Relaxing on black-sand volcanic Pacific beaches and watching the dramatic river-bar surf"
+      ],
+      "eat_drink": [
+        "Bahía del Sol Marina Restaurant — waterfront palapa dining serving fresh Pacific red snapper, shrimp ceviche, and cold Pilsener",
+        "Local pupuserías in Costa del Sol — try authentic Salvadoran handmade pupusas de queso y loroco"
+      ],
+      "stay_marina": "Bahía del Sol Marina & Hotel (Costa del Sol / Estero de Jaltepeque) — welcoming cruisers' sanctuary with slips, pool, hotel rooms, and bar-pilot assistance.",
+      "tip": "CRITICAL NAVIGATION NOTE: Entering Bahía del Sol requires crossing a shallow, shifting ocean sandbar — ALWAYS hire the marina's local panga pilot and cross strictly on a calm, rising high tide (confirm depth suitability for an 80 ft yacht in advance).",
+      "links": [
+        {
+          "label": "El Salvador Travel",
+          "url": "https://elsalvador.travel/"
+        }
+      ]
+    },
+    "S34": {
+      "stop_id": "S34",
+      "stop_name": "Marina Chiapas (Puerto Madero)",
+      "country": "Mexico",
+      "stop_type": "marina",
+      "lat": 14.7,
+      "lon": -92.41,
+      "months": [
+        17
+      ],
+      "highlights": [
+        "Exploring the pre-Columbian Izapa archaeological ruins (birthplace of the Mayan calendar) near Tapachula",
+        "Day trip into the lush Soconusco highlands to tour historic organic coffee fincas along the Ruta del Café beneath Tacaná Volcano",
+        "Spotting estuarine crocodiles, herons, and mangroves in the La Encrucijada Biosphere Reserve",
+        "Relaxed recovery stop before crossing the notorious Gulf of Tehuantepec"
+      ],
+      "eat_drink": [
+        "Restaurante BAOS Mar y Tierra (Puerto Madero / Tapachula) — fresh coastal seafood and grilled meats",
+        "Marina Chiapas Club Restaurant — convenient dockside Mexican dishes and cold micheladas right at the slips"
+      ],
+      "stay_marina": "Marina Chiapas (Puerto Madero, near Tapachula) — modern, well-protected concrete-slip marina with on-site Mexican customs/immigration (port of entry), fuel, and haul-out.",
+      "tip": "Primary southern Mexican port of entry and staging hub for the Gulf of Tehuantepec crossing. Monitor NOAA/wind forecasts closely for 'Tehuantepecer' northerly gale events and hug the shallow coastal shelf when crossing west.",
+      "links": [
+        {
+          "label": "Chiapas Official State Portal",
+          "url": "https://www.chiapas.gob.mx/"
+        },
+        {
+          "label": "Mexico Ministry of Tourism (SECTUR)",
+          "url": "https://www.gob.mx/sectur"
+        }
+      ]
+    },
+    "S35": {
+      "stop_id": "S35",
+      "stop_name": "Marina Puerto Vallarta",
+      "country": "Mexico",
+      "stop_type": "marina",
+      "lat": 20.66,
+      "lon": -105.25,
+      "months": [
+        17,
+        18
+      ],
+      "highlights": [
+        "Cruising Banderas Bay to the Islas Marietas National Park (famous Hidden Beach / Playa del Amor) and Los Arcos Marine Park",
+        "Strolling Puerto Vallarta's sculpture-lined Malecón, cobblestone Zona Romántica, and Church of Our Lady of Guadalupe",
+        "Cruising the southern bay's boat-only jungle coves — Yelapa (waterfall hike) and Las Ánimas",
+        "Late-season humpback whale sightings in Banderas Bay (usually wrapping up by late March)"
+      ],
+      "eat_drink": [
+        "Café des Artistes (Centro) — Puerto Vallarta's legendary fine-dining institution in a lush garden",
+        "La Leche or Makal (Zona Romántica) — creative contemporary Mexican gastronomy",
+        "Mariscos El Güero or Pipi's — beloved local spots for fresh aguachile, fish tacos, and table-side guacamole"
+      ],
+      "stay_marina": "Marina Puerto Vallarta (full superyacht slips, fuel, and boardwalk) or Marina Riviera Nayarit (La Cruz de Huanacaxtle); Four Seasons Punta Mita or Casa Velas for fly-in guests.",
+      "tip": "Licenciado Gustavo Díaz Ordaz International Airport (PVR) is 5 minutes from Marina Puerto Vallarta — super easy for provisioning, crew changes, and guests flying in before crossing the Sea of Cortez to Cabo.",
+      "links": [
+        {
+          "label": "Visit Puerto Vallarta",
+          "url": "https://visitpuertovallarta.com/"
+        },
+        {
+          "label": "Marina Puerto Vallarta",
+          "url": "https://www.marinapuertovallarta.com/"
+        }
+      ]
+    },
+    "S36": {
+      "stop_id": "S36",
+      "stop_name": "Cabo San Lucas - IGY Marina",
+      "country": "Mexico",
+      "stop_type": "marina",
+      "lat": 22.88,
+      "lon": -109.91,
+      "months": [
+        18
+      ],
+      "highlights": [
+        "Cruising past El Arco (Land's End), where the Pacific meets the Sea of Cortez, with sea lion colonies and Lover's Beach",
+        "Diving and snorkeling Pelican Rock, Neptune's Finger, and the dramatic submarine sand falls of Cabo San Lucas Bay",
+        "World-class big-game sportfishing (striped marlin, dorado, wahoo) and optional excursion east to Cabo Pulmo National Marine Park",
+        "Exploring the art galleries and historic plaza of San José del Cabo (30 minutes east)"
+      ],
+      "eat_drink": [
+        "Flora Farms or Acre (San José del Cabo) — iconic farm-to-table mango-grove dining and craft cocktails",
+        "Edith's (Medano Beach area) — festive candlelit Baja-Mexican steak and seafood institution",
+        "Tacos Gardenias (downtown Cabo) — legendary casual spot for shrimp, fish, and mole tacos"
+      ],
+      "stay_marina": "IGY Marina Cabo San Lucas — premier full-service superyacht marina right in the heart of Cabo; Waldorf Astoria Los Cabos Pedregal or One&Only Palmilla for fly-in guests.",
+      "tip": "Los Cabos International Airport (SJD) has direct flights across the US and Canada. Reserve IGY Marina slips well in advance, and check local weather before rounding Cabo Falso northbound or heading up into the Sea of Cortez.",
+      "links": [
+        {
+          "label": "IGY Marina Cabo San Lucas",
+          "url": "https://www.igymarinas.com/marinas/marina-cabo-san-lucas/"
+        },
+        {
+          "label": "Visit Los Cabos",
+          "url": "https://www.visitloscabos.travel/"
+        }
+      ]
+    },
+    "S37": {
+      "stop_id": "S37",
+      "stop_name": "La Paz - Marina CostaBaja",
+      "country": "Mexico",
+      "stop_type": "marina",
+      "lat": 24.22,
+      "lon": -110.31,
+      "months": [
+        18,
+        19
+      ],
+      "highlights": [
+        "Cruising to UNESCO-listed Isla Espíritu Santo (15 nm north) to snorkel with playful wild California sea lions at Los Islotes and anchor in Ensenada Grande",
+        "Visiting Playa Balandra — famous shallow turquoise lagoon framed by desert hills and the iconic mushroom rock (El Hongo)",
+        "Seasonal whale shark snorkeling in La Paz Bay (typically Oct–Apr, subject to CONANP daily permits and availability)",
+        "Strolling La Paz's breezy 3-mile Malecón at sunset for paletas, art sculptures, and authentic Baja vibe"
+      ],
+      "eat_drink": [
+        "Taco Fish La Paz (Malecón) — beloved local favorite for crispy Baja fish and shrimp tacos with loaded salsa bar",
+        "Quemadero or Nim (Centro) — standout modern Baja-Mediterranean dining in charming historic courtyards",
+        "Steinbeck's at CostaBaja — upscale waterfront dining right at the marina"
+      ],
+      "stay_marina": "Marina CostaBaja (Puerta Cortés, just north of La Paz) — top-tier Sea of Cortez superyacht marina with fuel, provisioning, and Indigo Beach Club; Baja Club Hotel or CostaBaja Resort for guests.",
+      "tip": "La Paz is the gateway to the Sea of Cortez ('the world's aquarium'). Purchase CONANP marine park bracelets for Isla Espíritu Santo. Note that gray whale lagoon season on Pacific Baja wraps up by late March, so April focuses on Sea of Cortez islands and marine life.",
+      "links": [
+        {
+          "label": "Puerta Cortés / Marina CostaBaja",
+          "url": "https://puertacortes.com/"
+        },
+        {
+          "label": "Visit La Paz",
+          "url": "https://golapaz.com/"
+        }
+      ]
+    },
+    "S38": {
+      "stop_id": "S38",
+      "stop_name": "San Diego - Safe Harbor (exact marina not stated)",
+      "country": "USA (California)",
+      "stop_type": "marina",
+      "lat": 32.72,
+      "lon": -117.22,
+      "months": [
+        19
+      ],
+      "highlights": [
+        "Cruising San Diego Bay past the USS Midway Museum, Coronado Bridge, and historic Maritime Museum of San Diego",
+        "Exploring Point Loma's Cabrillo National Monument tidepools and La Jolla Cove's kelp forests, leopard sharks, and sea lions",
+        "Strolling Balboa Park's museums and gardens, Little Italy's dining corridor, and the historic Hotel del Coronado",
+        "Major refit, provisioning, and marine-systems check after the 760–980 nm Baja Bash northbound passage"
+      ],
+      "eat_drink": [
+        "Mitch's Seafood (Point Loma) — dockside fishermen's favorite for ultra-fresh local halibut, yellowtail tacos, and clam chowder",
+        "Ironside Fish & Oyster (Little Italy) — acclaimed nautical-chic oyster bar and seafood hall",
+        "Brigantine or Bali Hai (Shelter Island) — classic San Diego Bay waterfront dining and iconic Mai Tais"
+      ],
+      "stay_marina": "Safe Harbor San Diego marinas (Shelter Island / Harbor Island / Cabrillo Isle) — comprehensive superyacht slips, marine yards, and customs clearance; Hotel del Coronado or Pendry San Diego for fly-in guests.",
+      "tip": "First US port of entry after Mexico — clear US CBP immediately upon arrival at the Shelter Island Police Dock (or via CBP ROAM). The northbound 'Baja Bash' from Cabo to San Diego is against prevailing NW winds and swells — plan fuel stops (Turtle Bay/Ensenada) and weather windows carefully.",
+      "links": [
+        {
+          "label": "San Diego Tourism Authority",
+          "url": "https://www.sandiego.org/"
+        },
+        {
+          "label": "Safe Harbor Marinas — San Diego",
+          "url": "https://shmarinas.com/"
+        },
+        {
+          "label": "USS Midway Museum",
+          "url": "https://www.midway.org/"
+        }
+      ]
+    },
+    "S39": {
+      "stop_id": "S39",
+      "stop_name": "Santa Barbara Harbor",
+      "country": "USA (California)",
+      "stop_type": "harbor",
+      "lat": 34.41,
+      "lon": -119.69,
+      "months": [
+        19
+      ],
+      "highlights": [
+        "Cruising across the Santa Barbara Channel to Channel Islands National Park (Santa Cruz Island's Painted Cave, kelp-forest diving, and island foxes)",
+        "Spotting humpback, blue, and gray whales in the nutrient-rich Santa Barbara Channel (one of the richest cetacean corridors on Earth)",
+        "Walking Stearns Wharf, State Street's Spanish-colonial courtyards, and the Funk Zone's urban wine-tasting rooms",
+        "Visiting Old Mission Santa Barbara and the scenic Santa Barbara Botanic Garden"
+      ],
+      "eat_drink": [
+        "Brophy Bros. Clam Bar & Restaurant (Santa Barbara Harbor) — legendary harborfront institution for clam chowder, raw oysters, and Bloody Marys right above the slips",
+        "The Lark (Funk Zone) — acclaimed artisanal New American dining in a former fish market",
+        "La Super-Rica Taquería — Julia Child's famously beloved no-frills taco stand"
+      ],
+      "stay_marina": "Santa Barbara Harbor (Harbor Patrol guest slips / end-ties for larger vessels — reserve ahead); Rosewood Miramar Beach or El Encanto for fly-in guests.",
+      "tip": "Crucial weather-staging stop before rounding Point Conception ('the Cape Horn of the Pacific'). Wait for a calm morning window to round Point Conception and Point Arguello northbound toward Half Moon Bay.",
+      "links": [
+        {
+          "label": "Visit Santa Barbara",
+          "url": "https://santabarbaraca.com/"
+        },
+        {
+          "label": "Santa Barbara Waterfront & Harbor",
+          "url": "https://santabarbaraca.gov/"
+        },
+        {
+          "label": "NPS — Channel Islands National Park",
+          "url": "https://www.nps.gov/chis/index.htm"
+        }
+      ]
+    },
+    "S40": {
+      "stop_id": "S40",
+      "stop_name": "Half Moon Bay - Safe Harbor Pillar Point",
+      "country": "USA (California)",
+      "stop_type": "marina",
+      "lat": 37.5,
+      "lon": -122.48,
+      "months": [
+        19,
+        20
+      ],
+      "highlights": [
+        "Viewing Mavericks, the legendary big-wave surf break just outside the Pillar Point breakwater (calmer in late spring/summer)",
+        "Walking the California Coastal Trail along dramatic ocean bluffs and exploring Fitzgerald Marine Reserve's rich intertidal tidepools",
+        "Buying fresh-off-the-boat Dungeness crab, halibut, or salmon directly from fishing vessels on Johnson Pier",
+        "Scenic drive into the coastal redwood groves of Purisima Creek Redwoods Open Space Preserve"
+      ],
+      "eat_drink": [
+        "Sam's Chowder House — famous blufftop seafood spot known for its New England lobster rolls and ocean-view fire pits",
+        "Barbara's Fishtrap (Princeton-by-the-Sea) — beloved harborside shack for fish & chips and clam chowder since 1971",
+        "Half Moon Bay Brewing Company — craft beers and coastal pub fare right across from the harbor"
+      ],
+      "stay_marina": "Safe Harbor Pillar Point (Pillar Point Harbor, Half Moon Bay) — well-protected outer-coast staging harbor 20 miles south of the Golden Gate; The Ritz-Carlton Half Moon Bay for fly-in guests.",
+      "tip": "Ideal outer-coast rest stop before entering the Golden Gate into San Francisco Bay or jumping northbound up the rugged Northern California / Oregon coast. Watch for afternoon fog and NW swells.",
+      "links": [
+        {
+          "label": "Visit Half Moon Bay",
+          "url": "https://www.visithalfmoonbay.org/"
+        },
+        {
+          "label": "San Mateo County Harbor District — Pillar Point",
+          "url": "https://www.smharbor.com/pillar-point-harbor"
+        }
+      ]
+    },
+    "S41": {
+      "stop_id": "S41",
+      "stop_name": "South San Francisco - Oyster Point Marina",
+      "country": "USA (California)",
+      "stop_type": "marina",
+      "lat": 37.66,
+      "lon": -122.38,
+      "months": [
+        19,
+        20
+      ],
+      "highlights": [
+        "Cruising beneath the iconic Golden Gate Bridge, past Alcatraz Island, Angel Island State Park, and the San Francisco waterfront",
+        "Exploring San Francisco's Ferry Building Marketplace, Fisherman's Wharf, Chinatown, and Sausalito's artsy waterfront",
+        "Day trip north to Muir Woods National Monument's towering coastal redwoods or Napa & Sonoma wine country",
+        "Convenient Bay Area provisioning and crew-change base minutes from SFO airport"
+      ],
+      "eat_drink": [
+        "Hog Island Oyster Co. (Ferry Building, SF) — iconic bayfront raw bar serving Tomales Bay oysters with Bay Bridge views",
+        "Scoma's (Fisherman's Wharf or Sausalito) — classic pier-to-plate San Francisco seafood institution",
+        "Swan Oyster Depot or Tadich Grill — timeless San Francisco culinary landmarks"
+      ],
+      "stay_marina": "Oyster Point Marina (South San Francisco — easy 10-minute access to SFO airport) or Safe Harbor Emeryville / Pier 39; Fairmont San Francisco or 1 Hotel San Francisco for guests.",
+      "tip": "San Francisco International Airport (SFO) is minutes from Oyster Point Marina. Time your Golden Gate exit carefully with the ebb/flood tide — avoid strong afternoon ebb currents opposing a big NW Pacific swell on the Potato Patch shoal.",
+      "links": [
+        {
+          "label": "San Francisco Travel",
+          "url": "https://www.sftravel.com/"
+        },
+        {
+          "label": "Oyster Point Marina",
+          "url": "https://www.smharbor.com/"
+        }
+      ]
+    },
+    "S42": {
+      "stop_id": "S42",
+      "stop_name": "Seattle - Elliott Bay Marina",
+      "country": "USA (Washington)",
+      "stop_type": "marina",
+      "lat": 47.63,
+      "lon": -122.4,
+      "months": [
+        20,
+        21,
+        24
+      ],
+      "highlights": [
+        "Cruising Puget Sound with panoramic views of Mount Rainier, the Olympic Mountains, and Seattle's skyline",
+        "Exploring Pike Place Market, the Seattle Waterfront, Chihuly Garden and Glass, and the Space Needle",
+        "Taking the tender or a short cruise through the Ballard Locks into Lake Union and the Center for Wooden Boats",
+        "Final Alaska expedition provisioning, cold-weather gear outfitting, and marine systems check before heading north"
+      ],
+      "eat_drink": [
+        "Ray's Boathouse (Shilshole Bay) — iconic Pacific Northwest waterfront dining for wild Alaska salmon, Dungeness crab, and Olympic Mountain sunsets",
+        "The Walrus and the Carpenter (Ballard) — acclaimed Puget Sound oyster bar",
+        "Maggie Bluffs Marina Grill (Elliott Bay Marina) — casual dockside seafood and patio views right above the slips"
+      ],
+      "stay_marina": "Elliott Bay Marina (Magnolia, Seattle) — premier deep-water superyacht marina with fuel, dining, and quick access to downtown and SEA-TAC airport; Four Seasons Hotel Seattle or The Edgewater for guests.",
+      "tip": "Month 20 (June 2028) is your Alaska prep month — stock up on specialty marine spares, charts, foul-weather gear, and provisions here before heading into the San Juan Islands and BC Inside Passage.",
+      "links": [
+        {
+          "label": "Elliott Bay Marina",
+          "url": "https://www.elliottbaymarina.net/"
+        },
+        {
+          "label": "Visit Seattle",
+          "url": "https://visitseattle.org/"
+        }
+      ]
+    },
+    "S43": {
+      "stop_id": "S43",
+      "stop_name": "San Juan Island - Roche Harbor",
+      "country": "USA (Washington)",
+      "stop_type": "marina",
+      "lat": 48.61,
+      "lon": -123.16,
+      "months": [
+        20,
+        21
+      ],
+      "highlights": [
+        "Experiencing Roche Harbor's famous nightly Colors Ceremony — bugle, cannon salute, and flag-lowering tradition at sunset",
+        "Walking the San Juan Islands Sculpture Park (20 acres of outdoor art) and historic 1886 lime kiln ruins",
+        "Cruising nearby Stuart Island, Jones Island, and Sucia Island Marine State Park for serene pine-fringed coves",
+        "Kayaking Garrison Bay and visiting English Camp (San Juan Island National Historical Park)"
+      ],
+      "eat_drink": [
+        "McMillin's Dining Room (Hotel de Haro) — classic white-tablecloth Pacific Northwest steak and seafood overlooking the marina",
+        "Madrona Bar & Grill — lively waterfront deck right on the harbor for oysters, fish & chips, and cocktails",
+        "Lime Kiln Café — beloved morning stop for fresh-made mini donuts right by the docks"
+      ],
+      "stay_marina": "Roche Harbor Resort & Marina — one of the Pacific Northwest's most iconic yachting destinations with superyacht slips, fuel, customs dock, and historic Hotel de Haro cottages for guests.",
+      "tip": "Book summer slips months in advance — Roche Harbor fills up fast in June and July. On-site US CBP customs dock makes it a seamless clearance point when returning south from British Columbia.",
+      "links": [
+        {
+          "label": "Roche Harbor Resort & Marina",
+          "url": "https://www.rocheharbor.com/"
+        },
+        {
+          "label": "Visit the San Juans",
+          "url": "https://www.visitsanjuans.com/"
+        }
+      ]
+    },
+    "S44": {
+      "stop_id": "S44",
+      "stop_name": "San Juan Island - Friday Harbor",
+      "country": "USA (Washington)",
+      "stop_type": "marina",
+      "lat": 48.53,
+      "lon": -123.02,
+      "months": [
+        20,
+        21
+      ],
+      "highlights": [
+        "Whale watching from Lime Kiln Point State Park ('Whale Watch Park') — one of the best land-based spots in the world to see orcas, humpbacks, and minke whales",
+        "Exploring The Whale Museum in downtown Friday Harbor to learn about Salish Sea marine ecosystems and Southern Resident orcas",
+        "Touring Pelindaba Lavender Farm, Cattle Point Lighthouse, and American Camp's prairie bluffs",
+        "Browsing Friday Harbor's walkable galleries, bookstores, and harborfront cafés"
+      ],
+      "eat_drink": [
+        "Duck Soup — acclaimed farm-to-table Pacific Northwest fine dining tucked in a wooded island setting",
+        "Cask and Schooner Public House — cozy downtown pub serving local oysters, halibut, and craft brews",
+        "Downriggers — waterfront patio right above the ferry landing for Pacific Northwest seafood and harbor views"
+      ],
+      "stay_marina": "Port of Friday Harbor Marina — full-service municipal marina with guest slips, fuel, groceries within walking distance, and Kenmore Air seaplane dock for fast guest flights from Seattle; Friday Harbor House for guests.",
+      "tip": "Kenmore Air floatplanes fly directly from Seattle's Lake Union into Friday Harbor marina — an unforgettable way for friends to join the San Juan / BC leg. Respect Be Whale Wise buffer distances around all whales.",
+      "links": [
+        {
+          "label": "Port of Friday Harbor",
+          "url": "https://www.portfridayharbor.org/"
+        },
+        {
+          "label": "The Whale Museum",
+          "url": "https://whalemuseum.org/"
+        },
+        {
+          "label": "Visit the San Juans",
+          "url": "https://www.visitsanjuans.com/"
+        }
+      ]
+    },
+    "S45": {
+      "stop_id": "S45",
+      "stop_name": "Sidney BC - Port Sidney Marina",
+      "country": "Canada (British Columbia)",
+      "stop_type": "marina / customs",
+      "lat": 48.65,
+      "lon": -123.39,
+      "months": [
+        21,
+        24
+      ],
+      "highlights": [
+        "Visiting the world-famous Butchart Gardens (15 minutes away) — 55 acres of sunken, Japanese, and rose gardens",
+        "Exploring the Shaw Centre for the Salish Sea aquarium right on the Sidney waterfront",
+        "Strolling Beacon Avenue's independent bookstores ('Booktown of Canada') and taking a short day trip into historic Victoria's Inner Harbour",
+        "Easy tender access to Sidney Spit (Gulf Islands National Park Reserve) for sandy beaches and wildlife"
+      ],
+      "eat_drink": [
+        "Riva Sidney — upscale waterfront bistro overlooking Port Sidney Marina for fresh BC seafood and wood-fired dishes",
+        "Fish on Fifth — beloved local spot for crispy halibut and chips",
+        "Beacon Brewing — welcoming craft taproom right in downtown Sidney"
+      ],
+      "stay_marina": "Port Sidney Marina — premier Vancouver Island superyacht marina with full concrete slips, fuel, and customs dock; Sidney Pier Hotel & Spa right at the waterfront for guests.",
+      "tip": "Top Canadian port of entry from the San Juan Islands — report directly to CBSA by telephone from the customs dock upon arrival. Victoria International Airport (YYJ) is just 10 minutes away.",
+      "links": [
+        {
+          "label": "Port Sidney Marina",
+          "url": "https://www.portsidney.com/"
+        },
+        {
+          "label": "Explore Sidney BC",
+          "url": "https://exploresidney.ca/"
+        },
+        {
+          "label": "The Butchart Gardens",
+          "url": "https://butchartgardens.com/"
+        }
+      ]
+    },
+    "S46": {
+      "stop_id": "S46",
+      "stop_name": "Cowichan Bay",
+      "country": "Canada (British Columbia)",
+      "stop_type": "harbor",
+      "lat": 48.74,
+      "lon": -123.62,
+      "months": [
+        21
+      ],
+      "highlights": [
+        "Strolling Canada's first Cittaslow ('Slow Food') seaside village, built on historic pilings over the bay with artisan bakeries and wooden boatshops",
+        "Visiting the Cowichan Bay Maritime Centre to see historic West Coast fishing vessels and active wooden-boat building",
+        "Wine tasting and farm-to-table touring through the lush Cowichan Valley ('Warm Land') vineyards and cideries",
+        "Kayaking the Cowichan Estuary for bald eagles, great blue herons, and harbor seals"
+      ],
+      "eat_drink": [
+        "True Grain Bread — legendary organic heritage-grain bakery right on the waterfront street (don't miss the croissants and sourdough)",
+        "The Masthead Restaurant — refined waterfront steak and seafood overlooking the harbor",
+        "Hilary's Cheese & Udder Guys Ice Cream — beloved local artisan cheese shop and handmade ice cream parlour"
+      ],
+      "stay_marina": "Cowichan Bay Fisherman's Wharf / Oceanfront Suites Marina (check slip length for 80 ft or anchor in the sheltered bay); Oceanfront Suites at Cowichan Bay for guests.",
+      "tip": "Wonderful culinary and scenic stop in the Gulf Islands before pushing north through Dodd Narrows or Active Pass toward Desolation Sound and Johnstone Strait.",
+      "links": [
+        {
+          "label": "Tourism Cowichan",
+          "url": "https://www.tourismcowichan.com/"
+        },
+        {
+          "label": "Cowichan Bay Maritime Centre",
+          "url": "https://www.classicboats.org/"
+        }
+      ]
+    },
+    "S47": {
+      "stop_id": "S47",
+      "stop_name": "Port McNeill",
+      "country": "Canada (British Columbia)",
+      "stop_type": "marina",
+      "lat": 50.59,
+      "lon": -127.09,
+      "months": [
+        21,
+        24
+      ],
+      "highlights": [
+        "Gateway to the Broughton Archipelago — a labyrinth of uninhabited emerald islands, misty fjords, and First Nations pictographs",
+        "Spotting northern resident orcas and humpback whales in Johnstone Strait and Blackfish Sound near Robson Bight",
+        "Day trip to historic Alert Bay (Cormorant Island) to visit the renowned U'mista Cultural Centre and the world's tallest carved totem pole",
+        "Watching grizzly bears feeding in nearby Knight Inlet (via guided floatplane or boat tour)"
+      ],
+      "eat_drink": [
+        "Northern Lights Restaurant or Devil's Bath Brewing Co. (Port McNeill) — hearty local comfort food and craft beer after a day on Johnstone Strait",
+        "Pier Side Landing (Telegraph Cove, short hop south) — historic boardwalk waterfront dining"
+      ],
+      "stay_marina": "Port McNeill Harbour — key northern Vancouver Island fuel, provisioning, and weather-staging stop before rounding Cape Caution into Queen Charlotte Sound; Black Bear Resort for guests.",
+      "tip": "CRITICAL PASSAGE NOTE: Port McNeill / Port Hardy is the staging point for crossing Cape Caution — an exposed Pacific headland where swells and tidal currents meet. Wait for a calm morning weather window and time Seymour Narrows strictly for slack water on the way up!",
+      "links": [
+        {
+          "label": "Town of Port McNeill",
+          "url": "https://portmcneill.ca/"
+        },
+        {
+          "label": "U'mista Cultural Centre (Alert Bay)",
+          "url": "https://www.umista.ca/"
+        }
+      ]
+    },
+    "S48": {
+      "stop_id": "S48",
+      "stop_name": "Prince Rupert - Rowing & Yacht Club",
+      "country": "Canada (British Columbia)",
+      "stop_type": "marina",
+      "lat": 54.32,
+      "lon": -130.32,
+      "months": [
+        21,
+        24
+      ],
+      "highlights": [
+        "Exploring the Museum of Northern British Columbia (housed in a monumental cedar longhouse) for Tsimshian First Nations art and history",
+        "Visiting the North Pacific Cannery National Historic Site — the oldest intact salmon cannery on the West Coast",
+        "Guided excursion to the Khutzeymateen Grizzly Bear Sanctuary, Canada's only protected grizzly bear sanctuary (accessible only by boat or floatplane)",
+        "Walking the revitalized Cow Bay waterfront's boutiques, cafés, and harbor views"
+      ],
+      "eat_drink": [
+        "Fukushima / Fukasaku (Cow Bay) — acclaimed sustainable West Coast sushi restaurant using hyper-local BC seafood",
+        "Wheelhouse Brewing Company (Cow Bay) — lively local craft brewery celebrating maritime heritage",
+        "Dolly's Fish Market — casual harborfront spot for fresh halibut and chips"
+      ],
+      "stay_marina": "Prince Rupert Rowing & Yacht Club or Cow Bay Marina — essential northern BC fuel, customs clearance, and provisioning hub just south of the Alaska border; Crest Hotel for guests.",
+      "tip": "Final Canadian port before crossing Dixon Entrance (~45 nm) into Ketchikan, Alaska — clear out of Canada here (and clear back in via CBSA on the Month 24 southbound return). Watch Dixon Entrance weather carefully.",
+      "links": [
+        {
+          "label": "Visit Prince Rupert",
+          "url": "https://visitprincerupert.com/"
+        },
+        {
+          "label": "Prince Rupert Rowing & Yacht Club",
+          "url": "https://www.prryc.com/"
+        },
+        {
+          "label": "North Pacific Cannery",
+          "url": "https://northpacificcannery.ca/"
+        }
+      ]
+    },
+    "S49": {
+      "stop_id": "S49",
+      "stop_name": "Ketchikan - Bar Harbor / transient",
+      "country": "USA (Alaska)",
+      "stop_type": "marina",
+      "lat": 55.34,
+      "lon": -131.68,
+      "months": [
+        21,
+        23
+      ],
+      "highlights": [
+        "Strolling historic Creek Street's colorful wooden boardwalks over Ketchikan Creek — watch thousands of pink and silver salmon surging upstream in July–September",
+        "Cruising into Misty Fjords National Monument (40 nm east) — sheer 3,000-foot glacier-carved granite walls, waterfalls, and sea stacks",
+        "Viewing the world's largest collection of standing totem poles at Totem Bight State Historical Park, Saxman Native Village, and the Totem Heritage Center",
+        "Floatplane flightseeing or bear-watching excursions to Traitors Cove or Neets Bay"
+      ],
+      "eat_drink": [
+        "Annabelle's Famous Keg and Chowder House — historic 1920s waterfront dining room for Dungeness crab, halibut, and clam chowder",
+        "Alaska Fish House — right on the docks for fresh smoked salmon chowder and crispy halibut & chips",
+        "Bar Harbor Restaurant — local favorite near the marina for steaks, seafood, and cocktails"
+      ],
+      "stay_marina": "Ketchikan Port & Harbors (Bar Harbor / Thomas Basin transient moorage) — full Alaska provisioning, marine parts, and US CBP customs clearance; Cape Fox Lodge for fly-in guests.",
+      "tip": "First US port of entry into Alaska from Prince Rupert — clear US CBP upon arrival. Ketchikan International Airport (KTN) has daily Alaska Airlines flights from Seattle, making it an easy crew/guest swap point.",
+      "links": [
+        {
+          "label": "Visit Ketchikan",
+          "url": "https://www.visit-ketchikan.com/"
+        },
+        {
+          "label": "City of Ketchikan Port & Harbors",
+          "url": "https://www.ketchikan.gov/"
+        }
+      ]
+    },
+    "S50": {
+      "stop_id": "S50",
+      "stop_name": "Juneau - Bar Harbor / Statter Harbor",
+      "country": "USA (Alaska)",
+      "stop_type": "service hub / harbor",
+      "lat": 58.34,
+      "lon": -134.62,
+      "months": [
+        22,
+        23
+      ],
+      "highlights": [
+        "Cruising into Tracy Arm-Fords Terror Wilderness (45 nm south) — drifting past towering electric-blue icebergs and harbor seals to Sawyer Glacier",
+        "Visiting Mendenhall Glacier and hiking the Nugget Falls trail right outside town",
+        "Watching bubble-net feeding humpback whales in Stephens Passage and Auke Bay (peak August–September)",
+        "Riding the Goldbelt Tram up Mount Roberts for alpine trails and panoramic views of Gastineau Channel, plus staging for Glacier Bay National Park"
+      ],
+      "eat_drink": [
+        "Tracy's King Crab Shack — famous waterfront institution for giant Alaskan king crab legs and crab bisque",
+        "In Bocca al Lupo (downtown) — James Beard-recognized artisanal wood-fired pizza and Alaskan-Italian plates",
+        "Red Dog Saloon — historic sawdust-floor gold-rush saloon with live ragtime piano"
+      ],
+      "stay_marina": "Statter Harbor (Auke Bay — closest to whales and Glacier Bay) or Juneau Docks & Harbors transient facilities (Harris / Aurora / Douglas); Baranof Downtown or Four Points for guests.",
+      "tip": "Juneau International Airport (JNU) is Southeast Alaska's main air hub — ideal for guests flying in for the Month 22–23 Alaska peak. If visiting Glacier Bay National Park (T09), apply for the NPS private-vessel permit lottery during the winter/spring windows!",
+      "links": [
+        {
+          "label": "Travel Juneau",
+          "url": "https://www.traveljuneau.com/"
+        },
+        {
+          "label": "City & Borough of Juneau Docks & Harbors",
+          "url": "https://juneau.org/harbors"
+        }
+      ]
+    },
+    "S51": {
+      "stop_id": "S51",
+      "stop_name": "Petersburg Municipal Marina",
+      "country": "USA (Alaska)",
+      "stop_type": "marina",
+      "lat": 56.81,
+      "lon": -132.96,
+      "months": [
+        22,
+        23
+      ],
+      "highlights": [
+        "Cruising to LeConte Glacier — the southernmost active tidewater glacier in North America — watching thunderous ice calving and seals on ice floes",
+        "Strolling 'Little Norway's' authentic working fishing harbor, Norwegian rosemaling murals, and the Sons of Norway Hall",
+        "Exploring the boardwalks of Blind Slough and watching humpback whales bubble-net feeding in Frederick Sound right outside town",
+        "Navigating the dramatic, narrow, buoy-lined Wrangell Narrows ('Christmas Tree Lane')"
+      ],
+      "eat_drink": [
+        "Salty Pantry (downtown) — beloved local bakery and café for sourdough sandwiches, pastries, and espresso",
+        "Inga's Galley or El Zarape — hearty small-town Alaskan dining steps from the harbor",
+        "Kito's Kave — authentic, storied local fishermen's watering hole"
+      ],
+      "stay_marina": "Petersburg Municipal Harbors (North, Middle, or South Harbor transient floats) — friendly, authentic working port with fuel, marine supplies, and great shelter; Scandia House for guests.",
+      "tip": "No cruise ships call here, giving Petersburg an unspoiled Alaskan charm. Time the 22-mile Wrangell Narrows transit carefully with the tide and stay strictly between the 60+ navigation markers.",
+      "links": [
+        {
+          "label": "Visit Petersburg Alaska",
+          "url": "https://www.petersburg.org/"
+        },
+        {
+          "label": "Petersburg Borough Harbors",
+          "url": "https://www.petersburgak.gov/"
+        }
+      ]
+    },
+    "S52": {
+      "stop_id": "S52",
+      "stop_name": "Sitka Harbor System",
+      "country": "USA (Alaska)",
+      "stop_type": "harbor",
+      "lat": 57.05,
+      "lon": -135.34,
+      "months": [
+        22
+      ],
+      "highlights": [
+        "Cruising Sitka Sound beneath the snow-capped volcanic cone of Mount Edgecumbe (Alaska's 'Mount Fuji')",
+        "Walking the rainforest totem trails of Sitka National Historical Park and visiting the Alaska Raptor Center (rehabilitating bald eagles and owls)",
+        "Exploring Fortress of the Bear (rescued brown bears) and Sitka's unique Tlingit and Russian-American heritage (St. Michael's Cathedral)",
+        "Soaking in the natural geothermal pools at Goddard Hot Springs (boat-only access 16 miles south of Sitka)"
+      ],
+      "eat_drink": [
+        "Ludvig's Bistro — acclaimed Mediterranean-Alaskan seafood bistro known for its seafood chowder and paella (reserve ahead)",
+        "Beak Restaurant — celebrated local spot featuring sustainable wild Alaskan fish, seasonal produce, and warm hospitality",
+        "Harbor Mountain Brewing Company — craft Alaskan beers with scenic views"
+      ],
+      "stay_marina": "Sitka Harbor System (Eliason Harbor, Sealing Cove, or ANB Harbor transient floats) — sheltered, well-run outer-coast port with full services; Aspen Suites or Sitka Hotel for guests.",
+      "tip": "Accessible from the Inside Passage via Sergius Narrows (time for slack water!) or Peril Strait. Sitka Rocky Gutierrez Airport (SIT) has daily flights from Seattle and Juneau.",
+      "links": [
+        {
+          "label": "Visit Sitka",
+          "url": "https://visitsitka.org/"
+        },
+        {
+          "label": "NPS — Sitka National Historical Park",
+          "url": "https://www.nps.gov/sitk/index.htm"
+        },
+        {
+          "label": "Alaska Raptor Center",
+          "url": "https://alaskaraptor.org/"
+        }
+      ]
+    },
+    "S53": {
+      "stop_id": "S53",
+      "stop_name": "Wrangell",
+      "country": "USA (Alaska)",
+      "stop_type": "harbor",
+      "lat": 56.47,
+      "lon": -132.38,
+      "months": [
+        23
+      ],
+      "highlights": [
+        "Permitted bear-viewing at Anan Wildlife Observatory (30 miles south by boat/floatplane) — one of the few places on Earth to see both black and brown bears fishing for pink salmon side by side",
+        "Jet-boat excursion up the wild, braided Stikine River through the Stikine-LeConte Wilderness to Shakes Glacier",
+        "Exploring Chief Shakes Tribal House on Shakes Island and Petroglyph Beach State Historic Park's ancient rock carvings",
+        "Quiet, authentic Southeast Alaska town with zero megaship crowds and rich Tlingit heritage"
+      ],
+      "eat_drink": [
+        "Stikine Inn Restaurant — waterfront dining overlooking the harbor for wild Alaskan halibut, salmon, and steaks",
+        "Zak's Café — friendly local diner for hearty breakfasts, burgers, and homemade pie",
+        "Rayme's Bar — classic historic Alaskan tavern"
+      ],
+      "stay_marina": "Wrangell Port & Harbors (Heritage Harbor / Shoemaker Bay transient moorage) — deep, modern slips and haul-out travelift; Stikine Inn for guests.",
+      "tip": "Anan Wildlife Observatory requires US Forest Service permits during peak bear season (July 5–Aug 25), while September shoulder season offers quieter bear viewing without permits and crisp autumn colors.",
+      "links": [
+        {
+          "label": "Travel Wrangell",
+          "url": "https://travelwrangell.com/"
+        },
+        {
+          "label": "City & Borough of Wrangell Ports & Harbors",
+          "url": "https://www.wrangell.com/"
+        }
+      ]
+    }
+  },
+  "side_trips": [
+    {
+      "id": "T00",
+      "name": "Nassau — Shark & Sea Turtle Research Expedition (Central Bahamas)",
+      "category": "underway opportunity (on main route)",
+      "near_route_stop_ids": [
+        "S02"
+      ],
+      "lat": 25.08,
+      "lon": -77.32,
+      "estimated_window": "Nov 2026 – Jan 2027 (Months 1–3 of the voyage)",
+      "straight_line_nm": "on the main route (FLL -> Nassau ~163 nm)",
+      "activity": "Scientist-led acoustic telemetry support: installing ~25 underwater acoustic receivers to track shark and sea turtle movements across the Central Bahamas",
+      "permits": "Bahamas research permits are the responsibility of the participating science team",
+      "lead_time": "Coordinate early; vessel-support windows book ahead",
+      "status": "optional / unconfirmed",
+      "link": {
+        "label": "Bahamas National Trust — Marine Parks",
+        "url": "https://bnt.bs/"
+      },
+      "photo": null
+    },
+    {
+      "id": "T01",
+      "name": "Silver Bank (Dominican Republic humpback sanctuary)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S08",
+        "S09"
+      ],
+      "lat": 20.45,
+      "lon": -69.75,
+      "estimated_window": "Humpback season ~mid-Jan to early-Apr; DR 2027 whale-watching vessel authorization intake (Oct 16 - Nov 13, 2026) is CLOSED",
+      "straight_line_nm": "Puerto Plata -> Silver Bank ~67 nm; Silver Bank -> Samana ~79 nm; Providenciales -> Silver Bank ~162 nm",
+      "activity": "Humpback whale encounters; snorkel only (scuba and drones banned on the bank)",
+      "permits": "No vessel may enter without a Ministry of Environment permit; vessels over 30 ft must stay moored in the designated area and may not approach whales",
+      "lead_time": "Authorization intake for 2027 has closed; 2028 intake dates not published",
+      "status": "optional / unlikely for an 80 ft yacht",
+      "link": {
+        "label": "Go Dominican Republic — Whale Watching",
+        "url": "https://www.godominicanrepublic.com/"
+      },
+      "photo": null
+    },
+    {
+      "id": "T02",
+      "name": "Dominica (sperm whales)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S17",
+        "S18"
+      ],
+      "lat": 15.3,
+      "lon": -61.4,
+      "estimated_window": "Sperm whales present year-round (May 2027 leg, months 7)",
+      "straight_line_nm": "Martinique -> Dominica ~59 nm; Dominica -> Guadeloupe ~56 nm; detour off the island-hopping line is small",
+      "activity": "Observing resident sperm-whale families; possible photo-ID/citizen science with an authorized local operator or researcher",
+      "permits": "Research needs a permit under the 2025 Sperm Whale Reserve Act; swimming/observing rules apply",
+      "lead_time": "Not verified",
+      "status": "optional",
+      "link": {
+        "label": "Discover Dominica — Whale Watching",
+        "url": "https://discoverdominica.com/"
+      },
+      "photo": {
+        "filename": "st-dominica-sperm-whale.webp",
+        "bytes": 24630,
+        "width": 800,
+        "height": 450,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Mother_and_baby_sperm_whale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Sperm whale (Physeter macrocephalus) in deep pelagic waters",
+        "credit": "Gabriel Barathieu (CC BY-SA 2.0)",
+        "license": "CC BY-SA 2.0",
+        "month_no": null,
+        "stop_id": "T02"
+      }
+    },
+    {
+      "id": "T03",
+      "name": "Golfo Dulce (southern Costa Rica)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S31"
+      ],
+      "lat": 8.55,
+      "lon": -83.17,
+      "estimated_window": "North Pacific humpbacks ~Dec-Mar; Jan-Feb 2028 on the plan",
+      "straight_line_nm": "Quepos (Marina Pez Vela) -> Golfo Dulce entrance ~79 nm one way",
+      "activity": "Humpback photo-ID (Happywhale); coastal/mangrove and dolphin observations; possible link with Osa Conservation's marine lab",
+      "permits": "Costa Rica research permit (SINAC; CONAGEBIO/INCOPESCA as applicable) >=3 months ahead for research; observation rules apply",
+      "lead_time": ">=3 months before research (U.S. State Dept guidance)",
+      "status": "optional",
+      "link": {
+        "label": "Osa Conservation — Marine Program",
+        "url": "https://osaconservation.org/"
+      },
+      "photo": null
+    },
+    {
+      "id": "T04",
+      "name": "Cocos Island (Costa Rica)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S30",
+        "S31"
+      ],
+      "lat": 5.53,
+      "lon": -87.06,
+      "estimated_window": "Jan-Feb 2028 (Pacific dry season) on the plan",
+      "straight_line_nm": "Pacific Panama -> Cocos ~492 nm; Quepos -> Cocos ~291 nm; Cocos -> Galapagos ~424 nm",
+      "activity": "Pelagic biodiversity (sharks, rays), island ecology; scientist-led work would need research permits",
+      "permits": "Research vessels need prior ACMIC authorization and a scientific-research permit (requests >=15 working days ahead)",
+      "lead_time": ">=15 working days for park authorization; Costa Rica research permits >=3 months",
+      "status": "optional",
+      "link": {
+        "label": "UNESCO — Cocos Island National Park",
+        "url": "https://whc.unesco.org/en/list/820/"
+      },
+      "photo": {
+        "filename": "st-cocos-island.webp",
+        "bytes": 64480,
+        "width": 800,
+        "height": 450,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Isla_del_Coco_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Cocos Island (Isla del Coco), Costa Rica",
+        "credit": "Ministerio de Ambiente y Energía del Gobierno de Costa Rica (Public domain)",
+        "license": "Public domain",
+        "month_no": null,
+        "stop_id": "T04"
+      }
+    },
+    {
+      "id": "T05",
+      "name": "Malpelo Island (Colombia)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S30"
+      ],
+      "lat": 4.0,
+      "lon": -81.6,
+      "estimated_window": "Dec 2027 - Jan 2028 (Pacific Panama leg)",
+      "straight_line_nm": "Pacific Panama -> Malpelo ~320 nm one way",
+      "activity": "Advanced diving with hammerheads and pelagics (liveaboard dive operators normally)",
+      "permits": "Advance permit from Parques Nacionales Naturales de Colombia; advanced divers only; usually via authorized operators",
+      "lead_time": "Not verified",
+      "status": "optional",
+      "link": {
+        "label": "UNESCO — Malpelo Fauna and Flora Sanctuary",
+        "url": "https://whc.unesco.org/en/list/1216/"
+      },
+      "photo": null
+    },
+    {
+      "id": "T06",
+      "name": "Galapagos (Ecuador)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S30"
+      ],
+      "lat": -0.75,
+      "lon": -90.31,
+      "estimated_window": "Jan-Mar 2028",
+      "straight_line_nm": "Pacific Panama -> Galapagos ~868 nm; Cocos -> Galapagos ~424 nm",
+      "activity": "Iconic wildlife; research only through Ecuadorian institutions with permits",
+      "permits": "Autografo (entry authorization) via a registered agent >=60 days ahead; park entry fee; naturalist guide required; research permits >=6 months",
+      "lead_time": ">=60 days (entry); >=6 months (research)",
+      "status": "optional",
+      "link": {
+        "label": "Galápagos National Park Directorate",
+        "url": "https://www.galapagos.gob.ec/en/"
+      },
+      "photo": {
+        "filename": "st-galapagos-islands.webp",
+        "bytes": 61606,
+        "width": 800,
+        "height": 600,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Bartoleme_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Bartolomé Island, Galápagos Islands, Ecuador",
+        "credit": "Pete from USA (CC BY-SA 2.0)",
+        "license": "CC BY-SA 2.0",
+        "month_no": null,
+        "stop_id": "T06"
+      }
+    },
+    {
+      "id": "T07",
+      "name": "Revillagigedo / Socorro Island (Mexico)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S36"
+      ],
+      "lat": 18.79,
+      "lon": -110.97,
+      "estimated_window": "Apr 2028 (Baja leg); manta/shark diving season varies",
+      "straight_line_nm": "Cabo San Lucas -> Socorro ~253 nm one way",
+      "activity": "Diving with giant mantas, sharks; pelagic observations",
+      "permits": "CONANP 'Doy Aviso de mi visita' notice, park bracelet fees, dive certifications, DAN-type dive insurance; usually via authorized liveaboards",
+      "lead_time": "Not verified",
+      "status": "optional",
+      "link": {
+        "label": "UNESCO — Archipiélago de Revillagigedo",
+        "url": "https://whc.unesco.org/en/list/1510/"
+      },
+      "photo": null
+    },
+    {
+      "id": "T08",
+      "name": "Guadalupe Island (Mexico) - great white sharks",
+      "category": "side trip (not recommended)",
+      "near_route_stop_ids": [
+        "S38"
+      ],
+      "lat": 29.05,
+      "lon": -118.28,
+      "estimated_window": "White-shark season ~Jul-Nov (after the May 2028 California leg)",
+      "straight_line_nm": "San Diego -> Guadalupe ~227 nm",
+      "activity": "White-shark cage diving (commercial operators)",
+      "permits": "Tourist visits prohibited; only authorized personnel or permitted researchers",
+      "lead_time": "n/a",
+      "status": "not recommended",
+      "link": {
+        "label": "CONANP — Reserva de la Biosfera Isla Guadalupe",
+        "url": "https://www.gob.mx/conanp"
+      },
+      "photo": null
+    },
+    {
+      "id": "T09",
+      "name": "Glacier Bay National Park (Alaska)",
+      "category": "side trip",
+      "near_route_stop_ids": [
+        "S50"
+      ],
+      "lat": 58.45,
+      "lon": -135.9,
+      "estimated_window": "Private-vessel permit season Jun 1 - Aug 31; Aug 2028 on the plan",
+      "straight_line_nm": "Juneau -> Bartlett Cove ~40 nm one way",
+      "activity": "Tidewater glaciers, seabirds, marine mammals; citizen-science observations",
+      "permits": "NPS private-vessel permit required Jun 1 - Aug 31 (daily quota 25). 2027 lottery windows: Jan 1-31 and Mar 1-15, 2027; 2028 windows not yet published",
+      "lead_time": "Lottery entry in the published windows",
+      "status": "optional",
+      "link": {
+        "label": "NPS — Glacier Bay National Park Boating",
+        "url": "https://www.nps.gov/glba/planyourvisit/boating.htm"
+      },
+      "photo": {
+        "filename": "st-glacier-bay-alaska.webp",
+        "bytes": 61448,
+        "width": 800,
+        "height": 440,
+        "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Glaciar_Margerie%2C_Parque_Nacional_Bah%C3%ADa_del_Glaciar%2C_Alaska%2C_Estados_Unidos%2C_2017-08-19%2C_DD_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "Margerie Glacier in Glacier Bay National Park, Alaska",
+        "credit": "Diego Delso (CC BY-SA 4.0)",
+        "license": "CC BY-SA 4.0",
+        "month_no": null,
+        "stop_id": "T09"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "filename": "m01-bahamas-nassau.webp",
+      "bytes": 77914,
+      "width": 800,
+      "height": 450,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Nassau_Harbor_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Nassau Harbour and Paradise Island, Bahamas",
+      "credit": "Larry D. Moore (CC BY 4.0)",
+      "license": "CC BY 4.0",
+      "month_no": 1,
+      "stop_id": "S02"
+    },
+    {
+      "filename": "m02-exumas-staniel-cay.webp",
+      "bytes": 90486,
+      "width": 800,
+      "height": 523,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Bahamas_1989_%28535%29_Little_Exuma_Williamstown_%2824569757813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Turquoise waters of the Exuma Cays, Bahamas",
+      "credit": "Rüdiger Stehn from Kiel, Deutschland (CC BY-SA 2.0)",
+      "license": "CC BY-SA 2.0",
+      "month_no": 2,
+      "stop_id": "S04"
+    },
+    {
+      "filename": "m03-turks-caicos-grace-bay.webp",
+      "bytes": 49820,
+      "width": 800,
+      "height": 470,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Sunset_in_Grace_Bay%2C_Turks_and_Caicos_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Grace Bay on Providenciales, Turks & Caicos",
+      "credit": "Jason Boldero (CC BY 2.0)",
+      "license": "CC BY 2.0",
+      "month_no": 3,
+      "stop_id": "S07"
+    },
+    {
+      "filename": "m04-samana-bay-dr.webp",
+      "bytes": 80930,
+      "width": 800,
+      "height": 533,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Samana-Laslovarga_%2896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Samaná Bay coastline, Dominican Republic",
+      "credit": "Laslovarga (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 4,
+      "stop_id": "S09"
+    },
+    {
+      "filename": "m05-old-san-juan.webp",
+      "bytes": 100236,
+      "width": 800,
+      "height": 450,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Castillo_San_Felipe_del_Morro_aerial%2C_May_2024_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Castillo San Felipe del Morro, Old San Juan, Puerto Rico",
+      "credit": "Nils Huenerfuerst (CC BY 4.0)",
+      "license": "CC BY 4.0",
+      "month_no": 5,
+      "stop_id": "S10"
+    },
+    {
+      "filename": "m06-st-barths-gustavia.webp",
+      "bytes": 98758,
+      "width": 800,
+      "height": 600,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Gustavia_Harbor%2C_Saint-Barth%C3%A9lemy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Port de Gustavia, St. Barths",
+      "credit": "Originally uploaded at en.wikipedia by en:User:Evaneggers as en:Image:Stb.jpg (CC BY-SA 3.0)",
+      "license": "CC BY-SA 3.0",
+      "month_no": 6,
+      "stop_id": "S15"
+    },
+    {
+      "filename": "m07-st-lucia-pitons.webp",
+      "bytes": 119044,
+      "width": 800,
+      "height": 657,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/PetitPiton.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "The Pitons rising above the coast of St. Lucia",
+      "credit": "Jayen466 (Public domain)",
+      "license": "Public domain",
+      "month_no": 7,
+      "stop_id": "S19"
+    },
+    {
+      "filename": "m08-tobago-cays.webp",
+      "bytes": 78790,
+      "width": 800,
+      "height": 600,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Tobago_Cays_%2850002453711%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Tobago Cays Marine Park, St. Vincent & the Grenadines",
+      "credit": "David Stanley from Nanaimo, Canada (CC BY 2.0)",
+      "license": "CC BY 2.0",
+      "month_no": 8,
+      "stop_id": "S21"
+    },
+    {
+      "filename": "m09-grenada-st-georges.webp",
+      "bytes": 114660,
+      "width": 800,
+      "height": 600,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/St_Georges_Grenada_Fort_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "St. George's Carenage harbor, Grenada",
+      "credit": "cwi.aida (CC BY-SA 3.0)",
+      "license": "CC BY-SA 3.0",
+      "month_no": 9,
+      "stop_id": "S22"
+    },
+    {
+      "filename": "m10-trinidad-chaguaramas.webp",
+      "bytes": 69966,
+      "width": 800,
+      "height": 450,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Maracas_Bay_-_Trinidad%2C_West_Indies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "North coast of Trinidad",
+      "credit": "Kalamazadkhan (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 10,
+      "stop_id": "S24"
+    },
+    {
+      "filename": "m11-curacao-willemstad.webp",
+      "bytes": 94240,
+      "width": 800,
+      "height": 450,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Handelskade_Willemstad_-_Curacao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Handelskade waterfront in Willemstad, Curaçao",
+      "credit": "Fraganda (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 11,
+      "stop_id": "S26"
+    },
+    {
+      "filename": "m12-cartagena-colombia.webp",
+      "bytes": 46766,
+      "width": 800,
+      "height": 531,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Sunset-cartagena-tower-dewired.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Historic walled city of Cartagena, Colombia",
+      "credit": "Igvir Ramirez (CC BY-SA 2.0)",
+      "license": "CC BY-SA 2.0",
+      "month_no": 12,
+      "stop_id": "S28"
+    },
+    {
+      "filename": "m13-san-blas-panama-caribbean.webp",
+      "bytes": 26950,
+      "width": 800,
+      "height": 351,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/San_Blas_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "San Blas Islands on Panama's Caribbean coast",
+      "credit": "User:Stan Shebs (CC BY-SA 3.0)",
+      "license": "CC BY-SA 3.0",
+      "month_no": 13,
+      "stop_id": "S29"
+    },
+    {
+      "filename": "m14-panama-canal.webp",
+      "bytes": 61352,
+      "width": 800,
+      "height": 532,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Two_Ships_Transit_Miraflores_Locks_as_Secretary_Kerry_Visits_Panama_Canal_After_Attending_Summit_of_the_Americas_in_Panama_%2817108904531%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Panama Canal Miraflores Locks transit",
+      "credit": "U.S. Department of State (Public domain)",
+      "license": "Public domain",
+      "month_no": 14,
+      "stop_id": "S30"
+    },
+    {
+      "filename": "m15-manuel-antonio-quepos.webp",
+      "bytes": 81416,
+      "width": 800,
+      "height": 600,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Manuel_antonio_06_april_2005.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Manuel Antonio National Park coastline near Quepos, Costa Rica",
+      "credit": "No machine-readable author provided. Jakes19 assumed (based on copyright claims) (Public domain)",
+      "license": "Public domain",
+      "month_no": 15,
+      "stop_id": "S31"
+    },
+    {
+      "filename": "m16-papagayo-costa-rica.webp",
+      "bytes": 41074,
+      "width": 800,
+      "height": 600,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Playa_Hermosa_Guanacaste_Sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Gulf of Papagayo coastline, Costa Rica",
+      "credit": "Guacamolio (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 16,
+      "stop_id": "S32"
+    },
+    {
+      "filename": "m17-puerto-vallarta.webp",
+      "bytes": 34846,
+      "width": 800,
+      "height": 600,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sunset%2C_Banderas_Bay_from_Velas_Vallarta%2C_Puerto_Vallarta_%282014%29_-_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Puerto Vallarta bay and Malecón, Mexico",
+      "credit": "Another Believer (CC BY-SA 3.0)",
+      "license": "CC BY-SA 3.0",
+      "month_no": 17,
+      "stop_id": "S35"
+    },
+    {
+      "filename": "m18-cabo-san-lucas-arch.webp",
+      "bytes": 88286,
+      "width": 800,
+      "height": 533,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/El_Arco%2C_Cabo_San_Lucas%2C_M%C3%A9xico%2C_2024-12-22%2C_DD_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "El Arco de Cabo San Lucas, Baja California Sur",
+      "credit": "Diego Delso (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 18,
+      "stop_id": "S36"
+    },
+    {
+      "filename": "m19-santa-barbara-harbor.webp",
+      "bytes": 54552,
+      "width": 800,
+      "height": 557,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Santa_Barbara_Harbor_by_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Santa Barbara Harbor, California",
+      "credit": "Don Ramey Logan (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 19,
+      "stop_id": "S39"
+    },
+    {
+      "filename": "m20-san-juan-islands.webp",
+      "bytes": 122342,
+      "width": 800,
+      "height": 531,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Friday_Harbor%2C_WA_-_ferry_landing_02_%2820015926384%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "San Juan Island coastline, Washington",
+      "credit": "Joe Mabel (on Flickr as Joe Mabel from Seattle, US) (CC BY-SA 3.0)",
+      "license": "CC BY-SA 3.0",
+      "month_no": 20,
+      "stop_id": "S43"
+    },
+    {
+      "filename": "m21-bc-inside-passage.webp",
+      "bytes": 97746,
+      "width": 800,
+      "height": 535,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Inside_Passage_aboard_MV_Queen_of_Prince_Rupert%2C_British_Columbia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "British Columbia Inside Passage",
+      "credit": "Heqs (CC SA 1.0)",
+      "license": "CC SA 1.0",
+      "month_no": 21,
+      "stop_id": "S47"
+    },
+    {
+      "filename": "m22-sitka-alaska.webp",
+      "bytes": 41278,
+      "width": 800,
+      "height": 533,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Solitary_boat_on_Sitka_Sound_010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Sitka Harbor and surrounding peaks, Southeast Alaska",
+      "credit": "Dankarl (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 22,
+      "stop_id": "S52"
+    },
+    {
+      "filename": "m23-ketchikan-alaska.webp",
+      "bytes": 81420,
+      "width": 800,
+      "height": 533,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ketchikan%2C_AK_-_Creek_Street_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Ketchikan waterfront and Creek Street, Southeast Alaska",
+      "credit": "Photo by Joe Mabel (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": 23,
+      "stop_id": "S49"
+    },
+    {
+      "filename": "m24-seattle-elliott-bay.webp",
+      "bytes": 36970,
+      "width": 800,
+      "height": 540,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/ELLIOTT_BAY_AT_SUNRISE._AN_INLET_OF_PUGET_SOUND_AND_WATERFRONT_OF_THE_CITY_OF_SEATTLE%2C_ELLIOTT_BAY_REPUTEDLY_HAS_THE..._-_NARA_-_552264.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Seattle skyline over Elliott Bay, Washington",
+      "credit": "Doug Wilson (Public domain)",
+      "license": "Public domain",
+      "month_no": 24,
+      "stop_id": "S42"
+    },
+    {
+      "filename": "st-dominica-sperm-whale.webp",
+      "bytes": 24630,
+      "width": 800,
+      "height": 450,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Mother_and_baby_sperm_whale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Sperm whale (Physeter macrocephalus) in deep pelagic waters",
+      "credit": "Gabriel Barathieu (CC BY-SA 2.0)",
+      "license": "CC BY-SA 2.0",
+      "month_no": null,
+      "stop_id": "T02"
+    },
+    {
+      "filename": "st-cocos-island.webp",
+      "bytes": 64480,
+      "width": 800,
+      "height": 450,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Isla_del_Coco_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Cocos Island (Isla del Coco), Costa Rica",
+      "credit": "Ministerio de Ambiente y Energía del Gobierno de Costa Rica (Public domain)",
+      "license": "Public domain",
+      "month_no": null,
+      "stop_id": "T04"
+    },
+    {
+      "filename": "st-galapagos-islands.webp",
+      "bytes": 61606,
+      "width": 800,
+      "height": 600,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Bartoleme_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Bartolomé Island, Galápagos Islands, Ecuador",
+      "credit": "Pete from USA (CC BY-SA 2.0)",
+      "license": "CC BY-SA 2.0",
+      "month_no": null,
+      "stop_id": "T06"
+    },
+    {
+      "filename": "st-glacier-bay-alaska.webp",
+      "bytes": 61448,
+      "width": 800,
+      "height": 440,
+      "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Glaciar_Margerie%2C_Parque_Nacional_Bah%C3%ADa_del_Glaciar%2C_Alaska%2C_Estados_Unidos%2C_2017-08-19%2C_DD_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Margerie Glacier in Glacier Bay National Park, Alaska",
+      "credit": "Diego Delso (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "month_no": null,
+      "stop_id": "T09"
+    }
+  ]
+}

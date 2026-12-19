@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Bucket List</title>
+<meta name="description" content="The Bucket List: a side-by-side plan for a small riding group, plus ideas members add themselves. Big Bend, Moab to Telluride, The Great Malle Rally, Italy, Vietnam, and Nepal, all in 2027.">
+<style>
+:root{--ink:#1d1b19;--mute:#5f5a54;--line:#e6e0d8;--bg:#faf7f2;--card:#fff;--accent:#8a3a1f;--accent2:#5e2a16;--sand:#f1e9dc;--ok:#2f6b3a;--okbg:#eaf0e1;--open:#8a5a12;--openbg:#f7eedc;--warn:#b4381e;--warnbg:#fbece7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent2)}
+.hero{position:relative;min-height:64vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#241b17}
+.hero-photos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.hero-photos div{background-size:cover;background-position:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.78) 100%)}
+.hero .in{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:72px 20px 36px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+h1{font-size:clamp(30px,6.4vw,54px);line-height:1.08;margin:8px 0 12px}
+.hero p{margin:0;font-size:18px;max-width:36em}
+.heroquote{font-size:clamp(18px,2.5vw,22px);line-height:1.45;max-width:22em;font-weight:550}
+.heroquote span{display:block;margin-top:8px;font-size:.82em;font-weight:500;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav a{white-space:nowrap;padding:12px 10px;font-size:14px;text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--accent)}
+main{max-width:1040px;margin:0 auto;padding:8px 20px 56px}
+section{padding-top:36px}
+h2{font-size:26px;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:28px;font-weight:700;line-height:1.1}
+.lab{font-size:13px;color:var(--mute);margin-top:4px}
+.note{background:var(--sand);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn strong{color:var(--warn)}
+.trips{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.trip img{width:100%;height:200px;object-fit:cover;display:block}
+.trip .body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.trip .body p{flex:1}
+.trip .body .mapthumb{display:block;margin:2px 0 14px}.trip .body .mapthumb img{width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.trip .body .mapthumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 14px}.trip .body .mapthumbs .mapthumb{margin:0}.trip .body .mapthumbs span{display:block;font-size:12px;color:var(--muted,#6b5a45);margin-top:3px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 9px;margin-bottom:8px}
+.tag.locked{background:var(--okbg);color:var(--ok)}
+.tag.open{background:var(--openbg);color:var(--open)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600;margin-top:10px;margin-right:8px}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:transparent;color:var(--accent2);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--sand)}
+.which{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+#compare .tw{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 16px 4px;scroll-snap-type:x proximity}
+table.compare{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px;table-layout:fixed}
+.compare th,.compare td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:normal;overflow-wrap:anywhere;word-break:break-word;overflow:visible;scroll-snap-align:start}
+.compare th{background:var(--sand);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.compare th:first-child,.compare td:first-child{font-weight:650;background:var(--sand);width:11rem}
+.compare td:first-child{background:#fbf8f3}
+.compare tr:last-child td{border-bottom:0}
+.compare .sub{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px}
+.compare a{word-break:break-word}
+@media (max-width:800px){
+  table.compare{width:max-content;table-layout:auto}
+  .compare th:first-child,.compare td:first-child{width:6.75rem;min-width:6.75rem;max-width:6.75rem}
+  .compare th:not(:first-child),.compare td:not(:first-child){width:calc(100vw - 6.75rem);min-width:calc(100vw - 6.75rem);max-width:calc(100vw - 6.75rem)}
+}
+ul.c{margin:0;padding-left:20px}
+ul.c li{margin:6px 0}
+figure{margin:18px 0 0}
+figure img{width:100%;height:auto;border-radius:14px;display:block}
+figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
+.small{font-size:13px;color:var(--mute)}
+footer{background:#241b17;color:#e9e1d6;padding:34px 20px;text-align:center;font-size:14px}
+footer .q{font-size:20px;font-weight:700;color:#fff;margin-bottom:8px}
+footer a{color:#f2c9bd}
+footer .src{max-width:1040px;margin:18px auto 0;text-align:left;font-size:12.5px;opacity:.9}
+@media (max-width:900px){.trips,.which{grid-template-columns:1fr}.hero{min-height:58vh}}
+@media (max-width:520px){main{padding:4px 16px 48px}.hero-photos{grid-template-columns:1fr 1fr}.trip img{height:180px}.compare th,.compare td{padding:8px 9px;font-size:13.5px}}
+@media print{nav,.btn{display:none}.hero{min-height:auto;color:#000;background:none!important}.hero-photos,.hero::before{display:none}#compare .tw{margin-left:0;margin-right:0;padding:0}table.compare{width:100%;table-layout:auto}}
+/* CSS:CAL:START */
+section[id]{scroll-margin-top:56px}
+.legend{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px}
+.legend li{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.legend a,.legend .nolink{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600}
+.legend a{color:var(--ink)}
+.legend a:hover{color:var(--accent);text-decoration:underline}
+.legend .sub{font-size:12.5px;color:var(--mute)}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;flex:none}
+.year{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px 10px}
+.month h3{text-align:center;font-size:15px;margin:0 0 6px;letter-spacing:.02em}
+table.cal{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:13px}
+table.cal th{font-size:11px;font-weight:600;color:var(--mute);text-align:center;padding:2px 0 4px;background:none;text-transform:none;letter-spacing:0}
+table.cal th abbr{text-decoration:none}
+table.cal td{text-align:center;padding:4px 0;border-radius:6px;font-variant-numeric:tabular-nums;line-height:1.3}
+table.cal td.d{font-weight:700}
+.t-bb{background:#2b5f8a;color:#fff}
+.t-it{background:#b3281f;color:#fff}
+.t-mt{background:#6b3f8f;color:#fff}
+.t-vn{background:#2f6b3a;color:#fff}
+.t-vn.light{background:#d3e6cf;color:#1e4a28;box-shadow:inset 0 0 0 1px #9cc295}
+.t-np{background:#c2620f;color:#fff}
+.t-np.light{background:#f6dfc6;color:#7a3d08;box-shadow:inset 0 0 0 1px #e0b483}
+.t-other{background:#cfc9c0;color:#3a3631}
+table.cal td.light{font-weight:600}
+@media (max-width:820px){.year{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:360px){.year{grid-template-columns:1fr}}
+@media print{.year{grid-template-columns:repeat(4,1fr)}}
+/* CSS:CAL:END */
+/* CSS:ROADS:START */
+.viewbar{background:var(--bg);border-bottom:1px solid var(--line)}
+.viewbar .in{max-width:1040px;margin:0 auto;padding:14px 20px 12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.viewbar .vl{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.segtoggle{display:inline-flex;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.segtoggle a{display:inline-block;padding:9px 20px;border-radius:999px;text-decoration:none;font-weight:650;font-size:15px;color:var(--accent2);white-space:nowrap}
+.segtoggle a[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.segtoggle a:focus-visible{outline:3px solid #d9a58f;outline-offset:2px}
+.view-roads{display:none}
+span.navset{display:contents}
+body.show-roads span.navset.view-roads{display:contents}
+body:not(.show-roads) span.navset.view-roads{display:none}
+body.show-roads span.navset.view-trips{display:none}
+body.show-roads .view-trips{display:none}
+body.show-roads .view-roads{display:block}
+body.show-roads .hero-trips{display:flex}
+.trip .lab.hl{color:var(--accent2)}
+@media (max-width:520px){.viewbar .in{padding:12px 16px 10px}.segtoggle{width:100%}.segtoggle a{flex:1;text-align:center;padding:10px 8px}.viewbar .vl{display:none}}
+@media print{.viewbar{display:none}}
+/* CSS:ROADS:END */
+
+
+/* CSS:VOTE:START */
+.voterbar{background:var(--sand);border-bottom:1px solid var(--line)}
+.voterbar .in{max-width:1040px;margin:0 auto;padding:10px 20px}
+.voterbar.roadpage .in{max-width:860px}
+.voterform{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0}
+.voterform .vl{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.voterform .vname{font-weight:700;font-size:16px}
+.voterform .vinput{font:inherit;font-size:15px;padding:7px 10px;border:1px solid #cdbfae;border-radius:8px;background:#fff;min-width:150px}
+.voterform button{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:7px 12px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.voterform .vchange{background:transparent;color:var(--accent2);border-color:var(--line)}
+.voterform .vhint{font-size:13px;color:var(--mute)}
+.voterform .vstatus{font-size:13.5px;color:var(--accent2);font-weight:600}
+.voterform .vstatus.bad{color:var(--warn,#b4381e)}
+.voterform .vstatus:empty{display:none}
+.votetotals .vtsum{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.votetotals .vtsum .big{font-size:32px;font-weight:700;line-height:1;min-width:44px}
+.votetotals .vtsum .lab{margin-top:0}
+ol.vtlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vtrow{display:grid;grid-template-columns:28px minmax(140px,1.3fr) minmax(80px,1.6fr) 78px auto;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.vtrow:last-child{border-bottom:0}
+.vtrow.lead{background:#fdf6ec}
+.vtrank{font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.vtname{font-weight:650;text-decoration:none;color:var(--ink)}
+.vtname:hover{color:var(--accent);text-decoration:underline}
+.vtbar{display:block;height:10px;background:var(--sand);border-radius:999px;overflow:hidden}
+.vtbar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.vtcount{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.vtcount small{font-weight:500;color:var(--mute);font-size:12px}
+.vtmsg{padding:14px;color:var(--mute)}
+.votewrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.votewrap.compact{margin-top:0;justify-content:flex-end}
+.votebtn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:15px;font-weight:650;cursor:pointer;border:1.5px solid var(--accent);background:#fff;color:var(--accent2);border-radius:999px;padding:7px 14px;line-height:1.2}
+.votebtn:hover{background:var(--sand)}
+.votebtn .vico{font-size:17px;line-height:1}
+.votebtn .vcount{background:var(--sand);border-radius:999px;padding:1px 8px;font-size:13.5px;min-width:22px;text-align:center}
+.votebtn.mine{background:var(--accent);color:#fff}
+.votebtn.mine .vcount{background:rgba(255,255,255,.22);color:#fff}
+.votebtn:disabled{opacity:.55;cursor:not-allowed}
+.roadvote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
+.roadvote .rvtxt span{display:block;font-size:13.5px;color:var(--mute)}
+.roadvote .votewrap{margin-top:0}
+@media (max-width:760px){
+  .vtrow{grid-template-columns:24px 1fr auto auto;grid-template-areas:"rank name count btn" "rank bar bar btn";row-gap:4px}
+  .vtrank{grid-area:rank}.vtname{grid-area:name}.vtbar{grid-area:bar}.vtcount{grid-area:count}.vtrow .votewrap{grid-area:btn}
+  .voterbar .in{padding:10px 16px}
+}
+/* CSS:VOTE:END */
+.hero-trips .hero-photos{grid-template-columns:repeat(6,1fr)}
+@media (max-width:900px){.hero-trips .hero-photos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.hero-trips .hero-photos{grid-template-columns:repeat(3,1fr)}}
+.t-gm{background:#1f6f6a;color:#fff}
+.tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.tagrow .tag{margin-bottom:0}
+.catpill{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 9px;background:#efe6dc;color:#5e2a16;border:1px solid #e0d3c4}
+.catbar{display:flex;flex-wrap:wrap;gap:8px;max-width:1040px;margin:0 auto;padding:14px 20px}
+.catbar button{font:inherit;font-size:14px;font-weight:650;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:#fff;color:var(--accent2);cursor:pointer}
+.catbar button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.catbar button:focus-visible{outline:3px solid #d9a58f;outline-offset:2px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sectionhead h2{margin:0}
+.addbtn{margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.meta-chip{display:inline-block;background:var(--sand);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--ink)}
+.bucket-card .btn,.bucket-card .bucket-del{margin-top:10px}
+button.btn{font:inherit;cursor:pointer}
+button.btn:not(.ghost){border:0}
+#bucket-modal{position:fixed;inset:0;z-index:40;background:rgba(36,27,23,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+#bucket-modal[hidden]{display:none !important}
+.modal{background:var(--card);color:var(--ink);border-radius:16px;max-width:520px;width:100%;padding:18px 18px 16px;max-height:min(92vh,720px);overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 6px;font-size:22px}
+.modal .lead{color:var(--mute);font-size:14.5px}
+.modal label{display:block;font-size:14px;font-weight:650;margin:12px 0 4px}
+.modal input,.modal select,.modal textarea{width:100%;max-width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid #cdbfae;border-radius:8px;background:#fff}
+.modal textarea{min-height:96px;resize:vertical}
+.modal .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.modal .rowbtns .btn{margin:0}
+.modal .mstatus{min-height:1.2em;font-size:14px;font-weight:650;color:var(--accent2);margin:10px 0 0}
+.modal .mstatus.bad{color:var(--warn)}
+.modal .mstatus:empty{display:none}
+body.modal-open{overflow:hidden}
+.trip[hidden],#bucket-gate[hidden],#add-bucket[hidden],#filter-empty[hidden]{display:none !important}
+@media (min-width:700px){#bucket-modal{align-items:center}}
+@media (max-width:520px){.catbar{padding:0 16px 12px}.segtoggle a{font-size:14px;padding:10px 6px}}
+</style>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="roads/map.css">
+</head>
+<body>
+
+<header class="hero hero-trips">
+  <div class="hero-photos" aria-hidden="true">
+    <div style="background-image:url(img/bigbend-ross-maxwell.jpg)"></div>
+    <div style="background-image:url(img/moab-million-dollar-hwy.jpg);background-position:center 85%"></div>
+    <div style="background-image:url(img/italy-giau.jpg)"></div>
+    <div style="background-image:url(img/vietnam-khaupha.jpg)"></div>
+    <div style="background-image:url(img/nepal-lomanthang.jpg)"></div>
+    <div style="background-image:url(img/malle-kynance-cove.webp)"></div>
+  </div>
+  <div class="in">
+    <h1>The Bucket List</h1>
+    <p class="heroquote">"A ship in harbor is safe, but that's not what ships are built for." <span>— John A. Shedd, 1928</span></p>
+  </div>
+</header>
+
+<div class="viewbar" id="viewbar">
+  <div class="catbar" id="catbar" role="toolbar" aria-label="Filter the bucket list">
+    <button type="button" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" data-cat="motorcycle" aria-pressed="false">Motorcycle</button>
+    <button type="button" data-cat="travel" aria-pressed="false">Travel</button>
+    <button type="button" data-cat="yacht" aria-pressed="false">Yacht / Expedition</button>
+    <button type="button" data-cat="adventure" aria-pressed="false">Off-Road / Adventure</button>
+    <button type="button" data-cat="event" aria-pressed="false">Events</button>
+    <button type="button" data-cat="experience" aria-pressed="false">Experiences</button>
+    <button type="button" data-cat="other" aria-pressed="false">Other</button>
+    <button type="button" data-cat="roads" aria-pressed="false">Legendary Roads</button>
+  </div>
+</div>
+
+<nav><div class="in"><span class="view-trips navset"><a href="#calendar">2027 at a glance</a>
+  <a href="#trips">The Bucket List</a>
+  <a href="#compare">Compare</a>
+  <a href="#which">Which is which</a>
+  <a href="#open">What's open</a></span><span class="view-roads navset"><a href="#roads-glance">At a glance</a><a href="#roads-map">Where they are</a><a href="#roads">The legendary roads</a><a href="#roads-compare">Compare</a><a href="#roads-top">Top picks</a></span></div></nav>
+
+<main>
+<div id="view-trips" class="view-trips">
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="grid">
+    <div class="card"><div class="big">6 trips</div><div class="lab">Spring, summer and fall 2027; the trip windows do not overlap</div></div>
+    <div class="card"><div class="big">About 5</div><div class="lab">Riders, each on their own bike</div></div>
+    <div class="card"><div class="big">5 picked</div><div class="lab">Big Bend, Moab–Telluride, The Great Malle Rally, the Nepal group tour and Italy self-guided</div></div>
+    <div class="card"><div class="big">1 open</div><div class="lab">Vietnam: guided or self-guided, still to pick</div></div>
+  </div>
+  <div class="note"><strong>Not booked yet.</strong> This page is a plan for the group to review. Prices are estimates from published rates and recent fare searches, not quotes, and they can change. Airfare ranges are typical recent fares, not for these dates. Nothing has been reserved and no operator has been contacted.</div>
+</section>
+
+<!-- CAL:START -->
+<section id="calendar">
+  <h2>2027 at a glance</h2>
+  <p>Every trip on the 2027 calendar. Darker shading is the trip itself; the lighter shading marks travel days around the Vietnam riding and the Kathmandu arrival before Nepal. Hover over (or tap) a highlighted day to see which trip it is.</p>
+  <ul class="legend" aria-label="Calendar legend">
+    <li><a href="https://big-bend-moto-2027.onrender.com"><span class="sw t-bb" aria-hidden="true"></span>Big Bend moto · Apr 3–10</a></li>
+    <li><a href="https://moab-telluride-moto-2027.onrender.com"><span class="sw t-mt" aria-hidden="true"></span>Moab–Telluride moto · Jun 5–12</a></li>
+    <li><a href="great-malle-rally/"><span class="sw t-gm" aria-hidden="true"></span>The Great Malle Rally · Jun 20–27</a></li>
+    <li><a href="https://italy-moto-2027.onrender.com"><span class="sw t-it" aria-hidden="true"></span>Italy moto · Sep 1–9</a></li>
+    <li><a href="https://vietnam-moto-2027.onrender.com"><span class="sw t-vn" aria-hidden="true"></span>Vietnam moto · riding Sep 28–Oct 6</a><span class="sw t-vn light" aria-hidden="true" title="Vietnam moto: travel days"></span><span class="sub">travel Sep 24–27, Oct 7</span></li>
+    <li><a href="https://nepal-moto-2027.onrender.com"><span class="sw t-np" aria-hidden="true"></span>Nepal moto · tour Nov 7–14</a><span class="sw t-np light" aria-hidden="true" title="Nepal moto: arrival in Kathmandu"></span><span class="sub">arrive Kathmandu Nov 6</span></li>
+    <li><span class="nolink"><span class="sw t-other" aria-hidden="true"></span>Other trips</span><span class="sub">Holbox, Mexico · Jan 26–30; Las Catalinas · Feb 20–27</span></li>
+  </ul>
+  <div class="year">
+      <div class="month">
+        <h3>January</h3>
+        <table class="cal" aria-label="January 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td></tr>
+          <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+          <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+          <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr><td>24</td><td>25</td><td class="d t-other" title="Other trip: Holbox, Mexico · Tue Jan 26" aria-label="Tuesday, January 26: Other trip: Holbox, Mexico">26</td><td class="d t-other" title="Other trip: Holbox, Mexico · Wed Jan 27" aria-label="Wednesday, January 27: Other trip: Holbox, Mexico">27</td><td class="d t-other" title="Other trip: Holbox, Mexico · Thu Jan 28" aria-label="Thursday, January 28: Other trip: Holbox, Mexico">28</td><td class="d t-other" title="Other trip: Holbox, Mexico · Fri Jan 29" aria-label="Friday, January 29: Other trip: Holbox, Mexico">29</td><td class="d t-other" title="Other trip: Holbox, Mexico · Sat Jan 30" aria-label="Saturday, January 30: Other trip: Holbox, Mexico">30</td></tr>
+          <tr><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>February</h3>
+        <table class="cal" aria-label="February 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="d t-other" title="Other trip: Las Catalinas · Sat Feb 20" aria-label="Saturday, February 20: Other trip: Las Catalinas">20</td></tr>
+          <tr><td class="d t-other" title="Other trip: Las Catalinas · Sun Feb 21" aria-label="Sunday, February 21: Other trip: Las Catalinas">21</td><td class="d t-other" title="Other trip: Las Catalinas · Mon Feb 22" aria-label="Monday, February 22: Other trip: Las Catalinas">22</td><td class="d t-other" title="Other trip: Las Catalinas · Tue Feb 23" aria-label="Tuesday, February 23: Other trip: Las Catalinas">23</td><td class="d t-other" title="Other trip: Las Catalinas · Wed Feb 24" aria-label="Wednesday, February 24: Other trip: Las Catalinas">24</td><td class="d t-other" title="Other trip: Las Catalinas · Thu Feb 25" aria-label="Thursday, February 25: Other trip: Las Catalinas">25</td><td class="d t-other" title="Other trip: Las Catalinas · Fri Feb 26" aria-label="Friday, February 26: Other trip: Las Catalinas">26</td><td class="d t-other" title="Other trip: Las Catalinas · Sat Feb 27" aria-label="Saturday, February 27: Other trip: Las Catalinas">27</td></tr>
+          <tr><td>28</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>March</h3>
+        <table class="cal" aria-label="March 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+          <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+          <tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>April</h3>
+        <table class="cal" aria-label="April 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td class="d t-bb" title="Big Bend moto · Sat Apr 3" aria-label="Saturday, April 3: Big Bend moto">3</td></tr>
+          <tr><td class="d t-bb" title="Big Bend moto · Sun Apr 4" aria-label="Sunday, April 4: Big Bend moto">4</td><td class="d t-bb" title="Big Bend moto · Mon Apr 5" aria-label="Monday, April 5: Big Bend moto">5</td><td class="d t-bb" title="Big Bend moto · Tue Apr 6" aria-label="Tuesday, April 6: Big Bend moto">6</td><td class="d t-bb" title="Big Bend moto · Wed Apr 7" aria-label="Wednesday, April 7: Big Bend moto">7</td><td class="d t-bb" title="Big Bend moto · Thu Apr 8" aria-label="Thursday, April 8: Big Bend moto">8</td><td class="d t-bb" title="Big Bend moto · Fri Apr 9" aria-label="Friday, April 9: Big Bend moto">9</td><td class="d t-bb" title="Big Bend moto · Sat Apr 10" aria-label="Saturday, April 10: Big Bend moto">10</td></tr>
+          <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+          <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+          <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>May</h3>
+        <table class="cal" aria-label="May 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td></tr>
+          <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+          <tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+          <tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td></tr>
+          <tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+          <tr><td>30</td><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>June</h3>
+        <table class="cal" aria-label="June 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td class="d t-mt" title="Moab–Telluride moto · Sat Jun 5" aria-label="Saturday, June 5: Moab–Telluride moto">5</td></tr>
+          <tr><td class="d t-mt" title="Moab–Telluride moto · Sun Jun 6" aria-label="Sunday, June 6: Moab–Telluride moto">6</td><td class="d t-mt" title="Moab–Telluride moto · Mon Jun 7" aria-label="Monday, June 7: Moab–Telluride moto">7</td><td class="d t-mt" title="Moab–Telluride moto · Tue Jun 8" aria-label="Tuesday, June 8: Moab–Telluride moto">8</td><td class="d t-mt" title="Moab–Telluride moto · Wed Jun 9" aria-label="Wednesday, June 9: Moab–Telluride moto">9</td><td class="d t-mt" title="Moab–Telluride moto · Thu Jun 10" aria-label="Thursday, June 10: Moab–Telluride moto">10</td><td class="d t-mt" title="Moab–Telluride moto · Fri Jun 11" aria-label="Friday, June 11: Moab–Telluride moto">11</td><td class="d t-mt" title="Moab–Telluride moto · Sat Jun 12" aria-label="Saturday, June 12: Moab–Telluride moto">12</td></tr>
+          <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+          <tr><td class="d t-gm" title="The Great Malle Rally · Sun Jun 20" aria-label="Sunday, June 20: The Great Malle Rally">20</td><td class="d t-gm" title="The Great Malle Rally · Mon Jun 21" aria-label="Monday, June 21: The Great Malle Rally">21</td><td class="d t-gm" title="The Great Malle Rally · Tue Jun 22" aria-label="Tuesday, June 22: The Great Malle Rally">22</td><td class="d t-gm" title="The Great Malle Rally · Wed Jun 23" aria-label="Wednesday, June 23: The Great Malle Rally">23</td><td class="d t-gm" title="The Great Malle Rally · Thu Jun 24" aria-label="Thursday, June 24: The Great Malle Rally">24</td><td class="d t-gm" title="The Great Malle Rally · Fri Jun 25" aria-label="Friday, June 25: The Great Malle Rally">25</td><td class="d t-gm" title="The Great Malle Rally · Sat Jun 26" aria-label="Saturday, June 26: The Great Malle Rally">26</td></tr>
+          <tr><td class="d t-gm" title="The Great Malle Rally · Sun Jun 27" aria-label="Sunday, June 27: The Great Malle Rally">27</td><td>28</td><td>29</td><td>30</td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>July</h3>
+        <table class="cal" aria-label="July 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+          <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+          <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+          <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>August</h3>
+        <table class="cal" aria-label="August 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+          <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+          <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+          <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+          <tr><td>29</td><td>30</td><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>September</h3>
+        <table class="cal" aria-label="September 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="d t-it" title="Italy moto · Wed Sep 1" aria-label="Wednesday, September 1: Italy moto">1</td><td class="d t-it" title="Italy moto · Thu Sep 2" aria-label="Thursday, September 2: Italy moto">2</td><td class="d t-it" title="Italy moto · Fri Sep 3" aria-label="Friday, September 3: Italy moto">3</td><td class="d t-it" title="Italy moto · Sat Sep 4" aria-label="Saturday, September 4: Italy moto">4</td></tr>
+          <tr><td class="d t-it" title="Italy moto · Sun Sep 5" aria-label="Sunday, September 5: Italy moto">5</td><td class="d t-it" title="Italy moto · Mon Sep 6" aria-label="Monday, September 6: Italy moto">6</td><td class="d t-it" title="Italy moto · Tue Sep 7" aria-label="Tuesday, September 7: Italy moto">7</td><td class="d t-it" title="Italy moto · Wed Sep 8" aria-label="Wednesday, September 8: Italy moto">8</td><td class="d t-it" title="Italy moto · Thu Sep 9" aria-label="Thursday, September 9: Italy moto">9</td><td>10</td><td>11</td></tr>
+          <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+          <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td class="d t-vn light" title="Vietnam moto: travel day · Fri Sep 24" aria-label="Friday, September 24: Vietnam moto: travel day">24</td><td class="d t-vn light" title="Vietnam moto: travel day · Sat Sep 25" aria-label="Saturday, September 25: Vietnam moto: travel day">25</td></tr>
+          <tr><td class="d t-vn light" title="Vietnam moto: travel day · Sun Sep 26" aria-label="Sunday, September 26: Vietnam moto: travel day">26</td><td class="d t-vn light" title="Vietnam moto: travel day · Mon Sep 27" aria-label="Monday, September 27: Vietnam moto: travel day">27</td><td class="d t-vn" title="Vietnam moto: riding day · Tue Sep 28" aria-label="Tuesday, September 28: Vietnam moto: riding day">28</td><td class="d t-vn" title="Vietnam moto: riding day · Wed Sep 29" aria-label="Wednesday, September 29: Vietnam moto: riding day">29</td><td class="d t-vn" title="Vietnam moto: riding day · Thu Sep 30" aria-label="Thursday, September 30: Vietnam moto: riding day">30</td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>October</h3>
+        <table class="cal" aria-label="October 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="d t-vn" title="Vietnam moto: riding day · Fri Oct 1" aria-label="Friday, October 1: Vietnam moto: riding day">1</td><td class="d t-vn" title="Vietnam moto: riding day · Sat Oct 2" aria-label="Saturday, October 2: Vietnam moto: riding day">2</td></tr>
+          <tr><td class="d t-vn" title="Vietnam moto: riding day · Sun Oct 3" aria-label="Sunday, October 3: Vietnam moto: riding day">3</td><td class="d t-vn" title="Vietnam moto: riding day · Mon Oct 4" aria-label="Monday, October 4: Vietnam moto: riding day">4</td><td class="d t-vn" title="Vietnam moto: riding day · Tue Oct 5" aria-label="Tuesday, October 5: Vietnam moto: riding day">5</td><td class="d t-vn" title="Vietnam moto: riding day · Wed Oct 6" aria-label="Wednesday, October 6: Vietnam moto: riding day">6</td><td class="d t-vn light" title="Vietnam moto: travel day · Thu Oct 7" aria-label="Thursday, October 7: Vietnam moto: travel day">7</td><td>8</td><td>9</td></tr>
+          <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+          <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+          <tr><td>31</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>November</h3>
+        <table class="cal" aria-label="November 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="d t-np light" title="Nepal moto: arrival in Kathmandu · Sat Nov 6" aria-label="Saturday, November 6: Nepal moto: arrival in Kathmandu">6</td></tr>
+          <tr><td class="d t-np" title="Nepal moto: tour day · Sun Nov 7" aria-label="Sunday, November 7: Nepal moto: tour day">7</td><td class="d t-np" title="Nepal moto: tour day · Mon Nov 8" aria-label="Monday, November 8: Nepal moto: tour day">8</td><td class="d t-np" title="Nepal moto: tour day · Tue Nov 9" aria-label="Tuesday, November 9: Nepal moto: tour day">9</td><td class="d t-np" title="Nepal moto: tour day · Wed Nov 10" aria-label="Wednesday, November 10: Nepal moto: tour day">10</td><td class="d t-np" title="Nepal moto: tour day · Thu Nov 11" aria-label="Thursday, November 11: Nepal moto: tour day">11</td><td class="d t-np" title="Nepal moto: tour day · Fri Nov 12" aria-label="Friday, November 12: Nepal moto: tour day">12</td><td class="d t-np" title="Nepal moto: tour day · Sat Nov 13" aria-label="Saturday, November 13: Nepal moto: tour day">13</td></tr>
+          <tr><td class="d t-np" title="Nepal moto: tour day · Sun Nov 14" aria-label="Sunday, November 14: Nepal moto: tour day">14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+          <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+          <tr><td>28</td><td>29</td><td>30</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="month">
+        <h3>December</h3>
+        <table class="cal" aria-label="December 2027">
+          <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+          <tbody>
+          <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+          <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+          <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+          <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+          <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td class="empty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+  </div>
+</section>
+<!-- CAL:END -->
+
+<section id="trips">
+  <div class="sectionhead">
+    <h2>The Bucket List</h2>
+    <button type="button" class="btn addbtn" id="add-bucket" hidden>+ Add to Bucket List</button>
+  </div>
+  <p id="bucket-gate" class="note">Sign in to add ideas or vote</p>
+  <p id="filter-empty" class="note" hidden>Nothing in this category yet.</p>
+  <div class="trips">
+    <article class="trip" data-category="motorcycle">
+      <img src="img/bigbend-ross-maxwell.jpg" alt="Ross Maxwell Scenic Drive curving through desert below banded cliffs in Big Bend">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Picked Dec 7</span></div>
+        <h3>Big Bend · Texas loop</h3>
+        <p>Self-guided, eight days on our own bikes from Oklahoma City to Alpine and around the Big Bend BDR-X loop: the national park, the primitive River Road, FM 170 along the Rio Grande, Pinto Canyon and the Davis Mountains. Paved alternates for every rough stretch.</p>
+        <div class="lab">Sat Apr 3 – Sat Apr 10, 2027 · about 890 mi Alpine loop, 6 riding days</div>
+        <div class="lab">About $657–665 per rider sharing rooms, or $890–898 with your own room, riding or trailering</div>
+        <a class="mapthumb" href="https://big-bend-moto-2027.onrender.com#route"><img src="img/map-bigbend.jpg" alt="Route map of the Big Bend loop" loading="lazy"></a>
+        <a class="btn" href="https://big-bend-moto-2027.onrender.com">Open the Big Bend page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/moab-million-dollar-hwy.jpg" alt="The Million Dollar Highway curving along a rock face in the San Juan Mountains">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Added Dec 7</span></div>
+        <h3>Moab to Telluride · Utah and Colorado loop</h3>
+        <p>Eight days with our own bikes, trailered from Edmond to Moab: the La Sal Mountains and River Road, Paradox Valley, Telluride, the Million Dollar Highway and Lizard Head Pass. Dual-sport dirt is part of the plan: Onion Creek, Shafer Trail and Potash, Ophir Pass and Last Dollar Road, with paved fallbacks.</p>
+        <div class="lab">Sat Jun 5 – Sat Jun 12, 2027 · about 730 mi riding, 4 riding days, dirt included</div>
+        <div class="lab">About $991 per rider sharing rooms, or $1,117 with your own room, before meals</div>
+        <a class="mapthumb" href="https://moab-telluride-moto-2027.onrender.com#route"><img src="img/map-moab.jpg" alt="Route map of the Moab to Telluride loop" loading="lazy"></a>
+        <a class="btn" href="https://moab-telluride-moto-2027.onrender.com">Open the Moab–Telluride page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/malle-kynance-cove.webp" alt="Kynance Cove on the Lizard peninsula, Cornwall, near the start of The Great Malle Rally">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Added Dec 17</span></div>
+        <h3>The Great Malle Rally · Cornwall to northern Scotland</h3>
+        <p>Malle London's supported 1,500-mile road rally, from Lizard Point in Cornwall to the Castle of Mey at the northern tip of Scotland, through Devon, Snowdonia, the Yorkshire Dales, the Lake District and the Highlands. Riders camp in belle tents with all food provided. A good add-on to a summer trip to London: rental bikes come from Malle's London partners and are trucked back to London after the finish.</p>
+        <div class="lab">Sun Jun 20 – Sun Jun 27, 2027 · 1,500 mi, 6 stages over 7 days, then the post-rally ride to Inverness</div>
+        <div class="lab">Packages £1,899–3,499 per rider (about $2,426–4,470); Deluxe Plus with rental bike return £3,499; £500 deposit. Checked Dec 17, 2026</div>
+        <a class="mapthumb" href="great-malle-rally/#route"><img src="img/map-malle.jpg" alt="Approximate stage corridor map of The Great Malle Rally from Cornwall to northern Scotland" loading="lazy"></a>
+        <a class="btn" href="great-malle-rally/">Open The Great Malle Rally guide</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/nepal-kagbeni.jpg" alt="Autumn poplars along the Kali Gandaki river near Kagbeni, Nepal">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Locked plan</span></div>
+        <h3>Nepal · Upper Mustang</h3>
+        <p>Hearts &amp; Tears 8-day group departure from Pokhara, up the Kali Gandaki and through Muktinath to the walled city of Lo Manthang. Guided, because Upper Mustang requires an agency and a licensed guide.</p>
+        <div class="lab">Tour Sun Nov 7 – Sun Nov 14, 2027 · arrive Kathmandu Nov 6</div>
+        <div class="lab">About $5,100–5,400 per rider with flights, shared room</div>
+        <a class="mapthumb" href="https://nepal-moto-2027.onrender.com#route"><img src="img/map-nepal.jpg" alt="Route map of the Upper Mustang trip" loading="lazy"></a>
+        <a class="btn" href="https://nepal-moto-2027.onrender.com">Open the Nepal page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/italy-stelvio.jpg" alt="Hairpins on the Stelvio Pass climbing a steep mountainside">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Locked plan</span></div>
+        <h3>Italy · Milan loop</h3>
+        <p>Self-guided, nine days on Ducati Multistrada V4s from Milan: Lake Garda, a Canazei base for the Dolomites passes, then Stelvio, Gavia and Lake Como. Early September, after the August crowds.</p>
+        <div class="lab">Wed Sep 1 – Thu Sep 9, 2027 · about 1,500 km, 7 riding days</div>
+        <div class="lab">About $4,030–4,730 twin share with flights, or $4,620–5,320 with your own room</div>
+        <a class="mapthumb" href="https://italy-moto-2027.onrender.com#route"><img src="img/map-italy.jpg" alt="Route map of the Italy loop from Milan" loading="lazy"></a>
+        <a class="btn" href="https://italy-moto-2027.onrender.com">Open the Italy page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/vietnam-khaupha.jpg" alt="Road winding over Khau Pha Pass above terraced hills in northern Vietnam">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag open">Still deciding</span></div>
+        <h3>Vietnam · Northwest loop</h3>
+        <p>Nine days out of Hanoi through Mai Chau, Ta Xua and the gold terraces of Mu Cang Chai. Two plans are on the table: a Tigit guided trail tour, or a self-guided rental following the video, with a rest in Sapa. US riders have a licence and insurance gap on either plan.</p>
+        <div class="lab">Ride Tue Sep 28 – Wed Oct 6, 2027 · fly Sep 24, home Oct 7</div>
+        <div class="lab">Self-guided about $1,619–2,774 with flights · guided about $2,875–3,630</div>
+        <div class="mapthumbs"><a class="mapthumb" href="https://vietnam-moto-2027.onrender.com/guided.html#route"><img src="img/map-vietnam-guided.jpg" alt="Route map of the guided Vietnam tour" loading="lazy"><span>Guided route</span></a><a class="mapthumb" href="https://vietnam-moto-2027.onrender.com/self-guided.html#route"><img src="img/map-vietnam-self.jpg" alt="Route map of the self-guided Vietnam loop" loading="lazy"><span>Self-guided route</span></a></div>
+        <div>
+          <a class="btn" href="https://vietnam-moto-2027.onrender.com">Compare both plans</a>
+          <a class="btn ghost" href="https://vietnam-moto-2027.onrender.com/guided.html">Guided</a>
+          <a class="btn ghost" href="https://vietnam-moto-2027.onrender.com/self-guided.html">Self-guided</a>
+        </div>
+      </div>
+    </article>
+    <article class="trip" data-category="travel yacht">
+      <img src="lewis-expedition/photos/m02-exumas-staniel-cay.webp" alt="Turquoise waters of the Exuma Cays, Bahamas">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Yacht / Expedition</span><span class="tag locked">24 months</span></div>
+        <h3>Lewis Expedition</h3>
+        <p>A 24-month yacht voyage from Fort Lauderdale through the Bahamas, Caribbean, Panama Canal, and Pacific, then up to British Columbia and Southeast Alaska, finishing in Seattle. 54 stops and 10 optional side trips.</p>
+        <div class="lab">Nov 2026 – Oct 2028 · 24 months · 54 stops · about 7,565–10,330 nm</div>
+        <div class="lab">Fort Lauderdale → Bahamas → Caribbean → Panama Canal → Pacific → BC &amp; SE Alaska → Seattle</div>
+        <a class="btn" href="lewis-expedition/">Open the Lewis Expedition guide</a>
+      </div>
+    </article>
+  </div>
+  <p class="small" style="margin-top:12px">Route map thumbnails: map data © OpenStreetMap contributors. Card photos: Ross Maxwell Scenic Drive, Big Bend, Jonathan Cutrer, CC BY 2.0; the Kali Gandaki at Kagbeni, Vyacheslav Argenberg, CC BY 4.0; Stelvio Pass, Kallerna, CC BY-SA 4.0; Khau Pha Pass, Doan Tuan, CC0; Million Dollar Highway, Carol M. Highsmith, public domain; Kynance Cove, the Lizard, Unukorno, CC BY 4.0. All via Wikimedia Commons.</p>
+  <h2>Added by members</h2>
+  <div id="bucket-list" class="trips"></div>
+</section>
+
+<section id="compare">
+  <h2>Comparison</h2>
+  <p>Big Bend comes first because it is the next trip, then Moab–Telluride. Vietnam is shown as two columns because the group has not picked a plan yet. Scroll sideways on a phone to see every column.</p>
+  <div class="tw">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">Big Bend</th>
+          <th scope="col">Moab–Telluride</th>
+          <th scope="col">Great Malle Rally</th>
+          <th scope="col">Nepal</th>
+          <th scope="col">Italy</th>
+          <th scope="col">Vietnam, guided</th>
+          <th scope="col">Vietnam, self-guided</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Status</td>
+          <td>Picked by Jay on Dec 7, 2026: self-guided US ride on our own bikes. Lodging priced for the dates, nothing booked. Open: headcount, twin vs own room, ride vs trailer.</td>
+          <td>Added by Jay on Dec 7, 2026; June, dual-sport bikes and the Moab house chosen the same day. Own bikes, trailered from Edmond. Lodging priced for June, nothing booked. Open: headcount, twin vs own room, trailer parking.</td>
+          <td>Added by Jay on Dec 17, 2026 as the sixth moto gang trip, with voting. A supported rally run by Malle London, and a good add-on to a summer trip to London. Nothing booked.</td>
+          <td>Locked plan: Hearts &amp; Tears group departure, about 5 riders. Nothing booked.</td>
+          <td>Locked plan: self-guided September loop. Hotels priced, nothing booked. Headcount and twin vs own room still open.</td>
+          <td colspan="2">Still deciding: guided or self-guided, and late September vs mid-October. Nothing booked.</td>
+        </tr>
+        <tr>
+          <td>Dates and season</td>
+          <td>Sat Apr 3 – Sat Apr 10, 2027. Early April is in the BDR's best window (March–April), after Texas spring break (mostly Mar 15–19) and Easter (Mar 28). Terlingua April averages about 90°F high, 54°F low.</td>
+          <td>Sat Jun 5 – Sat Jun 12, 2027, between Big Bend and Italy. Moab June average 94°F high, so early starts; Telluride 73°F / 34°F. High dirt passes are opening through May and June: Last Dollar likely open, Ophir maybe, Imogene likely closed.</td>
+          <td>Sun Jun 20 – Sun Jun 27, 2027. Registration Sun Jun 20, 4–6 PM at Lizard Point, Cornwall; stages Jun 21–26; post-rally ride to Inverness Sun Jun 27. Midsummer in Britain; Malle says it will most likely be gorgeous weather, but prepare for all weather.</td>
+          <td>Tour Sun Nov 7 – Sun Nov 14, 2027. Arrive Kathmandu Sat Nov 6. November in Nepal is dry and clear, with cold nights above 3,000 m.</td>
+          <td>Wed Sep 1 – Thu Sep 9, 2027. Early September, when the high passes are usually still open and traffic is far lighter than in August.</td>
+          <td colspan="2">Ride Tue Sep 28 – Wed Oct 6, 2027. Leave Oklahoma City Fri Sep 24, land Hanoi Sun Sep 26, fly home Thu Oct 7. Mu Cang Chai terraces are gold from about Sep 15 to Oct 5; late September still carries rain and landslide risk. Mid-October (starting around Fri Oct 15) is the drier alternative, after most fields are cut.</td>
+        </tr>
+        <tr>
+          <td>Days and riding days</td>
+          <td>8 days, 7 nights: 2 transit days (OKC to Alpine and back) and 6 days riding the Alpine loop.</td>
+          <td>8 days, 7 nights: 4 drive days (Edmond–Albuquerque–Moab and back) and 4 riding days.</td>
+          <td>7 days: registration on Sun Jun 20, 6 rally stages Jun 21–26, and the post-rally ride on Sun Jun 27. Plus travel days to and from London.</td>
+          <td>8-day tour, Pokhara to Pokhara. Day 1 is a briefing day in Pokhara with no riding, then 7 riding days. Plus the Kathmandu night of Nov 6.</td>
+          <td>9 days, 8 nights, 7 days on the bikes. Land Sep 1 (no riding); fly home Sep 9.</td>
+          <td>9 days on the itinerary: 7 riding days and 2 rest days (Mu Cang Chai, plus the Tram Tau loop day priced as a rest). Plus Hanoi nights before and after.</td>
+          <td>9 days on the itinerary: 7 riding days and 2 rest days (Mu Cang Chai and Sapa). Plus Hanoi nights before and after.</td>
+        </tr>
+        <tr>
+          <td>Distance</td>
+          <td>About 890 mi Alpine loop, estimate, plus about 1,150 mi OKC to Alpine and back.</td>
+          <td>About 730 mi riding, plus about 1,890 mi round trip in the truck.</td>
+          <td>1,500 mi, published by Malle. About 200–250 mi and 6–7 hours of riding per stage.</td>
+          <td>Not published by the operator for this tour.</td>
+          <td>About 1,500 km (about 930 mi), estimate.</td>
+          <td>About 1,085 km.</td>
+          <td>About 1,080 km.</td>
+        </tr>
+        <tr>
+          <td>Terrain and difficulty</td>
+          <td>BDR-X rates the loop Difficult: rocky two-track, deep sand, the 52-mile primitive River Road and Godzilla Hill. Paved highlights: FM 170, Ross Maxwell Scenic Drive, Davis Mountains. Paved alternates for every rough stretch. DOT knobbies, at least 60/40.</td>
+          <td>Paved mountain roads (Million Dollar Highway, Lizard Head, Paradox Valley) plus dual-sport dirt in the main plan: Onion Creek Road, Shafer Trail and Potash, Ophir Pass, Last Dollar Road. Each has a paved fallback.</td>
+          <td>Paved roads through Cornwall, Devon, Wales, northern England and Scotland. Malle says it is long and not easy, but teams ride at their own pace; many past riders had only been riding a couple of years. Elevation listed as 0–670 m.</td>
+          <td>The operator calls the tour challenging and built for experienced riders. High mountain roads, gravel and barren high desert; snow, landslides and glacial melt are normal on the high sections.</td>
+          <td>Paved alpine roads and tight hairpins. Self-guided at the group's own pace. Stay out of old-town restricted traffic zones.</td>
+          <td>Mostly trails. Several days are 80 to 90% off-road; some sections the operator rates mild to very hard. Skips Sapa. Tigit says wet clay is worse than ice and most riders crash at least once.</td>
+          <td>Mostly paved and back roads, with a few gravel sections and one ferry. The Dinosaur Backbone is often blocked or walked; skip it if wet.</td>
+        </tr>
+        <tr>
+          <td>Max altitude or key passes</td>
+          <td>No high pass. Chisos Basin is 5,400 ft; the Davis Mountains are the high country on the loop. Key roads: River Road, Old Ore Road (open, extremely rough), Pinto Canyon and Godzilla Hill. Black Gap Road closed until further notice (NPS, Nov 26, 2026).</td>
+          <td>Red Mountain Pass on US-550 and Lizard Head Pass on CO-145; La Sal Mountain Loop to about 8,050 ft. Altitudes of the paved passes not checked.</td>
+          <td>Elevation 0–670 m, per Malle. The exact route is secret and changes each year; checkpoints are revealed at each evening's briefing.</td>
+          <td>Highest point about 4,800 m, per the operator. The route climbs to Muktinath (nearly 4,000 m; another operator lists about 3,800 m), sleeps lower at Kagbeni (about 2,800 m), then climbs again toward Lo Manthang (another operator lists about 3,840 m).</td>
+          <td>Passo dello Stelvio, 2,758 m. Also Passo Gavia at 2,621 m and Passo Giau at 2,236 m.</td>
+          <td>No altitude published. Key features: the Dinosaur Backbone at Ta Xua, plus trail days through Muong La, Mu Cang Chai and Tram Tau.</td>
+          <td>No altitude published. Key passes: Khau Pha, and O Quy Ho, which the plan calls Vietnam's highest, under Fansipan. Also Ta Xua and the Dinosaur Backbone.</td>
+        </tr>
+        <tr>
+          <td>Guided or self-guided</td>
+          <td>Self-guided. Free official BDR GPS tracks.</td>
+          <td>Self-guided.</td>
+          <td>Supported rally. Teams follow checkpoint route cards, with marshals, engineers, medics and support crew. Teams of 4–5 motorcycles; solo riders are placed in teams.</td>
+          <td>Guided group departure. Upper Mustang is a restricted area: the permit is issued only through a registered agency with a licensed guide, so a self-guided ride into Upper Mustang is not an option.</td>
+          <td>Self-guided. Each rider rents a bike in Milan and the group follows the planned loop.</td>
+          <td>Guided by Tigit Motorbikes. One guide per 5 riders, so this headcount is exactly one guide. A sixth rider would need a second guide. Optional support truck.</td>
+          <td>Self-guided on a Tigit rental, with Tigit's offline map. No guide. Tigit's Hanoi office is the backup.</td>
+        </tr>
+        <tr>
+          <td>Bike</td>
+          <td>Our own bikes, gravel-capable ADV or dual-sport.</td>
+          <td>Our own solid dual-sport bikes.</td>
+          <td>UK rental from Malle's partners Road Trip and Raceways (BMW, Triumph, Ducati, Yamaha, Royal Enfield), collected in London and trucked back to London after the finish. Any motorcycle is welcome.</td>
+          <td>Royal Enfield Himalayan, included in the tour, with petrol and a support jeep.</td>
+          <td>Ducati Multistrada V4 from HP Motorrad Rentals in San Giuliano Milanese, near Milan. Pickup Thu Sep 2, return Wed Sep 8 (7 days).</td>
+          <td>Yamaha WR155R Offroad. Gear is included: MX boots, full-face helmet, pads. Damage waiver included.</td>
+          <td>Honda XR150 or Yamaha WR155 Road. Bring your own gear, or ask Tigit what it rents. Waiver is $5 a day on the XR150 and included on the WR155 Road.</td>
+        </tr>
+        <tr>
+          <td>Group size</td>
+          <td colspan="7">About 5 riders, each on their own bike. Experienced; mountains and gravel are fine. Nepal's tour price of $3,000 each applies at 5 or more riders ($3,150 each for 1–4).</td>
+        </tr>
+        <tr>
+          <td>Per rider, on the ground</td>
+          <td>About $657–665 sharing rooms (3 motel rooms a night plus one Terlingua house for 3 nights), or $890–898 with your own room. Includes lodging, bike fuel, the OKC transit and the $25 park motorcycle pass. Not counted: meals, trailer or storage rental.</td>
+          <td>About $991 sharing rooms, or $1,117 with your own room. Includes lodging, truck and bike fuel, and 3 Canyonlands motorcycle passes. Not counted: meals, trailer or storage.</td>
+          <td>Packages £1,899–3,499 per rider (about $2,426–4,470 at £1 = $1.2774, Dec 17, 2026). Deluxe £3,399; Deluxe Plus with rental bike return £3,499 (about $4,470). £500 deposit. Includes camping and all meals. Not counted: bike rental, fuel (about £120), drinks.</td>
+          <td>Tour $3,000 at 5 or more riders, twin share, plus a $30 visa on arrival. Single room +$750. Not counted: travel insurance, the Kathmandu hotel on Nov 6, tips, meals outside the tour, airport transport, and gear you buy.
+            <span class="sub">Domestic Kathmandu–Pokhara flights are $190–290 and are counted in the with-flights total below, not in this ground figure.</span></td>
+          <td>About $3,150–3,360 twin share, or $3,740–3,950 with your own room. Built from the bike (€1,304), 8 hotel nights (€882 twin / €1,429 own room), fuel, tolls and meals, at €1 = $1.08 (Frankfurter rate, Dec 4, 2026).
+            <span class="sub">Not included: travel insurance, the AAA permit, the Tre Cime toll, optional extra bike cover, and riding gear.</span></td>
+          <td>About $1,770–1,872. Tour $1,565 (7 days at $185 plus 2 rest days at $135), plus 3 Hanoi nights, some meals, and a $25 e-visa.
+            <span class="sub">If the group rides the Tram Tau loop instead of resting, the tour is $1,615.</span></td>
+          <td>XR150, sharing a room: $514–670. XR150, own room: $692–914. WR155 Road, sharing: $617–772. WR155 Road, own room: $794–1,016. Includes the 9-day bike, 11 nights, fuel, food and the $25 e-visa.
+            <span class="sub">Not included: medical or travel insurance, gear, tips, drinks, Sapa activities, and repairs the waiver excludes.</span></td>
+        </tr>
+        <tr>
+          <td>Airfare from OKC</td>
+          <td>None. Drive or ride about 575 mi each way, about 8.5 hours.</td>
+          <td>None. Drive about 944 mi each way, with a night in Albuquerque.</td>
+          <td>Flights to London, not checked for June 2027. Return from Inverness to London by train or flight on Jun 27 is not included in the package.</td>
+          <td>OKC–Kathmandu round trip $1,850–2,050 (two stops, recent fare searches, not these dates). Plus Kathmandu–Pokhara round trip $190–290, foreign fares.</td>
+          <td>OKC–Milan round trip $878–1,366 typical. No nonstops. Recent fares, not these dates.</td>
+          <td colspan="2">OKC–Hanoi round trip $1,105–1,758. Kayak as of Dec 4, 2026: $1,105 low, $1,402–1,758 typical, usually 2 stops, 29 to 40 hours. Not these dates.</td>
+        </tr>
+        <tr>
+          <td>Per rider, with flights</td>
+          <td>Same as on the ground: about $657–665 sharing, $890–898 own room. Riding down and trailering come out within about $10 of each other.</td>
+          <td>Same as on the ground: about $991–1,117.</td>
+          <td>Package price plus flights to and from London, bike rental, fuel and the Inverness–London return. Flights and rental not yet priced.</td>
+          <td>About $5,100–5,400, shared room, including international and domestic flights and the visa. Add $750 for a single room.</td>
+          <td>About $4,030–4,730 twin share, or $4,620–5,320 with your own room.</td>
+          <td>About $2,875–3,630. About $2,925–3,680 if the Tram Tau loop is ridden.</td>
+          <td>About $1,619–2,774, depending on the bike, whether you share a room, and airfare. The trip overview rounds this to $1,620–2,770.</td>
+        </tr>
+        <tr>
+          <td>Licence, permit, visa</td>
+          <td>US licence with the motorcycle (M) endorsement; bikes must be street-legal in Texas. Big Bend NP motorcycle pass $25, valid 7 days. Passport book or card only if crossing at Boquillas (open Thu–Sun 9 am–4 pm).</td>
+          <td>US licence with the motorcycle endorsement. Canyonlands motorcycle pass $25 for 7 days, covers 2 bikes. No Arches timed entry in 2026; 2027 not announced.</td>
+          <td>UK ETA for US visitors, £20 from gov.uk. Visitors can drive on a valid full foreign licence for up to 12 months (UK police guidance); confirm motorcycle and rental rules with the rental partner. Riding is on the left.</td>
+          <td>Visa on arrival at Kathmandu: $30 for 15 days or $50 for 30 days. Passport valid at least 6 months, with two blank pages. US motorcycle licence plus an AAA International Driving Permit with the motorcycle box stamped. Upper Mustang, ACAP and TIMS permits are included in the 2027 tour price and handled by the operator.</td>
+          <td>US licence with the motorcycle (M) endorsement, plus an AAA International Driving Permit with the motorcycle box checked ($20; valid one year; AAA will not issue it more than six months before its start date, so apply from about March 2027). Passport required. The EU ETIAS authorisation is not running yet. Stay in Italy: HP bans cross-border riding without an insurance extension.</td>
+          <td colspan="2">Vietnam e-visa, $25 single-entry, up to 90 days, usually about 3 working days on the official portal. Passport valid at least 6 months, with a blank page. US riders: Vietnam accepts only 1968-convention IDPs. The AAA permit is a 1949 IDP, and the US is not a party to the 1968 convention, so it does not count. The US Embassy says foreign licences are not valid in Vietnam even with an IDP. This applies to both plans, because everyone rides their own bike.</td>
+        </tr>
+        <tr>
+          <td>Insurance notes</td>
+          <td>Standard motorcycle and health cover. Carry a satellite messenger: cell coverage is very limited in the park.</td>
+          <td>Standard motorcycle and health cover. Cell coverage is thin in some canyon and pass sections.</td>
+          <td>Malle recommends travel insurance. Get cover that includes riding a motorcycle in the UK; rental companies include insurance in their rates (Raceways).</td>
+          <td>Mandatory, per the operator. Get written confirmation that cover includes riding a bike over 125 cc, off-road riding, altitude to 4,800 m, and helicopter evacuation. Some plans exclude these.</td>
+          <td>Get travel insurance that covers riding and medical care in Italy. The HP rental includes third-party liability only; optional extra cover (Supercover) is sold, at a price not published. A credit card with room for a €3,000 deposit hold is required.</td>
+          <td colspan="2">A real gap: no policy was found that covers a US rider on a 150 cc bike in Vietnam without a licence Vietnam recognises. World Nomads and SafetyWing treat unlicensed riding as an exclusion. Genki Traveler's unlicensed cover is only for a “Light Motorcycle” (125 cc or less), so the XR150 (149 cc) and WR155 (155 cc) do not qualify. Tigit's damage waiver covers the rental bike only, not medical or evacuation. This is not legal or insurance advice; get a written answer from any insurer before booking.</td>
+        </tr>
+        <tr>
+          <td>Key deadlines</td>
+          <td>Terlingua house for Apr 4–7: reserve soon, 1 unit left, free cancellation before Apr 3, 2027. Alpine (Americas Best Value Inn): free cancellation before Apr 1. Marfa (Riata Inn): free cancellation before Apr 5. Van Horn pick showed no free cancellation.</td>
+          <td>Moab house for Jun 6–11: 1 unit, free cancellation before May 7, 2027. Ouray Alpenglow three-bedroom: 1 left, free cancellation before May 8. Albuquerque Imperial: before Jun 2.</td>
+          <td>100 motorcycle places, first come first served; Malle says it sells out each year. Deposits are non-refundable from 30 days after purchase. Cancelling more than 60 days before the start can move the place to next year, once.</td>
+          <td>The operator's tour page does not publish a deposit amount or a booking cut-off. Hold off on flights until the group is confirmed. Order the AAA permit with the motorcycle category. Tell Jay you're in, so the $3,000 group rate can be held.</td>
+          <td>HP takes 30% of the rental at booking. Cancel 30 or more days before the start (by about Aug 3, 2027) and that 30% becomes a credit for next season; 30 to 15 days out it is forfeited; after about Aug 18 the full rental is due. The €3,000 security hold is placed in the seven days before pickup. Apply for the AAA permit from about March 2027. City Hotel Merano and Hotel Royal (Menaggio) showed no free cancellation on the rates seen; check or switch to the backups before booking.</td>
+          <td>Guided tours: a cancellation under 14 days out costs the hotel nights plus $150 per bike. Confirm a written Tigit quote (the page also shows an unexplained $705 “start price”). Apply for the e-visa once the group is firm.</td>
+          <td>Tigit rentals take a $100 per-bike hold plus $50 at pickup. Exact bikes for Sep 28 have not been checked. Apply for the e-visa once the group is firm. Hold off on flights until the plan and weather window are picked.</td>
+        </tr>
+        <tr>
+          <td>Highlights</td>
+          <td>Big Bend National Park and Boquillas Overlook, the River Road and Santa Elena Canyon, FM 170 along the Rio Grande, Marfa, Pinto Canyon, and the Davis Mountains with McDonald Observatory and Fort Davis.</td>
+          <td>La Sal Mountain Loop and UT-128, Onion Creek, Shafer Trail and Potash, Paradox Valley, Telluride, Ouray, the Million Dollar Highway, Ophir Pass, Last Dollar Road and Lizard Head Pass.</td>
+          <td>Lizard Point start, Cornwall and Devon, Snowdonia, the Yorkshire Dales, the Lake District, the Scottish Lowlands, the west coast Highlands, the Castle of Mey finish, and the 100-rider ride to Inverness.</td>
+          <td>Kali Gandaki gorge, Muktinath, Kagbeni, Ghami, the walled city of Lo Manthang, the Chosur caves, the red cliffs of Dhakmar and Nepal's longest mani wall.</td>
+          <td>Lake Garda, Passo Giau and the Dolomites around Canazei and Cortina, Passo dello Stelvio, Passo Gavia, and Lake Como at Menaggio.</td>
+          <td>Mai Chau, the Dinosaur Backbone at Ta Xua, Muong La, gold rice terraces at Mu Cang Chai and La Pan Tan, and Tram Tau (with an optional packs-off loop and hot springs). No Sapa.</td>
+          <td>Mai Chau, Ta Xua and the Dinosaur Backbone, Khau Pha Pass, gold terraces at Mu Cang Chai, O Quy Ho Pass, a rest in Sapa, and Thac Ba Lake at Vu Linh on the way home.</td>
+        </tr>
+        <tr>
+          <td>Trip page</td>
+          <td><a href="https://big-bend-moto-2027.onrender.com">big-bend-moto-2027.onrender.com</a></td>
+          <td><a href="https://moab-telluride-moto-2027.onrender.com">moab-telluride-moto-2027.onrender.com</a></td>
+          <td><a href="great-malle-rally/">great-malle-rally guide</a></td>
+          <td><a href="https://nepal-moto-2027.onrender.com">nepal-moto-2027.onrender.com</a></td>
+          <td><a href="https://italy-moto-2027.onrender.com">italy-moto-2027.onrender.com</a></td>
+          <td><a href="https://vietnam-moto-2027.onrender.com/guided.html">vietnam-moto-2027.onrender.com/guided.html</a></td>
+          <td><a href="https://vietnam-moto-2027.onrender.com/self-guided.html">vietnam-moto-2027.onrender.com/self-guided.html</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="which">
+  <h2>Which trip is which</h2>
+  <div class="which">
+    <div class="card">
+      <span class="tag locked">Big Bend</span>
+      <h3>The US ride, on our own bikes</h3>
+      <p>The closest and cheapest trip, about $657–898 a rider with no flights, and the only one in the spring. It mixes a difficult BDR-X dirt loop with famous paved desert roads, and every rough stretch has a paved way around. Picked Dec 7, 2026.</p>
+    </div>
+    <div class="card">
+      <span class="tag locked">Moab–Telluride</span>
+      <h3>The mountain-and-desert loop</h3>
+      <p>A loop from Moab through Paradox Valley, Telluride, Ouray and the Million Dollar Highway, with dual-sport dirt (Onion Creek, Shafer and Potash, Ophir Pass, Last Dollar) in the main plan. About $991–1,117 a rider before meals. June 5–12, between Big Bend and Italy. Added Dec 7, 2026.</p>
+    </div>
+    <div class="card">
+      <span class="tag locked">Great Malle Rally</span>
+      <h3>The British end-to-end rally</h3>
+      <p>A supported 1,500-mile rally from Cornwall to the far north of Scotland, camping in belle tents with all food provided, on rental bikes collected in London and trucked back there. Packages £1,899–3,499 a rider (about $2,426–4,470), plus rental, fuel and flights. June 20–27, the week after Moab–Telluride. Added Dec 17, 2026.</p>
+    </div>
+    <div class="card">
+      <span class="tag locked">Nepal</span>
+      <h3>The high Himalaya trip</h3>
+      <p>Guided, restricted-area, and the highest of the six, with a published high point of 4,800 m. It is also the most expensive once flights are in, at about $5,100–5,400 a rider. You cannot do Upper Mustang on your own. The Nov 7 group departure is the locked plan.</p>
+    </div>
+    <div class="card">
+      <span class="tag locked">Italy</span>
+      <h3>The paved alpine loop</h3>
+      <p>Self-guided on big bikes, on famous passes, at your own pace. Mid-priced, and the most straightforward on licences: a US motorcycle licence plus an AAA permit is the normal paperwork. Early September is the locked window, so the group misses the August holiday crowds.</p>
+    </div>
+    <div class="card">
+      <span class="tag open">Vietnam</span>
+      <h3>The one still open</h3>
+      <p>A Tigit guided trail tour at about $2,875–3,630 with flights, or a self-guided rental following the video at about $1,619–2,774. Either way, US riders are unlicensed on these bikes, and no medical policy was found that covers that gap. The group still needs to pick a plan and a weather window.</p>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <h2>What's still open</h2>
+  <ul class="c">
+    <li><strong>All six:</strong> final headcount, and nothing is booked.</li>
+    <li><strong>Big Bend:</strong> confirm the headcount, twin vs own room, and ride vs trailer. Reserve the Terlingua house for Apr 4–7 soon (1 unit left, free cancellation before Apr 3, 2027). Decide whether to leave a truck and trailer in Alpine.</li>
+    <li><strong>Moab–Telluride:</strong> June 5–12 is the plan, on dual-sport bikes, with the Moab house picked. Still open: headcount, twin vs own room, and where the truck and trailer can sit at the Moab house. Reserve the Moab house for Jun 6–11 soon (1 unit, free cancellation before May 7, 2027) and the Ouray house for Jun 8–10 (1 left, free cancellation before May 8). Check early-June pass openings for Ophir and Last Dollar.</li>
+    <li><strong>The Great Malle Rally:</strong> the Jun 20–27 rally can fit around a London class; decide who rides and whether anyone rides pillion; get UK ETAs (£20 each); ask Malle for a Road Trip or Raceways rental quote and confirm whether package prices include VAT; book the Inverness to London train or flight for Jun 27. Nothing is reserved, and places sell out.</li>
+    <li><strong>Nepal:</strong> confirm who is in, single vs shared rooms, and get the operator's deposit terms, which are not published on the tour page.</li>
+    <li><strong>Italy:</strong> twin vs own room, then bike and hotel reservations when the group is firm. Apply for AAA permits from about March 2027.</li>
+    <li><strong>Vietnam:</strong> guided or self-guided; late September or mid-October; how the group handles the licence and insurance gap; then a Tigit quote and flights.</li>
+  </ul>
+</section>
+
+<figure>
+  <img src="img/italy-giau.jpg" alt="The road over Passo Giau winding through meadows below the Dolomites">
+  <figcaption>Passo Giau, Dolomites. Photo: Kallerna, CC BY-SA 4.0, via Wikimedia Commons. Hero photos: Ross Maxwell Scenic Drive, Big Bend, Jonathan Cutrer, CC BY 2.0; Passo Giau, Kallerna, CC BY-SA 4.0; Khau Pha Pass, Doan Tuan, CC0.</figcaption>
+</figure>
+
+</div>
+
+<div id="view-roads" class="view-roads">
+<section id="roads-glance">
+  <h2>At a glance</h2>
+  <div class="grid">
+    <div class="card"><div class="big">10 roads</div><div class="lab">From the "Top 10 Legendary US Motorcycle Roads" reel by moto_riders_universe</div></div>
+    <div class="card"><div class="big">510 mi</div><div class="lab">Closest base to Edmond: Leakey, TX (Twisted Sisters)</div></div>
+    <div class="card"><div class="big">1,581 mi</div><div class="lab">Farthest base: Carmel-by-the-Sea, CA (Pacific Coast Highway)</div></div>
+    <div class="card"><div class="big">11.5–469 mi</div><div class="lab">Road lengths, from the Tail of the Dragon to the Blue Ridge Parkway</div></div>
+  </div>
+  <div class="note"><strong>Not booked yet.</strong> These are research guides for the riding group. Nothing has been reserved and no property has been contacted. Prices on the road pages are estimates from the source named, seen Dec 14, 2026. Distances are from Edmond, OK, computed with OSRM. Check current road conditions before riding.</div>
+</section>
+
+<section id="roads-map">
+  <h2>Where the roads are</h2>
+  <div class="rm" data-src="roads/all-roads.geojson"></div>
+</section>
+
+<section id="roads">
+  <h2>The legendary roads</h2>
+  <div class="trips">
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/tail-of-the-dragon.webp" alt="Tail of the Dragon" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 1 of 10</span></div>
+        <h3>Tail of the Dragon · US 129 at Deals Gap, NC/TN border</h3>
+        <p>318 curves in 11 miles, with no intersections along the way. 318 curves in 11 miles through national forest, with no intersections or driveways along the route.</p>
+        <div class="lab">11.5 mi · Best: Apr–Jun, mid-Sep–Oct</div>
+        <div class="lab">Base: Robbinsville, NC (or right at Deals Gap) · about 918 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate. Temporary closures from downed trees, rockslides or crashes are posted on tailofthedragon.com.</div>
+        <div class="lab hl">Highlights: 318 curves in 11 miles · Rider resorts right at Deals Gap · Pairs with Cherohala Skyway</div>
+        <a class="mapthumb" href="roads/tail-of-the-dragon.html#route"><img src="img/map-road-tail-of-the-dragon.jpg" alt="Route map of Tail of the Dragon" loading="lazy"></a>
+        <a class="btn" href="roads/tail-of-the-dragon.html">Open the Tail of the Dragon page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/blue-ridge-parkway.webp" alt="Blue Ridge Parkway" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 2 of 10</span></div>
+        <h3>Blue Ridge Parkway · Rockfish Gap, VA to Cherokee, NC</h3>
+        <p>469 miles of ridge-top road with no stop signs or traffic lights. A slow, scenic 469-mile parkway along the Appalachian highlands with long-range vistas; popular with motorcyclists.</p>
+        <div class="lab">469 mi · Best: Spring–fall; Oct color</div>
+        <div class="lab">Base: Asheville, NC (mid-route) or Blowing Rock, NC · about 984 mi drive from Edmond</div>
+        <div class="lab">Closures: Winter weather closures are common. On Dec 14, 2026 NPS listed closures including Virginia MP 29.1 to 45.5 and 76.4 to 85.9, and much of the North Carolina stretch south of Mount Mitchell. The James River Bridge (MP 63.5 to 63.9) is closed for rehabilitation. Check the NPS road status page before riding.</div>
+        <div class="lab hl">Highlights: 469 miles, no stop lights · Linn Cove Viaduct · Asheville food and beer scene</div>
+        <a class="mapthumb" href="roads/blue-ridge-parkway.html#route"><img src="img/map-road-blue-ridge-parkway.jpg" alt="Route map of Blue Ridge Parkway" loading="lazy"></a>
+        <a class="btn" href="roads/blue-ridge-parkway.html">Open the Blue Ridge Parkway page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/beartooth-highway.webp" alt="Beartooth Highway" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 3 of 10</span></div>
+        <h3>Beartooth Highway · US 212, Red Lodge to Cooke City, MT (via Wyoming)</h3>
+        <p>Switchbacks up to a 10,947-ft pass and a treeless alpine plateau into Yellowstone's northeast gate. High alpine highway with stacked switchbacks and a treeless plateau above treeline, leading to Yellowstone's northeast entrance.</p>
+        <div class="lab">64 mi · Best: Jul–Sep (opens late May)</div>
+        <div class="lab">Base: Red Lodge, MT · about 1,209 mi drive from Edmond</div>
+        <div class="lab">Closures: Seasonal closure roughly mid-October to late May. Summer snowstorms can close it temporarily.</div>
+        <div class="lab hl">Highlights: 10,947-ft Beartooth Pass · Yellowstone northeast entrance · Chief Joseph Scenic Byway loop</div>
+        <a class="mapthumb" href="roads/beartooth-highway.html#route"><img src="img/map-road-beartooth-highway.jpg" alt="Route map of Beartooth Highway" loading="lazy"></a>
+        <a class="btn" href="roads/beartooth-highway.html">Open the Beartooth Highway page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/million-dollar-highway.webp" alt="Million Dollar Highway" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 4 of 10</span></div>
+        <h3>Million Dollar Highway · US 550, Ouray to Silverton, CO</h3>
+        <p>Cliff-cut lanes over 11,018-ft Red Mountain Pass, part of the San Juan Skyway. A narrow mountain highway over 11,018-ft Red Mountain Pass, carved into cliffs above steep drop-offs, part of the San Juan Skyway.</p>
+        <div class="lab">32 mi · Best: Summer–fall</div>
+        <div class="lab">Base: Ouray, CO (or Silverton) · about 805 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate; closures are event-driven (avalanche control, rockfall, mud). Severe flooding in July 2026 shut Red Mountain Pass for two days (CDOT, via passopenings.com). Check COtrip.</div>
+        <div class="lab hl">Highlights: Red Mountain Pass 11,018 ft · Ouray hot springs · San Juan Skyway loop</div>
+        <a class="mapthumb" href="roads/million-dollar-highway.html#route"><img src="img/map-road-million-dollar-highway.jpg" alt="Route map of Million Dollar Highway" loading="lazy"></a>
+        <a class="btn" href="roads/million-dollar-highway.html">Open the Million Dollar Highway page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/pacific-coast-highway.webp" alt="Pacific Coast Highway (CA 1)" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 5 of 10</span></div>
+        <h3>Pacific Coast Highway · Big Sur coast, California (Carmel to San Simeon)</h3>
+        <p>Two-lane cliff road above the Pacific, with the Bixby Creek Bridge. California's coastal highway; the Big Sur stretch is a two-lane cliff road above the Pacific with the Bixby Creek Bridge.</p>
+        <div class="lab">70 mi (Big Sur scenic section) · Best: Year-round; late Sep–Oct</div>
+        <div class="lab">Base: Carmel-by-the-Sea, CA (north) or Cambria / San Simeon (south) · about 1,581 mi drive from Edmond</div>
+        <div class="lab">Closures: Big Sur was open on Dec 14, 2026, but Caltrans listed several one-way traffic-control zones for slide and bridge work (e.g. Rocky Creek Bridge to Rocky Creek Viaduct through Feb 26, 2027; Point Sur area through Dec 31, 2026). Slides have closed the road for months in past years. Check Caltrans QuickMap.</div>
+        <div class="lab hl">Highlights: Bixby Creek Bridge · Big Sur cliffs and redwoods · Carmel dining</div>
+        <a class="mapthumb" href="roads/pacific-coast-highway.html#route"><img src="img/map-road-pacific-coast-highway.jpg" alt="Route map of Pacific Coast Highway" loading="lazy"></a>
+        <a class="btn" href="roads/pacific-coast-highway.html">Open the Pacific Coast Highway page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/cherohala-skyway.webp" alt="Cherohala Skyway" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 6 of 10</span></div>
+        <h3>Cherohala Skyway · Tellico Plains, TN to Robbinsville, NC</h3>
+        <p>A 43-mile National Scenic Byway over high mountains, with sweeping corners and ridge views. A 43-mile National Scenic Byway over 5,400-ft mountains, known for sweeping corners and ridge views; no services along the route.</p>
+        <div class="lab">43 mi (published) · Best: Spring–fall</div>
+        <div class="lab">Base: Tellico Plains, TN or Robbinsville, NC · about 877 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate (passopenings.com, citing Cherokee National Forest). Weather closures happen in winter.</div>
+        <div class="lab hl">Highlights: 43 miles of ridge-top sweepers · No services: fuel up first · Pairs with the Dragon</div>
+        <a class="mapthumb" href="roads/cherohala-skyway.html#route"><img src="img/map-road-cherohala-skyway.jpg" alt="Route map of Cherohala Skyway" loading="lazy"></a>
+        <a class="btn" href="roads/cherohala-skyway.html">Open the Cherohala Skyway page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/lolo-pass.webp" alt="Lolo Pass (US 12)" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 7 of 10</span></div>
+        <h3>Lolo Pass (US 12) · US 12, Kooskia, ID to Lolo, MT</h3>
+        <p>Mile after mile of river curves along the Lochsa, then over Lolo Pass into Montana. US 12 follows the Lochsa River through the Clearwater National Forest with mile after mile of river curves, crossing Lolo Pass into Montana.</p>
+        <div class="lab">136 mi · Best: Jun–Sep</div>
+        <div class="lab">Base: Missoula, MT (east end) or Lowell / Kooskia, ID · about 1,551 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate; winter snow, ice and occasional closures.</div>
+        <div class="lab hl">Highlights: 136 miles of river curves · Lochsa Lodge mid-route · Lolo Pass Visitor Center</div>
+        <a class="mapthumb" href="roads/lolo-pass.html#route"><img src="img/map-road-lolo-pass.jpg" alt="Route map of Lolo Pass (US 12)" loading="lazy"></a>
+        <a class="btn" href="roads/lolo-pass.html">Open the Lolo Pass (US 12) page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/utah-scenic-byway.webp" alt="Utah Scenic Byway 12" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag open">Assumption: Byway 12</span></div>
+        <h3>Utah Scenic Byway (likely Scenic Byway 12) · US 89 near Panguitch to SR 24 near Torrey, UT</h3>
+        <p>Red-rock canyons, the exposed Hogback ridge, and Boulder Mountain at about 9,600 ft. The reel only says "Utah Scenic Byway"; this guide treats it as Scenic Byway 12, which is unconfirmed.</p>
+        <div class="lab">123 mi · Best: Late spring–fall</div>
+        <div class="lab">Base: Torrey, UT or Escalante / Boulder, UT · about 1,026 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal gate. Winter storms can make Boulder Mountain hazardous.</div>
+        <div class="lab hl">Highlights: The Hogback ridge · Bryce Canyon and Capitol Reef · Assumption: Scenic Byway 12</div>
+        <a class="mapthumb" href="roads/utah-scenic-byway.html#route"><img src="img/map-road-utah-scenic-byway.jpg" alt="Route map of Utah Scenic Byway (likely Scenic Byway 12)" loading="lazy"></a>
+        <a class="btn" href="roads/utah-scenic-byway.html">Open the Utah Scenic Byway (likely Scenic Byway 12) page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/twisted-sisters.webp" alt="The Twisted Sisters" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 9 of 10</span></div>
+        <h3>The Twisted Sisters · RM 335, 336 and 337, Texas Hill Country, around Leakey</h3>
+        <p>Three twisting ranch roads forming a roughly 100-mile loop through Camp Wood, Barksdale and Leakey. Three twisting Hill Country ranch roads forming a roughly 100-mile loop through Camp Wood, Barksdale, Leakey and Vanderpool.</p>
+        <div class="lab">99 mi loop · Best: Mar–May, Sep–Nov</div>
+        <div class="lab">Base: Leakey, TX · about 510 mi drive from Edmond</div>
+        <div class="lab">Closures: No seasonal closures.</div>
+        <div class="lab hl">Highlights: ~100-mile loop from Leakey · Closest road to Edmond (510 mi) · Spring and fall riding</div>
+        <a class="mapthumb" href="roads/twisted-sisters.html#route"><img src="img/map-road-twisted-sisters.jpg" alt="Route map of The Twisted Sisters" loading="lazy"></a>
+        <a class="btn" href="roads/twisted-sisters.html">Open the The Twisted Sisters page</a>
+      </div>
+    </article>
+    <article class="trip" data-category="motorcycle">
+      <img src="img/roads/iron-mountain-road.webp" alt="Iron Mountain Road" loading="lazy">
+      <div class="body">
+        <div class="tagrow"><span class="catpill">Motorcycle</span><span class="tag locked">Legendary road 10 of 10</span></div>
+        <h3>Iron Mountain Road · US 16A, Custer State Park to Mount Rushmore / Keystone, SD</h3>
+        <p>Three pigtail bridges and three one-lane tunnels, some framing Mount Rushmore. Black Hills road famous for three pigtail bridges and three one-lane tunnels, some of which frame Mount Rushmore.</p>
+        <div class="lab">17 mi · Best: Spring–fall</div>
+        <div class="lab">Base: Keystone, SD or Custer, SD · about 863 mi drive from Edmond</div>
+        <div class="lab">Closures: Periodic winter closures. Nearby Needles Highway closes with the first snow and reopens April 1 or later.</div>
+        <div class="lab hl">Highlights: Pigtail bridges and Rushmore tunnels · Needles Highway nearby · Custer State Park lodges</div>
+        <a class="mapthumb" href="roads/iron-mountain-road.html#route"><img src="img/map-road-iron-mountain-road.jpg" alt="Route map of Iron Mountain Road" loading="lazy"></a>
+        <a class="btn" href="roads/iron-mountain-road.html">Open the Iron Mountain Road page</a>
+      </div>
+    </article>
+  </div>
+  <p class="small" style="margin-top:12px">Route map thumbnails: map data © OpenStreetMap contributors. Card photos, all via Wikimedia Commons: Tail of the Dragon, William Klos, CC BY 2.0; Blue Ridge Parkway, Ron Cogswell, CC BY 2.0; Beartooth Highway, WizardFusion, Public domain; Million Dollar Highway, Reinhard Schön, CC BY-SA 3.0; Pacific Coast Highway, Diliff, CC BY-SA 3.0; Cherohala Skyway, David Ratledge, CC BY 4.0; Lolo Pass (US 12), the Lochsa River, which US 12 follows. Original uploader was John.paul.james at en.wikipedia, Public domain; Utah Scenic Byway (likely Scenic Byway 12), Crevans, Public domain; The Twisted Sisters, Larry D. Moore, CC BY 4.0; Iron Mountain Road, Kimon Berlin, CC BY 2.5.</p>
+</section>
+
+<section id="roads-compare">
+  <h2>At a glance: all 10 roads</h2>
+  <div class="tw"><table><thead><tr><th>#</th><th>Road</th><th>Distance</th><th>Best months</th><th>Base town</th><th>From Edmond</th></tr></thead><tbody><tr><td>1</td><td><a href="roads/tail-of-the-dragon.html">Tail of the Dragon</a></td><td>11.5 mi</td><td>Apr–Jun, mid-Sep–Oct</td><td>Robbinsville, NC (or right at Deals Gap)</td><td>918 mi</td></tr><tr><td>2</td><td><a href="roads/blue-ridge-parkway.html">Blue Ridge Parkway</a></td><td>469 mi</td><td>Spring–fall; Oct color</td><td>Asheville, NC (mid-route) or Blowing Rock, NC</td><td>984 mi</td></tr><tr><td>3</td><td><a href="roads/beartooth-highway.html">Beartooth Highway</a></td><td>64 mi</td><td>Jul–Sep (opens late May)</td><td>Red Lodge, MT</td><td>1,209 mi</td></tr><tr><td>4</td><td><a href="roads/million-dollar-highway.html">Million Dollar Highway</a></td><td>32 mi</td><td>Summer–fall</td><td>Ouray, CO (or Silverton)</td><td>805 mi</td></tr><tr><td>5</td><td><a href="roads/pacific-coast-highway.html">Pacific Coast Highway (CA 1)</a></td><td>70 mi (Big Sur scenic section)</td><td>Year-round; late Sep–Oct</td><td>Carmel-by-the-Sea, CA (north) or Cambria / San Simeon (south)</td><td>1,581 mi</td></tr><tr><td>6</td><td><a href="roads/cherohala-skyway.html">Cherohala Skyway</a></td><td>43 mi (published)</td><td>Spring–fall</td><td>Tellico Plains, TN or Robbinsville, NC</td><td>877 mi</td></tr><tr><td>7</td><td><a href="roads/lolo-pass.html">Lolo Pass (US 12)</a></td><td>136 mi</td><td>Jun–Sep</td><td>Missoula, MT (east end) or Lowell / Kooskia, ID</td><td>1,551 mi</td></tr><tr><td>8</td><td><a href="roads/utah-scenic-byway.html">Utah Scenic Byway 12</a></td><td>123 mi</td><td>Late spring–fall</td><td>Torrey, UT or Escalante / Boulder, UT</td><td>1,026 mi</td></tr><tr><td>9</td><td><a href="roads/twisted-sisters.html">The Twisted Sisters</a></td><td>99 mi loop</td><td>Mar–May, Sep–Nov</td><td>Leakey, TX</td><td>510 mi</td></tr><tr><td>10</td><td><a href="roads/iron-mountain-road.html">Iron Mountain Road</a></td><td>17 mi</td><td>Spring–fall</td><td>Keystone, SD or Custer, SD</td><td>863 mi</td></tr></tbody></table></div>
+</section>
+
+<section id="roads-top">
+  <h2>Top picks across all 10</h2>
+  <div class="grid">
+<div class="card"><h3>Closest to home</h3><p>Twisted Sisters, about 510 mi from Edmond, a long day's ride. Then Million Dollar Highway / Ouray (805 mi) and Iron Mountain Road (863 mi).</p></div>
+<div class="card"><h3>Best combined trips</h3><p>Dragon + Cherohala (+ BRP south end) from Robbinsville or Tellico Plains. Iron Mountain + Needles + Wildlife Loop in the Black Hills. Million Dollar Highway + San Juan Skyway, with Byway 12 reachable via Moab. Beartooth + Chief Joseph + Yellowstone.</p></div>
+<div class="card"><h3>Best rider bases</h3><p>Two Wheel Inn and Lodge at Tellico (motorcycle garages), Deal's Gap Motorcycle Resort (on the Dragon), Leakey Inn (motorcycle-friendly), Lochsa Lodge (on US 12).</p></div>
+<div class="card"><h3>Season watch-outs</h3><p>Beartooth opens about late May and closes mid-October. BRP and Iron Mountain / Needles have winter closures. Lolo Pass and Boulder Mountain get snow fall through spring. Big Sur has slide-related one-way controls.</p></div>
+<div class="card"><h3>Fly-in picks</h3><p>Missoula (6 mi to town) for Lolo, Monterey (8 mi to Carmel) for Big Sur, Asheville (15 mi), Rapid City (29 mi to Keystone), Montrose (31 mi to Ouray).</p></div>
+<div class="card"><h3>Splurge stays</h3><p>Post Ranch Inn and Alila Ventana (Big Sur), L'Auberge Carmel, Omni Grove Park Inn (Asheville), Beaumont Hotel (Ouray), Historic Tapoco Lodge, State Game Lodge (Custer State Park).</p></div>
+</div>
+</section>
+</div>
+
+</main>
+
+<footer>
+  <div class="q">The Bucket List</div>
+  <div>Questions: ask Jay. Plan drafted Dec 7, 2026. Prices and details can change; nothing here is booked.</div>
+  <div class="src">
+    Full itineraries, hotel picks, packing lists and sources are on each trip page:
+    <a href="https://big-bend-moto-2027.onrender.com">Big Bend</a> ·
+    <a href="https://moab-telluride-moto-2027.onrender.com">Moab–Telluride</a> ·
+    <a href="great-malle-rally/">The Great Malle Rally</a> ·
+    <a href="https://nepal-moto-2027.onrender.com">Nepal</a> ·
+    <a href="https://italy-moto-2027.onrender.com">Italy</a> ·
+    <a href="https://vietnam-moto-2027.onrender.com">Vietnam</a>.
+    Figures on this page are taken from those plans, checked Dec 7, 2026.
+  </div>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+/* Legendary Roads is a category pill. #roads and #roads-* still open that view. */
+(function(){
+  function roadsWanted(){
+    var q=new URLSearchParams(location.search).get('view');
+    var h=location.hash;
+    return h==='#roads'||h.indexOf('#roads-')===0||q==='roads';
+  }
+  if(roadsWanted()) document.body.classList.add('show-roads');
+})();
+</script>
+<div id="bucket-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bucket-modal-title">
+    <h2 id="bucket-modal-title">Add to Bucket List</h2>
+    <p class="lead">Any signed-in member can add a trip or another experience.</p>
+    <form id="bucket-form">
+      <label for="bucket-title">Title</label>
+      <input id="bucket-title" name="title" required maxlength="80" autocomplete="off">
+      <label for="bucket-category">Category</label>
+      <select id="bucket-category" name="category" required>
+        <option value="motorcycle">Motorcycle</option>
+        <option value="travel">Travel</option>
+        <option value="adventure">Off-Road / Adventure</option>
+        <option value="event">Events</option>
+        <option value="experience">Experiences</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="bucket-summary">Summary</label>
+      <textarea id="bucket-summary" name="summary" required maxlength="600"></textarea>
+      <label for="bucket-timing">Timing <span class="small">(optional)</span></label>
+      <input id="bucket-timing" name="timing" maxlength="60" placeholder="June 2027, or Someday" autocomplete="off">
+      <label for="bucket-location">Location <span class="small">(optional)</span></label>
+      <input id="bucket-location" name="location" maxlength="80" autocomplete="off">
+      <label for="bucket-link">Link <span class="small">(optional, http or https)</span></label>
+      <input id="bucket-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://" autocomplete="off">
+      <p class="mstatus" role="status"></p>
+      <div class="rowbtns">
+        <button class="btn" type="submit">Add to Bucket List</button>
+        <button class="btn ghost" type="button" id="bucket-cancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="auth.js"></script>
+<script src="vote.js" defer></script>
+</body>
+</html>

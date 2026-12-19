@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Riders · The Bucket List</title>
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="wide">
+  <p class="eyebrow">The Bucket List · 2027</p>
+  <h1>Riders</h1>
+  <p class="lead" id="lead">Admins create invites and can turn an account off.</p>
+  <p class="back"><a href="index.html">Back to The Bucket List</a></p>
+  <section>
+    <h2>New invite</h2>
+    <form id="invite" class="row">
+      <label>Name <input name="name" required maxlength="48"></label>
+      <label>Role
+        <select name="role"><option value="rider">Rider</option><option value="admin">Admin</option></select>
+      </label>
+      <button type="submit">Create invite</button>
+    </form>
+    <p class="status" id="invite-status" role="status"></p>
+    <p id="link" hidden>Copy this link now. It is not shown again. <a id="link-a" href=""></a></p>
+  </section>
+  <section>
+    <h2>Open invites</h2>
+    <ul id="invites"></ul>
+  </section>
+  <section>
+    <h2>Accounts</h2>
+    <ul id="users"></ul>
+  </section>
+</main>
+<script src="auth.js"></script>
+<script>
+var lead = document.getElementById("lead");
+var inviteStatus = document.getElementById("invite-status");
+var linkBox = document.getElementById("link");
+var linkA = document.getElementById("link-a");
+function fail(res) { throw new Error((res.body && res.body.error) || "Request failed."); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function load() {
+  return motoFetch("/admin/users").then(function (res) {
+    if (res.status === 401) { location.href = "signin.html"; return; }
+    if (!res.ok) { lead.textContent = (res.body && res.body.error) || "Admins only."; return; }
+    document.getElementById("invites").innerHTML = (res.body.invites || []).map(function (inv) {
+      return "<li><span>" + esc(inv.kind) + " · " + esc(inv.display_name || "") + " · " + esc(inv.role || "") + "</span> <button data-revoke=\"" + esc(inv.id) + "\">Revoke</button></li>";
+    }).join("") || "<li>No open invites.</li>";
+    document.getElementById("users").innerHTML = (res.body.users || []).map(function (u) {
+      return "<li><span>" + esc(u.name) + " · " + esc(u.email) + " · " + esc(u.role) + (u.disabled ? " · disabled" : "") + "</span> " +
+        "<button data-disable=\"" + esc(u.id) + "\" data-off=\"" + (u.disabled ? "0" : "1") + "\">" + (u.disabled ? "Enable" : "Disable") + "</button> " +
+        "<button data-reset=\"" + esc(u.id) + "\">Reset password</button> " +
+        "<button data-delete=\"" + esc(u.id) + "\">Delete</button></li>";
+    }).join("");
+  });
+}
+document.getElementById("invite").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var form = e.target;
+  inviteStatus.textContent = "Creating…";
+  motoFetch("/admin/invites", { method: "POST", body: { name: form.name.value, role: form.role.value } }).then(function (res) {
+    if (!res.ok) fail(res);
+    linkBox.hidden = false;
+    linkA.textContent = res.body.link;
+    linkA.href = res.body.link;
+    inviteStatus.textContent = "Invite created.";
+    form.reset();
+    return load();
+  }).catch(function (err) { inviteStatus.textContent = err.message; });
+});
+document.body.addEventListener("click", function (e) {
+  var btn = e.target.closest("button");
+  if (!btn) return;
+  var req = null;
+  if (btn.dataset.revoke) req = motoFetch("/admin/invites/revoke", { method: "POST", body: { id: btn.dataset.revoke } });
+  if (btn.dataset.disable) req = motoFetch("/admin/users/disable", { method: "POST", body: { userId: btn.dataset.disable, disabled: btn.dataset.off === "1" } });
+  if (btn.dataset.reset) req = motoFetch("/admin/users/reset", { method: "POST", body: { userId: btn.dataset.reset } });
+  if (btn.dataset.delete) {
+    if (!confirm("Delete this account and its votes?")) return;
+    req = motoFetch("/admin/users/delete", { method: "POST", body: { userId: btn.dataset.delete } });
+  }
+  if (!req) return;
+  req.then(function (res) {
+    if (!res.ok) fail(res);
+    if (res.body && res.body.link) {
+      linkBox.hidden = false;
+      linkA.textContent = res.body.link;
+      linkA.href = res.body.link;
+      inviteStatus.textContent = "Reset link created. Copy it now.";
+    }
+    return load();
+  }).catch(function (err) { inviteStatus.textContent = err.message; });
+});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lewis Expedition · The Bucket List</title>
+<meta name="description" content="24-month yacht expedition from Fort Lauderdale to Southeast Alaska, November 2026 to October 2028.">
+<style>
+:root{--ink:#1d1b19;--mute:#5f5a54;--line:#e6e0d8;--bg:#faf7f2;--card:#fff;--accent:#8a3a1f;--accent2:#5e2a16;--sand:#f1e9dc;--warn:#b4381e;--warnbg:#fbece7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent2)}
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:#241b17 center/cover no-repeat;overflow:hidden}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.72) 100%)}
+.hero .in{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:72px 20px 36px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:8px 0 12px}
+.hero p{margin:0;font-size:18px;max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:14px}
+.credit{max-width:860px;margin:6px auto 0;padding:0 20px;font-size:11.5px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:8px}
+nav .in{max-width:860px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav a{white-space:nowrap;padding:12px 10px;font-size:14px;text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:8px 20px 56px}
+section{padding-top:32px}
+h2{font-size:26px;margin:0 0 12px}
+p{margin:0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.big{font-size:26px;font-weight:700;line-height:1.1}
+.lab{font-size:13px;color:var(--mute);margin-top:4px}
+.note{background:var(--sand);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.small{font-size:13px;color:var(--mute)}
+footer{background:#241b17;color:#e9e1d6;padding:34px 20px;text-align:center;font-size:14px}
+footer a{color:#f2c9bd}
+.voterbar{background:var(--sand);border-bottom:1px solid var(--line)}
+.voterbar .in{max-width:860px;margin:0 auto;padding:10px 20px}
+.voterform{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0}
+.voterform .vname{font-weight:700}
+.voterform .vhint,.voterform .vstatus{font-size:13.5px;color:var(--mute)}
+.votewrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.votebtn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:15px;font-weight:650;cursor:pointer;border:1.5px solid var(--accent);background:#fff;color:var(--accent2);border-radius:999px;padding:7px 14px}
+.votebtn.mine{background:var(--accent);color:#fff}
+.votebtn .vcount{background:var(--sand);border-radius:999px;padding:1px 8px;font-size:13.5px}
+.roadvote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
+.roadvote .rvtxt span{display:block;font-size:13.5px;color:var(--mute)}
+@media (max-width:520px){main{padding:4px 16px 48px}.hero{min-height:56vh}}
+</style>
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<header class="hero">
+  <img class="bg" src="photos/m02-exumas-staniel-cay.webp" alt="Turquoise waters of the Exuma Cays, Bahamas">
+  <div class="in">
+    <div class="eyebrow">The Bucket List · Yacht / Expedition</div>
+    <h1>Lewis Expedition</h1>
+    <p>24-Month Yacht Expedition — Fort Lauderdale to Southeast Alaska</p>
+    <div class="chips">
+      <span class="chip">Nov 2026 – Oct 2028</span>
+      <span class="chip">24 months</span>
+      <span class="chip">54 stops</span>
+      <span class="chip">10 optional side trips</span>
+      <span class="chip">~7,565–10,330 nm</span>
+    </div>
+  </div>
+</header>
+<p class="credit">Photo: Turquoise waters of the Exuma Cays, Bahamas. Rüdiger Stehn from Kiel, Deutschland, CC BY-SA 2.0.</p>
+<nav><div class="in">
+  <a href="../index.html">The Bucket List</a>
+  <a href="#glance">Overview</a>
+  <a href="#route">Route</a>
+  <a href="#top10">Top 10</a>
+  <a href="#flyin">Fly-in legs</a>
+  <a href="#reserve">Reserve ahead</a>
+  <a href="#months">Months</a>
+  <a href="#sides">Side trips</a>
+</div></nav>
+<main>
+<section id="glance">
+  <h2>Overview</h2>
+  <div class="grid" id="stats"></div>
+  <p id="vessel"></p>
+  <div class="note" id="science"></div>
+  <p class="small" id="privacy"></p>
+</section>
+<section id="route">
+  <h2>Route</h2>
+  <div class="maptools"><label><input type="checkbox" id="side-toggle"> Show optional side trips</label></div>
+  <div id="lewis-map" class="lewis-map" role="img" aria-label="Lewis Expedition route map"></div>
+  <p class="mapnote">Approximate place-level coordinates; not for navigation.</p>
+  <div class="legend-row" id="map-legend"></div>
+</section>
+<section id="top10"><h2>Top 10 voyage highlights</h2><div class="cardgrid" id="top10-list"></div></section>
+<section id="flyin"><h2>Best fly-in legs for friends</h2><div class="cardgrid" id="flyin-list"></div></section>
+<section id="reserve"><h2>Reserve ahead and permits</h2><div class="cardgrid" id="reserve-list"></div></section>
+<section id="months">
+  <h2>Month by month</h2>
+  <div class="filters" id="phase-filters" role="toolbar" aria-label="Filter months by region">
+    <button type="button" data-phase="all" aria-pressed="true">All 24 Months</button>
+    <button type="button" data-phase="caribbean" aria-pressed="false">Bahamas &amp; Caribbean</button>
+    <button type="button" data-phase="panama" aria-pressed="false">Panama &amp; Central America</button>
+    <button type="button" data-phase="mexico" aria-pressed="false">Mexico &amp; California</button>
+    <button type="button" data-phase="pnw" aria-pressed="false">PNW &amp; Alaska</button>
+  </div>
+  <div class="jump" id="month-jump"></div>
+  <div id="month-list"></div>
+</section>
+<section id="sides"><h2>Optional side trips</h2><div class="sidegrid" id="side-list"></div></section>
+</main>
+<footer>
+  <div><a href="../index.html">Back to The Bucket List</a></div>
+  <div class="small" style="margin-top:8px">Public-safe guide. Nothing here is booked.</div>
+</footer>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script src="map.js"></script>
+<script src="../auth.js"></script>
+<script src="../vote.js" defer></script>
+</body>
+</html>
