@@ -295,7 +295,7 @@
     tv.insertBefore(totalsSection("trip"), tv.firstChild);
     rv.insertBefore(totalsSection("road"), rv.firstChild);
     var map = { "big-bend-moto-2027": "big-bend", "moab-telluride-moto-2027": "moab-telluride", "italy-moto-2027": "italy", "vietnam-moto-2027": "vietnam", "nepal-moto-2027": "nepal" };
-    var local = { "great-malle-rally/": "great-malle-rally", "great-malle-rally/index.html": "great-malle-rally", "lewis-expedition/": "lewis-expedition", "lewis-expedition/index.html": "lewis-expedition" };
+    var local = { "great-malle-rally/": "great-malle-rally", "great-malle-rally/index.html": "great-malle-rally", "lewis-expedition/": "lewis-expedition", "lewis-expedition/index.html": "lewis-expedition", "italy/": "italy", "italy/index.html": "italy" };
     tv.querySelectorAll("#trips article.trip").forEach(function (card) {
       var id = null;
       card.querySelectorAll("a[href]").forEach(function (a) {
@@ -318,7 +318,7 @@
       card.querySelector(".body").insertAdjacentHTML("beforeend", btnHTML("road", id));
     });
     TRIPS.forEach(function (t) {
-      t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "https://italy-moto-2027.onrender.com", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com", "great-malle-rally": "great-malle-rally/", "lewis-expedition": "lewis-expedition/" }[t[0]];
+      t.href = { "big-bend": "https://big-bend-moto-2027.onrender.com", "moab-telluride": "https://moab-telluride-moto-2027.onrender.com", italy: "italy/", vietnam: "https://vietnam-moto-2027.onrender.com", nepal: "https://nepal-moto-2027.onrender.com", "great-malle-rally": "great-malle-rally/", "lewis-expedition": "lewis-expedition/" }[t[0]];
     });
     roadOrder.forEach(function (r) { r.href = r[2]; });
     function roadsWanted() {

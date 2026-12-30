@@ -1,0 +1,24 @@
+.rm{margin:1.2rem 0 1.6rem}
+.rm .rm-map{height:420px;width:100%;border-radius:10px;border:1px solid #d9c9b0;background:#e8e0d0;z-index:0}
+@media (max-width:640px){.rm .rm-map{height:320px}}
+.rm .rm-bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.6rem 0 .2rem;font:600 .85rem/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#4a3b2a}
+.rm .rm-bar label{display:inline-flex;gap:.35rem;align-items:center;cursor:pointer}
+.rm .rm-bar button{font:inherit;border:1px solid #c9b697;background:#fff8ea;color:#4a3b2a;border-radius:999px;padding:.25rem .7rem;cursor:pointer}
+.rm .rm-bar button:hover{background:#f3e4c8}
+.rm .rm-legend{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:.4rem 0;padding:0;list-style:none;font:.82rem/1.25 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#3d3022}
+.rm .rm-legend li{display:inline-flex;align-items:center;gap:.4rem;background:#fff8ea;border:1px solid #e3d3b6;border-radius:999px;padding:.2rem .6rem;cursor:pointer}
+.rm .rm-legend li.off{opacity:.45}
+.rm .rm-legend i{display:inline-block;width:22px;height:0;border-top:5px solid var(--c)}
+.rm .rm-key{font:.78rem/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#5b4a37;margin:.3rem 0}
+.rm .rm-key span{display:inline-block;margin-right:1rem;white-space:nowrap}
+.rm .rm-key b{display:inline-block;width:26px;vertical-align:middle;margin-right:.3rem;height:0}
+.rm .rm-note{font:.8rem/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#6b5a45;margin:.3rem 0 0}
+.rm-pin{background:#7a1f12;color:#fff;border:2px solid #fff;border-radius:50%;width:26px;height:26px;line-height:22px;text-align:center;font:700 13px/22px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.rm-pin.base{background:#14507a;border-radius:7px}
+.rm-lbl{font:600 12px/1.2 system-ui,sans-serif;color:#2b2013;background:rgba(255,255,255,.88);border:1px solid #cdbd9f;border-radius:4px;padding:1px 5px;box-shadow:none}
+.rm-lbl:before{display:none}
+.rm-poi{font:11px/1.2 system-ui,sans-serif}
+.rm-pop b{display:block;margin-bottom:2px}
+.rm-pop small{color:#6b5a45}
+.leaflet-container{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (max-width:640px){.rm-lbl{font-size:10.5px;padding:0 3px}}
